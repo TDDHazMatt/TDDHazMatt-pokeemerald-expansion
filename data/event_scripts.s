@@ -1163,3 +1163,9 @@ EventScript_VsSeekerChargingDone::
 	.include "data/scripts/dexnav.inc"
 	.include "data/scripts/battle_frontier.inc"
 	.include "data/scripts/apricorn_tree.inc"
+
+	.include "data/maps/RanchEntrance/scripts.inc"
+
+	.include "data/maps/BreedingBarn/scripts.inc"
+
+	.include "data/maps/LittlerootRanch_ManagementCenter/scripts.inc"

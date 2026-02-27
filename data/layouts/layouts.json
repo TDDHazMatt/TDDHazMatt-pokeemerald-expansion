@@ -4410,6 +4410,36 @@
       "secondary_tileset": "gTileset_MysteryEventsHouse",
       "border_filepath": "data/layouts/SootopolisCity_MysteryEventsHouse_1F_StairsUnblocked/border.bin",
       "blockdata_filepath": "data/layouts/SootopolisCity_MysteryEventsHouse_1F_StairsUnblocked/map.bin"
+    },
+    {
+      "id": "LAYOUT_RANCH_ENTRANCE",
+      "name": "RanchEntrance_Layout",
+      "width": 20,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/RanchEntrance/border.bin",
+      "blockdata_filepath": "data/layouts/RanchEntrance/map.bin"
+    },
+    {
+      "id": "LAYOUT_BREEDING_BARN",
+      "name": "BreedingBarn_Layout",
+      "width": 20,
+      "height": 20,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PokemonDayCare",
+      "border_filepath": "data/layouts/BreedingBarn/border.bin",
+      "blockdata_filepath": "data/layouts/BreedingBarn/map.bin"
+    },
+    {
+      "id": "LAYOUT_LITTLEROOT_RANCH_MANAGEMENT_CENTER",
+      "name": "LittlerootRanch_ManagementCenter_Layout",
+      "width": 12,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_PokemonDayCare",
+      "border_filepath": "data/layouts/LittlerootRanch_ManagementCenter/border.bin",
+      "blockdata_filepath": "data/layouts/LittlerootRanch_ManagementCenter/map.bin"
     }
   ]
 }
