@@ -24,6 +24,7 @@
 #include "overworld.h"
 #include "item.h"
 #include "constants/event_objects.h"
+#include "constants/vars.h"
 #include "regions.h"
 #include "constants/form_change_types.h"
 #include "constants/items.h"
@@ -1208,7 +1209,7 @@ bool8 ShouldEggHatch(void)
 
 static bool8 IsEggPending(struct DayCare *daycare)
 {
-    return (daycare->offspringPersonality != 0);
+    return (daycare->offspringPersonality != 0) && FlagGet(FLAG_PENDING_RANCH_EGG_START + gRanchActiveSlot);
 }
 
 // gStringVar1 = first mon's nickname
@@ -1668,8 +1669,11 @@ void RanchBuildPenMenu(void)
 {
     u8 i;
     u8 scratch[PEN_STR_LEN];
+    u16 pensUnlocked = VarGet(VAR_RANCH_PENS_UNLOCKED);
+    if (pensUnlocked == 0) pensUnlocked = 1; // default: 1 pen
+    if (pensUnlocked > RANCH_SLOT_COUNT) pensUnlocked = RANCH_SLOT_COUNT;
 
-    for (i = 0; i < RANCH_SLOT_COUNT; i++)
+    for (i = 0; i < pensUnlocked; i++)
     {
         struct DayCare *pen = &gSaveBlock1Ptr->ranchSlots[i];
         u8 *p = scratch;
@@ -1804,4 +1808,12 @@ void RanchGetTrainingState(void)
 void RanchToggleTraining(void)
 {
     gSaveBlock1Ptr->ranchSlots[gRanchActiveSlot].training ^= 1;
+}
+
+// Returns 1 if the active pen has a trainer hired, 0 otherwise.
+// Pen index (0-based) must be < VAR_RANCH_TRAINERS_HIRED.
+void RanchHasTrainer(void)
+{
+    u16 trainersHired = VarGet(VAR_RANCH_TRAINERS_HIRED);
+    gSpecialVar_Result = (gRanchActiveSlot < trainersHired) ? 1 : 0;
 }

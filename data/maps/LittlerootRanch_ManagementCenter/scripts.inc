@@ -64,6 +64,21 @@ LittlerootRanch_ManagementCenter_EventScript_PenEmpty:
 @ --- One mon in pen ---
 LittlerootRanch_ManagementCenter_EventScript_PenOneMon:
 	closemessage
+	special RanchHasTrainer
+	goto_if_eq VAR_RESULT, 1, LittlerootRanch_ManagementCenter_EventScript_PenOneMon_Train
+	@ No trainer — Deposit / Withdraw / Back
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuDeposit, 0
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuWithdraw, 1
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuBack, 2
+	dynmultistack 0, 0, FALSE, 4, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	switch VAR_RESULT
+	case 0, LittlerootRanch_ManagementCenter_EventScript_DepositMon
+	case 1, LittlerootRanch_ManagementCenter_EventScript_WithdrawMon
+	case 2, LittlerootRanch_ManagementCenter_EventScript_PenSelect
+	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_PenSelect
+	end
+
+LittlerootRanch_ManagementCenter_EventScript_PenOneMon_Train:
 	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuDeposit, 0
 	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuWithdraw, 1
 	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuTrain, 2
@@ -80,6 +95,21 @@ LittlerootRanch_ManagementCenter_EventScript_PenOneMon:
 @ --- Two mons, no egg yet ---
 LittlerootRanch_ManagementCenter_EventScript_PenTwoMons:
 	closemessage
+	special RanchHasTrainer
+	goto_if_eq VAR_RESULT, 1, LittlerootRanch_ManagementCenter_EventScript_PenTwoMons_Train
+	@ No trainer — Withdraw / Compatibility / Back
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuWithdraw, 0
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuCompatibility, 1
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuBack, 2
+	dynmultistack 0, 0, FALSE, 4, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	switch VAR_RESULT
+	case 0, LittlerootRanch_ManagementCenter_EventScript_WithdrawMon
+	case 1, LittlerootRanch_ManagementCenter_EventScript_CheckCompat
+	case 2, LittlerootRanch_ManagementCenter_EventScript_PenSelect
+	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_PenSelect
+	end
+
+LittlerootRanch_ManagementCenter_EventScript_PenTwoMons_Train:
 	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuWithdraw, 0
 	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuCompatibility, 1
 	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuTrain, 2
@@ -96,6 +126,21 @@ LittlerootRanch_ManagementCenter_EventScript_PenTwoMons:
 @ --- Egg waiting ---
 LittlerootRanch_ManagementCenter_EventScript_PenEggWaiting:
 	closemessage
+	special RanchHasTrainer
+	goto_if_eq VAR_RESULT, 1, LittlerootRanch_ManagementCenter_EventScript_PenEggWaiting_Train
+	@ No trainer — TakeEgg / Withdraw / Back
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuTakeEgg, 0
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuWithdraw, 1
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuBack, 2
+	dynmultistack 0, 0, FALSE, 4, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	switch VAR_RESULT
+	case 0, LittlerootRanch_ManagementCenter_EventScript_TakeEgg
+	case 1, LittlerootRanch_ManagementCenter_EventScript_WithdrawMon
+	case 2, LittlerootRanch_ManagementCenter_EventScript_PenSelect
+	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_PenSelect
+	end
+
+LittlerootRanch_ManagementCenter_EventScript_PenEggWaiting_Train:
 	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuTakeEgg, 0
 	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuWithdraw, 1
 	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuTrain, 2
@@ -419,6 +464,172 @@ LittlerootRanch_ManagementCenter_EventScript_PokeblockSign::
 	msgbox LittlerootRanch_ManagementCenter_Text_PokeblockSign, MSGBOX_SIGN
 	end
 
+@ ──────────────────────────────────────────────
+@ Upgrade NPC
+@ ──────────────────────────────────────────────
+LittlerootRanch_ManagementCenter_EventScript_UpgradeNPC::
+	lock
+	faceplayer
+	msgbox LittlerootRanch_ManagementCenter_Text_UpgradeGreeting, MSGBOX_DEFAULT
+
+LittlerootRanch_ManagementCenter_EventScript_UpgradeMenu:
+	@ Build menu dynamically — hide maxed-out upgrades
+	@ VAR_0x8006 tracks the next menu id
+	setvar VAR_0x8006, 0
+
+	@ "Add a Pen" — if pens < 8
+	goto_if_ge VAR_RANCH_PENS_UNLOCKED, 8, LittlerootRanch_ManagementCenter_EventScript_UpgradeSkipPen
+	goto_if_eq VAR_RANCH_PENS_UNLOCKED, 0, LittlerootRanch_ManagementCenter_EventScript_UpgradeShowPen
+	goto LittlerootRanch_ManagementCenter_EventScript_UpgradeShowPen
+
+LittlerootRanch_ManagementCenter_EventScript_UpgradeShowPen:
+	dynmultipush LittlerootRanch_ManagementCenter_Text_UpgradeAddPen, 0
+	@ Mark that option ID 0 = pen
+	setvar VAR_0x8006, 1
+	goto LittlerootRanch_ManagementCenter_EventScript_UpgradeCheckTrainer
+
+LittlerootRanch_ManagementCenter_EventScript_UpgradeSkipPen:
+	goto LittlerootRanch_ManagementCenter_EventScript_UpgradeCheckTrainer
+
+LittlerootRanch_ManagementCenter_EventScript_UpgradeCheckTrainer:
+	@ "Hire a Trainer" — if trainers < pens unlocked (can only train pens you have)
+	@ For simplicity: trainers < 8
+	goto_if_ge VAR_RANCH_TRAINERS_HIRED, 8, LittlerootRanch_ManagementCenter_EventScript_UpgradeSkipTrainer
+	dynmultipush LittlerootRanch_ManagementCenter_Text_UpgradeHireTrainer, 1
+	goto LittlerootRanch_ManagementCenter_EventScript_UpgradeCheckAssistant
+
+LittlerootRanch_ManagementCenter_EventScript_UpgradeSkipTrainer:
+	goto LittlerootRanch_ManagementCenter_EventScript_UpgradeCheckAssistant
+
+LittlerootRanch_ManagementCenter_EventScript_UpgradeCheckAssistant:
+	@ "Add Pokemon Assistant" — if extra mons < 2
+	goto_if_ge VAR_RANCH_EXTRA_MONS, 2, LittlerootRanch_ManagementCenter_EventScript_UpgradeSkipAssistant
+	dynmultipush LittlerootRanch_ManagementCenter_Text_UpgradeAddAssistant, 2
+	goto LittlerootRanch_ManagementCenter_EventScript_UpgradeFinishMenu
+
+LittlerootRanch_ManagementCenter_EventScript_UpgradeSkipAssistant:
+	goto LittlerootRanch_ManagementCenter_EventScript_UpgradeFinishMenu
+
+LittlerootRanch_ManagementCenter_EventScript_UpgradeFinishMenu:
+	dynmultipush LittlerootRanch_ManagementCenter_Text_UpgradeNevermind, 3
+	dynmultistack 0, 0, FALSE, 5, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	switch VAR_RESULT
+	case 0, LittlerootRanch_ManagementCenter_EventScript_BuyPen
+	case 1, LittlerootRanch_ManagementCenter_EventScript_BuyTrainer
+	case 2, LittlerootRanch_ManagementCenter_EventScript_BuyAssistant
+	case 3, LittlerootRanch_ManagementCenter_EventScript_UpgradeExit
+	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_UpgradeExit
+	end
+
+@ --- Buy a Pen ---
+LittlerootRanch_ManagementCenter_EventScript_BuyPen:
+	@ Price = 2000 * (current pens unlocked)
+	@ If VAR_RANCH_PENS_UNLOCKED == 0, treat as 1, so first purchase = 2000
+	copyvar VAR_0x8005, VAR_RANCH_PENS_UNLOCKED
+	goto_if_ne VAR_0x8005, 0, LittlerootRanch_ManagementCenter_EventScript_BuyPenCalc
+	setvar VAR_0x8005, 1
+LittlerootRanch_ManagementCenter_EventScript_BuyPenCalc:
+	@ Multiply by 2000: use VAR_0x8006 as scratch
+	@ VAR_0x8005 already has the pen count, multiply by 2000
+	@ Script math is limited, so use a series of adds
+	@ VAR_0x8005 *= 2000 → store result in VAR_0x8005
+	@ Actually, we can use the special for this
+	@ Let's compute: price = pensUnlocked * 2000
+	@ We'll use a loop via C. For now, use a lookup table approach:
+	switch VAR_0x8005
+	case 1, LittlerootRanch_ManagementCenter_EventScript_PenPrice2000
+	case 2, LittlerootRanch_ManagementCenter_EventScript_PenPrice4000
+	case 3, LittlerootRanch_ManagementCenter_EventScript_PenPrice6000
+	case 4, LittlerootRanch_ManagementCenter_EventScript_PenPrice8000
+	case 5, LittlerootRanch_ManagementCenter_EventScript_PenPrice10000
+	case 6, LittlerootRanch_ManagementCenter_EventScript_PenPrice12000
+	case 7, LittlerootRanch_ManagementCenter_EventScript_PenPrice14000
+	end
+
+LittlerootRanch_ManagementCenter_EventScript_PenPrice2000:
+	setvar VAR_0x8005, 2000
+	goto LittlerootRanch_ManagementCenter_EventScript_ConfirmPenPurchase
+LittlerootRanch_ManagementCenter_EventScript_PenPrice4000:
+	setvar VAR_0x8005, 4000
+	goto LittlerootRanch_ManagementCenter_EventScript_ConfirmPenPurchase
+LittlerootRanch_ManagementCenter_EventScript_PenPrice6000:
+	setvar VAR_0x8005, 6000
+	goto LittlerootRanch_ManagementCenter_EventScript_ConfirmPenPurchase
+LittlerootRanch_ManagementCenter_EventScript_PenPrice8000:
+	setvar VAR_0x8005, 8000
+	goto LittlerootRanch_ManagementCenter_EventScript_ConfirmPenPurchase
+LittlerootRanch_ManagementCenter_EventScript_PenPrice10000:
+	setvar VAR_0x8005, 10000
+	goto LittlerootRanch_ManagementCenter_EventScript_ConfirmPenPurchase
+LittlerootRanch_ManagementCenter_EventScript_PenPrice12000:
+	setvar VAR_0x8005, 12000
+	goto LittlerootRanch_ManagementCenter_EventScript_ConfirmPenPurchase
+LittlerootRanch_ManagementCenter_EventScript_PenPrice14000:
+	setvar VAR_0x8005, 14000
+	goto LittlerootRanch_ManagementCenter_EventScript_ConfirmPenPurchase
+
+LittlerootRanch_ManagementCenter_EventScript_ConfirmPenPurchase:
+	buffernumberstring STR_VAR_1, VAR_0x8005
+	msgbox LittlerootRanch_ManagementCenter_Text_UpgradePenCost, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LittlerootRanch_ManagementCenter_EventScript_UpgradeDecline
+	specialvar VAR_RESULT, IsEnoughForCostInVar0x8005
+	goto_if_eq VAR_RESULT, 0, LittlerootRanch_ManagementCenter_EventScript_UpgradeNoMoney
+	special SubtractMoneyFromVar0x8005
+	playse SE_SHOP
+	@ Increment pens — if 0, set to 2 (already have 1, buying 2nd)
+	goto_if_ne VAR_RANCH_PENS_UNLOCKED, 0, LittlerootRanch_ManagementCenter_EventScript_PenIncrement
+	setvar VAR_RANCH_PENS_UNLOCKED, 1
+LittlerootRanch_ManagementCenter_EventScript_PenIncrement:
+	addvar VAR_RANCH_PENS_UNLOCKED, 1
+	msgbox LittlerootRanch_ManagementCenter_Text_UpgradePenDone, MSGBOX_DEFAULT
+	waitse
+	closemessage
+	goto LittlerootRanch_ManagementCenter_EventScript_UpgradeMenu
+
+@ --- Buy a Trainer ---
+LittlerootRanch_ManagementCenter_EventScript_BuyTrainer:
+	setvar VAR_0x8005, 1500
+	msgbox LittlerootRanch_ManagementCenter_Text_UpgradeTrainerCost, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LittlerootRanch_ManagementCenter_EventScript_UpgradeDecline
+	specialvar VAR_RESULT, IsEnoughForCostInVar0x8005
+	goto_if_eq VAR_RESULT, 0, LittlerootRanch_ManagementCenter_EventScript_UpgradeNoMoney
+	special SubtractMoneyFromVar0x8005
+	playse SE_SHOP
+	addvar VAR_RANCH_TRAINERS_HIRED, 1
+	msgbox LittlerootRanch_ManagementCenter_Text_UpgradeTrainerDone, MSGBOX_DEFAULT
+	waitse
+	closemessage
+	goto LittlerootRanch_ManagementCenter_EventScript_UpgradeMenu
+
+@ --- Buy an Assistant ---
+LittlerootRanch_ManagementCenter_EventScript_BuyAssistant:
+	setvar VAR_0x8005, 5000
+	msgbox LittlerootRanch_ManagementCenter_Text_UpgradeAssistantCost, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LittlerootRanch_ManagementCenter_EventScript_UpgradeDecline
+	specialvar VAR_RESULT, IsEnoughForCostInVar0x8005
+	goto_if_eq VAR_RESULT, 0, LittlerootRanch_ManagementCenter_EventScript_UpgradeNoMoney
+	special SubtractMoneyFromVar0x8005
+	playse SE_SHOP
+	addvar VAR_RANCH_EXTRA_MONS, 1
+	msgbox LittlerootRanch_ManagementCenter_Text_UpgradeAssistantDone, MSGBOX_DEFAULT
+	waitse
+	closemessage
+	goto LittlerootRanch_ManagementCenter_EventScript_UpgradeMenu
+
+LittlerootRanch_ManagementCenter_EventScript_UpgradeDecline:
+	closemessage
+	goto LittlerootRanch_ManagementCenter_EventScript_UpgradeMenu
+
+LittlerootRanch_ManagementCenter_EventScript_UpgradeNoMoney:
+	msgbox LittlerootRanch_ManagementCenter_Text_UpgradeNotEnough, MSGBOX_DEFAULT
+	closemessage
+	goto LittlerootRanch_ManagementCenter_EventScript_UpgradeMenu
+
+LittlerootRanch_ManagementCenter_EventScript_UpgradeExit:
+	msgbox LittlerootRanch_ManagementCenter_Text_UpgradeBye, MSGBOX_DEFAULT
+	release
+	end
+
 @ ==============================================
 @ Strings - Menu
 @ ==============================================
@@ -638,3 +849,55 @@ LittlerootRanch_ManagementCenter_Text_TrainTurnedOff:
 LittlerootRanch_ManagementCenter_Text_PokeblockSign:
 	.string "LITTLEROOT RANCH\n"
 	.string "Where your POKéMON are family.$"
+
+@ ==============================================
+@ Strings - Upgrade NPC
+@ ==============================================
+LittlerootRanch_ManagementCenter_Text_UpgradeGreeting:
+	.string "Howdy! Want to expand your\n"
+	.string "ranch? I've got what you need.$"
+
+LittlerootRanch_ManagementCenter_Text_UpgradeAddPen:
+	.string "Add a Pen$"
+
+LittlerootRanch_ManagementCenter_Text_UpgradeHireTrainer:
+	.string "Hire a Trainer$"
+
+LittlerootRanch_ManagementCenter_Text_UpgradeAddAssistant:
+	.string "Add POKéMON Assistant$"
+
+LittlerootRanch_ManagementCenter_Text_UpgradeNevermind:
+	.string "Never mind$"
+
+LittlerootRanch_ManagementCenter_Text_UpgradePenCost:
+	.string "A new pen will cost you\n"
+	.string "¥{STR_VAR_1}. Sound good?$"
+
+LittlerootRanch_ManagementCenter_Text_UpgradeTrainerCost:
+	.string "A trainer for the next pen\n"
+	.string "costs ¥1,500. Interested?$"
+
+LittlerootRanch_ManagementCenter_Text_UpgradeAssistantCost:
+	.string "A POKéMON assistant costs\n"
+	.string "¥5,000. Want one?$"
+
+LittlerootRanch_ManagementCenter_Text_UpgradePenDone:
+	.string "A new pen has been added!\n"
+	.string "Check it out at the board.$"
+
+LittlerootRanch_ManagementCenter_Text_UpgradeTrainerDone:
+	.string "A trainer has been hired!\n"
+	.string "Training is now available.$"
+
+LittlerootRanch_ManagementCenter_Text_UpgradeAssistantDone:
+	.string "A POKéMON assistant has\n"
+	.string "been assigned! It can help\l"
+	.string "influence breeding results.$"
+
+LittlerootRanch_ManagementCenter_Text_UpgradeNotEnough:
+	.string "You don't have enough money\n"
+	.string "for that...$"
+
+LittlerootRanch_ManagementCenter_Text_UpgradeBye:
+	.string "Come back if you need\n"
+	.string "anything else!$"

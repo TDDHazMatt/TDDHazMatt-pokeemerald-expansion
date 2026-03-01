@@ -572,6 +572,7 @@ gSpecials::
 	def_special RanchSetupOverworldMons
 	def_special RanchGetTrainingState
 	def_special RanchToggleTraining
+	def_special RanchHasTrainer
 	def_special RanchGetPenState
 	def_special RanchCountPendingEggs
 	def_special RanchCollectAllEggs
