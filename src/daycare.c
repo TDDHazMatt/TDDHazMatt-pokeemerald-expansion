@@ -23,6 +23,7 @@
 #include "script_menu.h"
 #include "overworld.h"
 #include "item.h"
+#include "constants/event_objects.h"
 #include "regions.h"
 #include "constants/form_change_types.h"
 #include "constants/items.h"
@@ -1745,5 +1746,45 @@ void RanchBuildPenMenu(void)
         backItem.name = allocBuf;
         backItem.id = 8;
         MultichoiceDynamic_PushElement(backItem);
+    }
+}
+
+// Sets up overworld Pokemon sprites for RanchEntrance map.
+// For each ranch slot (8 pens × 2 mons = 16 total):
+//   - If mon present: sets VAR_OBJ_GFX_ID_N, clears FLAG_TEMP_(N+1) to show.
+//   - If mon absent: sets FLAG_TEMP_(N+1) to hide the object event.
+void RanchSetupOverworldMons(void)
+{
+    u32 i, j;
+
+    // First, hide all 16 object events
+    for (i = 0; i < RANCH_SLOT_COUNT * 2; i++)
+        FlagSet(FLAG_TEMP_F + i);
+
+    // Then show the ones that have a mon
+    for (i = 0; i < RANCH_SLOT_COUNT; i++)
+    {
+        for (j = 0; j < DAYCARE_MON_COUNT; j++)
+        {
+            u32 idx = i * 2 + j;
+            u16 species = GetBoxMonData(&gSaveBlock1Ptr->ranchSlots[i].mons[j].mon, MON_DATA_SPECIES);
+
+            if (species != SPECIES_NONE)
+            {
+                u32 gfx = species;
+                bool32 isShiny = IsMonShiny((struct Pokemon *)&gSaveBlock1Ptr->ranchSlots[i].mons[j].mon);
+                u8 gender = GetBoxMonGender(&gSaveBlock1Ptr->ranchSlots[i].mons[j].mon);
+
+                gfx += OBJ_EVENT_MON;
+                if (isShiny)
+                    gfx += OBJ_EVENT_MON_SHINY;
+                if (gender == MON_FEMALE)
+                    gfx += OBJ_EVENT_MON_FEMALE;
+
+                VarSet(VAR_OBJ_GFX_ID_0 + idx, (u16)gfx);
+                VarSet(VAR_TEMP_0 + idx, 0);
+                FlagClear(FLAG_TEMP_F + idx);
+            }
+        }
     }
 }
