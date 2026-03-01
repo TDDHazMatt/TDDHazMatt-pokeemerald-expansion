@@ -576,3 +576,10 @@ gSpecials::
 	def_special RanchGetPenState
 	def_special RanchCountPendingEggs
 	def_special RanchCollectAllEggs
+	def_special RanchJobBoard_Refresh
+	def_special RanchJobBoard_GetSlotState
+	def_special RanchJobBoard_BufferRequestInfo
+	def_special RanchJobBoard_DeclineRequest
+	def_special RanchJobBoard_CheckPartyMon
+	def_special RanchJobBoard_DeliverMon
+	def_special RanchJobBoard_CollectReward

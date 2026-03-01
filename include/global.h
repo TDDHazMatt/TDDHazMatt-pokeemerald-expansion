@@ -868,6 +868,25 @@ struct DayCare
     bool8 training; // If FALSE, mons do not gain XP from walking
 };
 
+struct RanchRequest
+{
+    u16 species;       // Required species (SPECIES_NONE = empty slot)
+    u8  quantity;      // How many needed (1-3)
+    u8  fulfilled;     // How many delivered
+    u8  gender;        // MON_MALE, MON_FEMALE, or MON_GENDERLESS (any)
+    u8  minLevel;      // Minimum level (0 = no requirement)
+    u16 moveRequired;  // Required known move (MOVE_NONE = no requirement)
+    u8  difficulty;    // 1 = easy, 2 = medium, 3 = hard
+    bool8 declined;    // TRUE if player declined
+    u16 reward;        // Money reward
+};
+
+struct RanchJobBoard
+{
+    struct RanchRequest requests[RANCH_REQUEST_COUNT];
+    u16 lastRefreshDay;
+};
+
 struct LilycoveLadyQuiz
 {
     /*0x000*/ u8 id;
@@ -1142,6 +1161,7 @@ struct SaveBlock1
     /*0x2e90*/ struct ContestWinner contestWinners[NUM_CONTEST_WINNERS]; // see CONTEST_WINNER_*
     /*0x3030*/ struct DayCare ranchSlots[RANCH_SLOT_COUNT];
     /*0x3030*/ struct BoxPokemon ranchThirdMon[RANCH_THIRD_SLOT_COUNT]; // 3rd mon slot for pens 0-1
+    struct RanchJobBoard ranchJobBoard;
 #if FREE_LINK_BATTLE_RECORDS == FALSE
     /*0x3150*/ struct LinkBattleRecords linkBattleRecords;
 #endif //FREE_LINK_BATTLE_RECORDS

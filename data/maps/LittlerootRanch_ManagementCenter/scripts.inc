@@ -630,6 +630,159 @@ LittlerootRanch_ManagementCenter_EventScript_UpgradeExit:
 	release
 	end
 
+@ ──────────────────────────────────────────────
+@ Job Board NPC
+@ ──────────────────────────────────────────────
+LittlerootRanch_ManagementCenter_EventScript_JobBoardNPC::
+	lock
+	faceplayer
+	special RanchJobBoard_Refresh
+	msgbox LittlerootRanch_ManagementCenter_Text_JobGreeting, MSGBOX_DEFAULT
+
+LittlerootRanch_ManagementCenter_EventScript_JobMenu:
+	closemessage
+	dynmultipush LittlerootRanch_ManagementCenter_Text_JobSlot1, 0
+	dynmultipush LittlerootRanch_ManagementCenter_Text_JobSlot2, 1
+	dynmultipush LittlerootRanch_ManagementCenter_Text_JobSlot3, 2
+	dynmultipush LittlerootRanch_ManagementCenter_Text_JobSlot4, 3
+	dynmultipush LittlerootRanch_ManagementCenter_Text_JobBack, 4
+	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	switch VAR_RESULT
+	case 0, LittlerootRanch_ManagementCenter_EventScript_JobViewSlot0
+	case 1, LittlerootRanch_ManagementCenter_EventScript_JobViewSlot1
+	case 2, LittlerootRanch_ManagementCenter_EventScript_JobViewSlot2
+	case 3, LittlerootRanch_ManagementCenter_EventScript_JobViewSlot3
+	case 4, LittlerootRanch_ManagementCenter_EventScript_JobExit
+	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_JobExit
+	end
+
+@ --- Set slot and jump to shared handler ---
+LittlerootRanch_ManagementCenter_EventScript_JobViewSlot0:
+	setvar VAR_0x8004, 0
+	setvar VAR_0x8006, 0
+	goto LittlerootRanch_ManagementCenter_EventScript_JobViewSlot
+LittlerootRanch_ManagementCenter_EventScript_JobViewSlot1:
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8006, 1
+	goto LittlerootRanch_ManagementCenter_EventScript_JobViewSlot
+LittlerootRanch_ManagementCenter_EventScript_JobViewSlot2:
+	setvar VAR_0x8004, 2
+	setvar VAR_0x8006, 2
+	goto LittlerootRanch_ManagementCenter_EventScript_JobViewSlot
+LittlerootRanch_ManagementCenter_EventScript_JobViewSlot3:
+	setvar VAR_0x8004, 3
+	setvar VAR_0x8006, 3
+	goto LittlerootRanch_ManagementCenter_EventScript_JobViewSlot
+
+LittlerootRanch_ManagementCenter_EventScript_JobViewSlot:
+	special RanchJobBoard_GetSlotState
+	@ State 0 = empty (fulfilled/collected) → wait until tomorrow
+	goto_if_eq VAR_RESULT, 0, LittlerootRanch_ManagementCenter_EventScript_JobSlotDeclined
+	special RanchJobBoard_BufferRequestInfo
+	@ State 3 = declined → wait until tomorrow
+	goto_if_eq VAR_RESULT, 3, LittlerootRanch_ManagementCenter_EventScript_JobSlotDeclined
+	@ State 2 = complete → auto-collect
+	goto_if_eq VAR_RESULT, 2, LittlerootRanch_ManagementCenter_EventScript_JobComplete
+	@ Show request details
+	msgbox LittlerootRanch_ManagementCenter_Text_JobRequestDetail, MSGBOX_DEFAULT
+	closemessage
+	@ Deliver / Decline / Back
+	dynmultipush LittlerootRanch_ManagementCenter_Text_JobDeliver, 0
+	dynmultipush LittlerootRanch_ManagementCenter_Text_JobDecline, 1
+	dynmultipush LittlerootRanch_ManagementCenter_Text_JobBack, 2
+	dynmultistack 0, 0, FALSE, 4, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	switch VAR_RESULT
+	case 0, LittlerootRanch_ManagementCenter_EventScript_JobDeliverStart
+	case 1, LittlerootRanch_ManagementCenter_EventScript_JobDeclineConfirm
+	case 2, LittlerootRanch_ManagementCenter_EventScript_JobMenu
+	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_JobMenu
+	end
+
+@ --- Declined slot → wait message ---
+LittlerootRanch_ManagementCenter_EventScript_JobSlotDeclined:
+	msgbox LittlerootRanch_ManagementCenter_Text_JobSlotPending, MSGBOX_DEFAULT
+	closemessage
+	goto LittlerootRanch_ManagementCenter_EventScript_JobMenu
+
+@ --- Collect reward (request complete) ---
+LittlerootRanch_ManagementCenter_EventScript_JobComplete:
+	copyvar VAR_0x8004, VAR_0x8006
+	special RanchJobBoard_CollectReward
+	buffernumberstring STR_VAR_2, VAR_RESULT
+	playse SE_SHOP
+	msgbox LittlerootRanch_ManagementCenter_Text_JobRewardCollected, MSGBOX_DEFAULT
+	waitse
+	closemessage
+	goto LittlerootRanch_ManagementCenter_EventScript_JobMenu
+
+@ --- Deliver a Pokemon ---
+LittlerootRanch_ManagementCenter_EventScript_JobDeliverStart:
+	@ Check party has > 1 non-egg mon
+	specialvar VAR_RESULT, CountPartyNonEggMons
+	goto_if_eq VAR_RESULT, 1, LittlerootRanch_ManagementCenter_EventScript_JobCantDeliver
+	msgbox LittlerootRanch_ManagementCenter_Text_JobWhichMon, MSGBOX_DEFAULT
+	fadescreen FADE_TO_BLACK
+	special ChoosePartyMon
+	waitstate
+	@ VAR_0x8004 now has party selection (or PARTY_SIZE+ if cancelled)
+	goto_if_ge VAR_0x8004, PARTY_SIZE, LittlerootRanch_ManagementCenter_EventScript_JobMenu
+	@ Save party slot to VAR_0x8005, restore request slot from VAR_0x8006
+	copyvar VAR_0x8005, VAR_0x8004
+	copyvar VAR_0x8004, VAR_0x8006
+	special RanchJobBoard_CheckPartyMon
+	goto_if_eq VAR_RESULT, 0, LittlerootRanch_ManagementCenter_EventScript_JobBadMon
+	@ Match! Deliver it.
+	special RanchJobBoard_DeliverMon
+	goto_if_eq VAR_RESULT, 1, LittlerootRanch_ManagementCenter_EventScript_JobDeliverDone
+	@ Still in progress
+	msgbox LittlerootRanch_ManagementCenter_Text_JobDelivered, MSGBOX_DEFAULT
+	closemessage
+	goto LittlerootRanch_ManagementCenter_EventScript_JobMenu
+
+LittlerootRanch_ManagementCenter_EventScript_JobDeliverDone:
+	msgbox LittlerootRanch_ManagementCenter_Text_JobAllDelivered, MSGBOX_DEFAULT
+	closemessage
+	goto LittlerootRanch_ManagementCenter_EventScript_JobComplete
+
+LittlerootRanch_ManagementCenter_EventScript_JobBadMon:
+	msgbox LittlerootRanch_ManagementCenter_Text_JobWrongMon, MSGBOX_DEFAULT
+	closemessage
+	goto LittlerootRanch_ManagementCenter_EventScript_JobMenu
+
+LittlerootRanch_ManagementCenter_EventScript_JobCantDeliver:
+	msgbox LittlerootRanch_ManagementCenter_Text_JobOnlyOneMon, MSGBOX_DEFAULT
+	closemessage
+	goto LittlerootRanch_ManagementCenter_EventScript_JobMenu
+
+@ --- Decline ---
+LittlerootRanch_ManagementCenter_EventScript_JobDeclineConfirm:
+	msgbox LittlerootRanch_ManagementCenter_Text_JobDeclineAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LittlerootRanch_ManagementCenter_EventScript_JobDeclineNo
+	copyvar VAR_0x8004, VAR_0x8006
+	special RanchJobBoard_DeclineRequest
+	goto_if_eq VAR_RESULT, 0, LittlerootRanch_ManagementCenter_EventScript_JobDeclinedNoPay
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	playse SE_SHOP
+	msgbox LittlerootRanch_ManagementCenter_Text_JobDeclinedPartial, MSGBOX_DEFAULT
+	waitse
+	closemessage
+	goto LittlerootRanch_ManagementCenter_EventScript_JobMenu
+
+LittlerootRanch_ManagementCenter_EventScript_JobDeclinedNoPay:
+	msgbox LittlerootRanch_ManagementCenter_Text_JobDeclinedDone, MSGBOX_DEFAULT
+	closemessage
+	goto LittlerootRanch_ManagementCenter_EventScript_JobMenu
+
+LittlerootRanch_ManagementCenter_EventScript_JobDeclineNo:
+	closemessage
+	goto LittlerootRanch_ManagementCenter_EventScript_JobMenu
+
+@ --- Exit ---
+LittlerootRanch_ManagementCenter_EventScript_JobExit:
+	msgbox LittlerootRanch_ManagementCenter_Text_JobBye, MSGBOX_DEFAULT
+	release
+	end
+
 @ ==============================================
 @ Strings - Menu
 @ ==============================================
@@ -901,3 +1054,83 @@ LittlerootRanch_ManagementCenter_Text_UpgradeNotEnough:
 LittlerootRanch_ManagementCenter_Text_UpgradeBye:
 	.string "Come back if you need\n"
 	.string "anything else!$"
+
+@ ==============================================
+@ Strings - Job Board
+@ ==============================================
+LittlerootRanch_ManagementCenter_Text_JobGreeting:
+	.string "Welcome to the JOB BOARD!\p"
+	.string "Trainers are looking for\n"
+	.string "certain POKéMON.\p"
+	.string "Which request interests you?$"
+
+LittlerootRanch_ManagementCenter_Text_JobSlot1:
+	.string "Request 1$"
+
+LittlerootRanch_ManagementCenter_Text_JobSlot2:
+	.string "Request 2$"
+
+LittlerootRanch_ManagementCenter_Text_JobSlot3:
+	.string "Request 3$"
+
+LittlerootRanch_ManagementCenter_Text_JobSlot4:
+	.string "Request 4$"
+
+LittlerootRanch_ManagementCenter_Text_JobBack:
+	.string "Back$"
+
+LittlerootRanch_ManagementCenter_Text_JobRequestDetail:
+	.string "Wanted: {STR_VAR_1}\n"
+	.string "Progress: {STR_VAR_2}\l"
+	.string "{STR_VAR_3}$"
+
+LittlerootRanch_ManagementCenter_Text_JobDeliver:
+	.string "Deliver$"
+
+LittlerootRanch_ManagementCenter_Text_JobDecline:
+	.string "Decline$"
+
+LittlerootRanch_ManagementCenter_Text_JobWhichMon:
+	.string "Which POKéMON will you\n"
+	.string "hand over?$"
+
+LittlerootRanch_ManagementCenter_Text_JobDelivered:
+	.string "Great, thank you!\n"
+	.string "We still need more.$"
+
+LittlerootRanch_ManagementCenter_Text_JobAllDelivered:
+	.string "That's the last one!\n"
+	.string "The order is complete!$"
+
+LittlerootRanch_ManagementCenter_Text_JobRewardCollected:
+	.string "Here's your reward:\n"
+	.string "¥{STR_VAR_2}! Thank you!$"
+
+LittlerootRanch_ManagementCenter_Text_JobWrongMon:
+	.string "That POKéMON doesn't\n"
+	.string "match the request.$"
+
+LittlerootRanch_ManagementCenter_Text_JobOnlyOneMon:
+	.string "You only have one POKéMON!\n"
+	.string "You can't hand it over.$"
+
+LittlerootRanch_ManagementCenter_Text_JobDeclineAsk:
+	.string "Are you sure you want to\n"
+	.string "decline this request?$"
+
+LittlerootRanch_ManagementCenter_Text_JobDeclinedPartial:
+	.string "Request declined.\p"
+	.string "Since you delivered some,\n"
+	.string "here's ¥{STR_VAR_1}.$"
+
+LittlerootRanch_ManagementCenter_Text_JobDeclinedDone:
+	.string "Request declined.\n"
+	.string "Check back tomorrow.$"
+
+LittlerootRanch_ManagementCenter_Text_JobSlotPending:
+	.string "No request here right now.\n"
+	.string "Check back tomorrow.$"
+
+LittlerootRanch_ManagementCenter_Text_JobBye:
+	.string "Check back tomorrow for\n"
+	.string "new requests!$"
