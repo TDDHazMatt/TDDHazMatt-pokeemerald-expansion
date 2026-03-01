@@ -66,12 +66,14 @@ LittlerootRanch_ManagementCenter_EventScript_PenOneMon:
 	closemessage
 	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuDeposit, 0
 	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuWithdraw, 1
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuBack, 2
-	dynmultistack 0, 0, FALSE, 4, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuTrain, 2
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuBack, 3
+	dynmultistack 0, 0, FALSE, 5, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	switch VAR_RESULT
 	case 0, LittlerootRanch_ManagementCenter_EventScript_DepositMon
 	case 1, LittlerootRanch_ManagementCenter_EventScript_WithdrawMon
-	case 2, LittlerootRanch_ManagementCenter_EventScript_PenSelect
+	case 2, LittlerootRanch_ManagementCenter_EventScript_TrainToggle
+	case 3, LittlerootRanch_ManagementCenter_EventScript_PenSelect
 	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_PenSelect
 	end
 
@@ -80,12 +82,14 @@ LittlerootRanch_ManagementCenter_EventScript_PenTwoMons:
 	closemessage
 	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuWithdraw, 0
 	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuCompatibility, 1
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuBack, 2
-	dynmultistack 0, 0, FALSE, 4, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuTrain, 2
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuBack, 3
+	dynmultistack 0, 0, FALSE, 5, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	switch VAR_RESULT
 	case 0, LittlerootRanch_ManagementCenter_EventScript_WithdrawMon
 	case 1, LittlerootRanch_ManagementCenter_EventScript_CheckCompat
-	case 2, LittlerootRanch_ManagementCenter_EventScript_PenSelect
+	case 2, LittlerootRanch_ManagementCenter_EventScript_TrainToggle
+	case 3, LittlerootRanch_ManagementCenter_EventScript_PenSelect
 	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_PenSelect
 	end
 
@@ -94,14 +98,40 @@ LittlerootRanch_ManagementCenter_EventScript_PenEggWaiting:
 	closemessage
 	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuTakeEgg, 0
 	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuWithdraw, 1
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuBack, 2
-	dynmultistack 0, 0, FALSE, 4, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuTrain, 2
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuBack, 3
+	dynmultistack 0, 0, FALSE, 5, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	switch VAR_RESULT
 	case 0, LittlerootRanch_ManagementCenter_EventScript_TakeEgg
 	case 1, LittlerootRanch_ManagementCenter_EventScript_WithdrawMon
-	case 2, LittlerootRanch_ManagementCenter_EventScript_PenSelect
+	case 2, LittlerootRanch_ManagementCenter_EventScript_TrainToggle
+	case 3, LittlerootRanch_ManagementCenter_EventScript_PenSelect
 	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_PenSelect
 	end
+
+@ --- Train toggle ---
+LittlerootRanch_ManagementCenter_EventScript_TrainToggle:
+	special RanchGetTrainingState
+	goto_if_eq VAR_RESULT, 0, LittlerootRanch_ManagementCenter_EventScript_TrainIsOff
+	goto LittlerootRanch_ManagementCenter_EventScript_TrainIsOn
+
+LittlerootRanch_ManagementCenter_EventScript_TrainIsOff:
+	msgbox LittlerootRanch_ManagementCenter_Text_TrainCurrentlyOff, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LittlerootRanch_ManagementCenter_EventScript_BackToPen
+	special RanchToggleTraining
+	msgbox LittlerootRanch_ManagementCenter_Text_TrainTurnedOn, MSGBOX_DEFAULT
+	goto LittlerootRanch_ManagementCenter_EventScript_BackToPen
+
+LittlerootRanch_ManagementCenter_EventScript_TrainIsOn:
+	msgbox LittlerootRanch_ManagementCenter_Text_TrainCurrentlyOn, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LittlerootRanch_ManagementCenter_EventScript_BackToPen
+	special RanchToggleTraining
+	msgbox LittlerootRanch_ManagementCenter_Text_TrainTurnedOff, MSGBOX_DEFAULT
+	goto LittlerootRanch_ManagementCenter_EventScript_BackToPen
+
+LittlerootRanch_ManagementCenter_EventScript_BackToPen:
+	closemessage
+	goto LittlerootRanch_ManagementCenter_EventScript_PenMenu
 
 @ ──────────────────────────────────────────────
 @ Deposit a Pokemon
@@ -170,8 +200,26 @@ LittlerootRanch_ManagementCenter_EventScript_WithdrawMon:
 
 LittlerootRanch_ManagementCenter_EventScript_CostPrompt:
 	special GetDaycareCost
+	goto_if_eq VAR_0x8005, 0, LittlerootRanch_ManagementCenter_EventScript_FreeWithdraw
 	msgbox LittlerootRanch_ManagementCenter_Text_ItWillCostX, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, LittlerootRanch_ManagementCenter_EventScript_CheckEnoughMoney
+	goto LittlerootRanch_ManagementCenter_EventScript_PenMenu
+	end
+
+LittlerootRanch_ManagementCenter_EventScript_FreeWithdraw:
+	msgbox LittlerootRanch_ManagementCenter_Text_TakeBackFree, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, LittlerootRanch_ManagementCenter_EventScript_DoWithdrawFree
+	goto LittlerootRanch_ManagementCenter_EventScript_PenMenu
+	end
+
+LittlerootRanch_ManagementCenter_EventScript_DoWithdrawFree:
+	specialvar VAR_RESULT, TakePokemonFromDaycare
+	msgbox LittlerootRanch_ManagementCenter_Text_HeresYourMon, MSGBOX_DEFAULT
+	playmoncry VAR_RESULT, CRY_MODE_NORMAL
+	msgbox LittlerootRanch_ManagementCenter_Text_TookBackMon, MSGBOX_DEFAULT
+	waitmoncry
+	special RanchGetPenState
+	goto_if_eq VAR_RESULT, DAYCARE_ONE_MON, LittlerootRanch_ManagementCenter_EventScript_AskWithdrawOther
 	goto LittlerootRanch_ManagementCenter_EventScript_PenMenu
 	end
 
@@ -404,6 +452,9 @@ LittlerootRanch_ManagementCenter_Text_MenuCompatibility:
 LittlerootRanch_ManagementCenter_Text_MenuTakeEgg:
 	.string "Take EGG$"
 
+LittlerootRanch_ManagementCenter_Text_MenuTrain:
+	.string "Train PKMN$"
+
 LittlerootRanch_ManagementCenter_Text_MenuBack:
 	.string "Back$"
 
@@ -494,6 +545,9 @@ LittlerootRanch_ManagementCenter_Text_ItWillCostX:
 	.string "If you want your {STR_VAR_1} back,\n"
 	.string "it will cost ¥{STR_VAR_2}.$"
 
+LittlerootRanch_ManagementCenter_Text_TakeBackFree:
+	.string "Take your {STR_VAR_1} back?$"
+
 LittlerootRanch_ManagementCenter_Text_NotEnoughMoney:
 	.string "You don't have enough money...$"
 
@@ -561,6 +615,25 @@ LittlerootRanch_ManagementCenter_Text_StatusDone:
 @ ==============================================
 LittlerootRanch_ManagementCenter_Text_ComeAgain:
 	.string "Come see us again!$"
+
+@ ==============================================
+@ Strings - Training
+@ ==============================================
+LittlerootRanch_ManagementCenter_Text_TrainCurrentlyOff:
+	.string "Training is OFF for this pen.\n"
+	.string "Turn it on?$"
+
+LittlerootRanch_ManagementCenter_Text_TrainCurrentlyOn:
+	.string "Training is ON for this pen.\n"
+	.string "Turn it off?$"
+
+LittlerootRanch_ManagementCenter_Text_TrainTurnedOn:
+	.string "Training turned ON!\n"
+	.string "POKéMON will now gain EXP.$"
+
+LittlerootRanch_ManagementCenter_Text_TrainTurnedOff:
+	.string "Training turned OFF.\n"
+	.string "POKéMON will not gain EXP.$"
 
 LittlerootRanch_ManagementCenter_Text_PokeblockSign:
 	.string "LITTLEROOT RANCH\n"

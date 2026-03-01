@@ -415,7 +415,7 @@ static u32 GetDaycareCostForSelectedMon(struct DaycareMon *daycareMon)
 
     u8 numLevelsGained = GetNumLevelsGainedFromSteps(daycareMon);
     GetBoxMonNickname(&daycareMon->mon, gStringVar1);
-    cost = 100 + 100 * numLevelsGained;
+    cost = 100 * numLevelsGained;
     ConvertIntToDecimalStringN(gStringVar2, cost, STR_CONV_MODE_LEFT_ALIGN, 5);
     return cost;
 }
@@ -1134,7 +1134,11 @@ static bool8 TryProduceOrHatchEgg(struct DayCare *daycare)
     for (i = 0; i < DAYCARE_MON_COUNT; i++)
     {
         if (GetBoxMonData(&daycare->mons[i].mon, MON_DATA_SANITY_HAS_SPECIES))
-            daycare->mons[i].steps++, validEggs++;
+        {
+            if (daycare->training)
+                daycare->mons[i].steps++;
+            validEggs++;
+        }
     }
 
     // Check if an egg should be produced
@@ -1787,4 +1791,17 @@ void RanchSetupOverworldMons(void)
             }
         }
     }
+}
+
+// Returns the training flag for the active pen into VAR_RESULT.
+// 0 = NO (mons don't gain XP), 1 = YES (mons gain XP).
+void RanchGetTrainingState(void)
+{
+    gSpecialVar_Result = gSaveBlock1Ptr->ranchSlots[gRanchActiveSlot].training;
+}
+
+// Toggles the training flag for the active pen.
+void RanchToggleTraining(void)
+{
+    gSaveBlock1Ptr->ranchSlots[gRanchActiveSlot].training ^= 1;
 }

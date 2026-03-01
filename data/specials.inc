@@ -570,6 +570,8 @@ gSpecials::
 	def_special RanchSetActiveSlot
 	def_special RanchBuildPenMenu
 	def_special RanchSetupOverworldMons
+	def_special RanchGetTrainingState
+	def_special RanchToggleTraining
 	def_special RanchGetPenState
 	def_special RanchCountPendingEggs
 	def_special RanchCollectAllEggs

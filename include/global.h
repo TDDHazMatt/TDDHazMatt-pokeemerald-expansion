@@ -865,6 +865,7 @@ struct DayCare
     struct DaycareMon mons[DAYCARE_MON_COUNT];
     u32 offspringPersonality;
     u32 stepCounter;
+    bool8 training; // If FALSE, mons do not gain XP from walking
 };
 
 struct LilycoveLadyQuiz
