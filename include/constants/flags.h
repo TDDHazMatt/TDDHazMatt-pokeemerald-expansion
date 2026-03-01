@@ -43,14 +43,16 @@
 #define TEMP_FLAGS_END   FLAG_TEMP_1F
 #define NUM_TEMP_FLAGS   (TEMP_FLAGS_END - TEMP_FLAGS_START + 1)
 
-#define FLAG_UNUSED_0x020    0x20 // Unused Flag
-#define FLAG_UNUSED_0x021    0x21 // Unused Flag
-#define FLAG_UNUSED_0x022    0x22 // Unused Flag
-#define FLAG_UNUSED_0x023    0x23 // Unused Flag
-#define FLAG_UNUSED_0x024    0x24 // Unused Flag
-#define FLAG_UNUSED_0x025    0x25 // Unused Flag
-#define FLAG_UNUSED_0x026    0x26 // Unused Flag
-#define FLAG_UNUSED_0x027    0x27 // Unused Flag
+// Ranch breeding pen egg flags (one per RANCH_SLOT_COUNT)
+#define FLAG_PENDING_RANCH_EGG_START 0x20
+#define FLAG_PENDING_RANCH_EGG_0 (FLAG_PENDING_RANCH_EGG_START + 0) // Pen 1
+#define FLAG_PENDING_RANCH_EGG_1 (FLAG_PENDING_RANCH_EGG_START + 1) // Pen 2
+#define FLAG_PENDING_RANCH_EGG_2 (FLAG_PENDING_RANCH_EGG_START + 2) // Pen 3
+#define FLAG_PENDING_RANCH_EGG_3 (FLAG_PENDING_RANCH_EGG_START + 3) // Pen 4
+#define FLAG_PENDING_RANCH_EGG_4 (FLAG_PENDING_RANCH_EGG_START + 4) // Pen 5
+#define FLAG_PENDING_RANCH_EGG_5 (FLAG_PENDING_RANCH_EGG_START + 5) // Pen 6
+#define FLAG_PENDING_RANCH_EGG_6 (FLAG_PENDING_RANCH_EGG_START + 6) // Pen 7
+#define FLAG_PENDING_RANCH_EGG_7 (FLAG_PENDING_RANCH_EGG_START + 7) // Pen 8
 #define FLAG_UNUSED_0x028    0x28 // Unused Flag
 #define FLAG_UNUSED_0x029    0x29 // Unused Flag
 #define FLAG_UNUSED_0x02A    0x2A // Unused Flag

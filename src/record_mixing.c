@@ -953,9 +953,7 @@ static void ReceiveDaycareMailData(struct RecordMixingDaycareMail *records, size
     }
 
     // Save player's record mixed mail to the daycare (in case it has changed)
-    mixMail = (void *)records + multiplayerId * recordSize;
-    memcpy(&gSaveBlock1Ptr->daycare.mons[0].mail, &mixMail->mail[0], sizeof(struct DaycareMail));
-    memcpy(&gSaveBlock1Ptr->daycare.mons[1].mail, &mixMail->mail[1], sizeof(struct DaycareMail));
+    // DaycareMail removed; nothing to save back
 }
 
 
@@ -1363,10 +1361,10 @@ static void ReceiveRankingHallRecords(struct PlayerHallRecords *records, size_t 
 
 static void GetRecordMixingDaycareMail(struct RecordMixingDaycareMail *dst)
 {
-    sRecordMixMail.mail[0] = gSaveBlock1Ptr->daycare.mons[0].mail;
-    sRecordMixMail.mail[1] = gSaveBlock1Ptr->daycare.mons[1].mail;
-    InitDaycareMailRecordMixing(&gSaveBlock1Ptr->daycare, &sRecordMixMail);
-    *dst = *sRecordMixMailSave;
+    // DaycareMail has been removed from DaycareMon; zero-fill for protocol compat
+    memset(dst, 0, sizeof(*dst));
+    InitDaycareMailRecordMixing(&gSaveBlock1Ptr->ranchSlots[0], &sRecordMixMail);
+    dst->numDaycareMons = sRecordMixMail.numDaycareMons;
 }
 
 static void SanitizeDaycareMailForRuby(struct RecordMixingDaycareMail *src)

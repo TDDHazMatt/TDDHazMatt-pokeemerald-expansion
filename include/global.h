@@ -857,7 +857,6 @@ struct DaycareMail
 struct DaycareMon
 {
     struct BoxPokemon mon;
-    struct DaycareMail mail;
     u32 steps;
 };
 
@@ -1140,7 +1139,8 @@ struct SaveBlock1
     /*0x2E28*/ OldMan oldMan;
     /*0x2e64*/ struct DewfordTrend dewfordTrends[SAVED_TRENDS_COUNT];
     /*0x2e90*/ struct ContestWinner contestWinners[NUM_CONTEST_WINNERS]; // see CONTEST_WINNER_*
-    /*0x3030*/ struct DayCare daycare;
+    /*0x3030*/ struct DayCare ranchSlots[RANCH_SLOT_COUNT];
+    /*0x3030*/ struct BoxPokemon ranchThirdMon[RANCH_THIRD_SLOT_COUNT]; // 3rd mon slot for pens 0-1
 #if FREE_LINK_BATTLE_RECORDS == FALSE
     /*0x3150*/ struct LinkBattleRecords linkBattleRecords;
 #endif //FREE_LINK_BATTLE_RECORDS

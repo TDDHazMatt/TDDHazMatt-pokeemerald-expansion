@@ -73,6 +73,8 @@
 
 // capacities of various saveblock objects
 #define DAYCARE_MON_COUNT 2
+#define RANCH_SLOT_COUNT         8  // Total breeding pens
+#define RANCH_THIRD_SLOT_COUNT   2  // Pens 0-1 can hold a 3rd mon
 #define POKEBLOCKS_COUNT 40
 #define OBJECT_EVENTS_COUNT 16
 #define MAIL_COUNT (10 + PARTY_SIZE)

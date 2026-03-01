@@ -567,3 +567,8 @@ gSpecials::
 	def_special SetAbility
 	def_special ObjectEventInteractionGetApricornTreeData
 	def_special ObjectEventInteractionPickApricornTree
+	def_special RanchSetActiveSlot
+	def_special RanchBuildPenMenu
+	def_special RanchGetPenState
+	def_special RanchCountPendingEggs
+	def_special RanchCollectAllEggs

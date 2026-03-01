@@ -1,4 +1,5 @@
 #include "global.h"
+#include "malloc.h"
 #include "pokemon.h"
 #include "battle.h"
 #include "daycare.h"
@@ -19,6 +20,7 @@
 #include "window.h"
 #include "party_menu.h"
 #include "list_menu.h"
+#include "script_menu.h"
 #include "overworld.h"
 #include "item.h"
 #include "regions.h"
@@ -29,8 +31,10 @@
 
 #define IS_DITTO(species) (gSpeciesInfo[species].eggGroups[0] == EGG_GROUP_DITTO || gSpeciesInfo[species].eggGroups[1] == EGG_GROUP_DITTO)
 
-static void ClearDaycareMonMail(struct DaycareMail *mail);
 static void SetInitialEggData(struct Pokemon *mon, u16 species, struct DayCare *daycare);
+
+// Active ranch slot index, set by scripts via RanchSetActiveSlot special
+EWRAM_DATA u8 gRanchActiveSlot = 0;
 static void DaycarePrintMonInfo(u8 windowId, u32 daycareSlotId, u8 y);
 static u8 ModifyBreedingScoreForOvalCharm(u8 score);
 static u16 GetEggSpecies(u16 species);
@@ -193,10 +197,10 @@ static void TransferEggMoves(void)
 
     for (i = 0; i < DAYCARE_MON_COUNT; i++)
     {
-        u16 moveLearnerSpecies = GetBoxMonData(&gSaveBlock1Ptr->daycare.mons[i].mon, MON_DATA_SPECIES);
+        u16 moveLearnerSpecies = GetBoxMonData(&gSaveBlock1Ptr->ranchSlots[gRanchActiveSlot].mons[i].mon, MON_DATA_SPECIES);
         u16 eggSpecies = GetEggSpecies(moveLearnerSpecies);
 
-        if (!GetBoxMonData(&gSaveBlock1Ptr->daycare.mons[i].mon, MON_DATA_SANITY_HAS_SPECIES))
+        if (!GetBoxMonData(&gSaveBlock1Ptr->ranchSlots[gRanchActiveSlot].mons[i].mon, MON_DATA_SANITY_HAS_SPECIES))
             continue;
 
         // Prevent non-baby species from learning incense baby egg moves
@@ -219,23 +223,23 @@ static void TransferEggMoves(void)
             // Go through other Daycare mons
             for (k = 0; k < DAYCARE_MON_COUNT; k++)
             {
-                u16 moveTeacherSpecies = GetBoxMonData(&gSaveBlock1Ptr->daycare.mons[k].mon, MON_DATA_SPECIES);
+                u16 moveTeacherSpecies = GetBoxMonData(&gSaveBlock1Ptr->ranchSlots[gRanchActiveSlot].mons[k].mon, MON_DATA_SPECIES);
 
-                if (k == i || !GetBoxMonData(&gSaveBlock1Ptr->daycare.mons[k].mon, MON_DATA_SANITY_HAS_SPECIES))
+                if (k == i || !GetBoxMonData(&gSaveBlock1Ptr->ranchSlots[gRanchActiveSlot].mons[k].mon, MON_DATA_SANITY_HAS_SPECIES))
                     continue;
 
                 // Check if you can inherit from them
                 if (GET_BASE_SPECIES_ID(moveTeacherSpecies) != GET_BASE_SPECIES_ID(moveLearnerSpecies)
-                    && (P_EGG_MOVE_TRANSFER < GEN_9 || GetBoxMonData(&gSaveBlock1Ptr->daycare.mons[i].mon, MON_DATA_HELD_ITEM) != ITEM_MIRROR_HERB)
+                    && (P_EGG_MOVE_TRANSFER < GEN_9 || GetBoxMonData(&gSaveBlock1Ptr->ranchSlots[gRanchActiveSlot].mons[i].mon, MON_DATA_HELD_ITEM) != ITEM_MIRROR_HERB)
                 )
                     continue;
 
                 for (l = 0; l < MAX_MON_MOVES; l++)
                 {
-                    if (GetBoxMonData(&gSaveBlock1Ptr->daycare.mons[k].mon, MON_DATA_MOVE1 + l) != sHatchedEggEggMoves[j])
+                    if (GetBoxMonData(&gSaveBlock1Ptr->ranchSlots[gRanchActiveSlot].mons[k].mon, MON_DATA_MOVE1 + l) != sHatchedEggEggMoves[j])
                         continue;
 
-                    if (GiveMoveToBoxMon(&gSaveBlock1Ptr->daycare.mons[i].mon, sHatchedEggEggMoves[j]) == MON_HAS_MAX_MOVES)
+                    if (GiveMoveToBoxMon(&gSaveBlock1Ptr->ranchSlots[gRanchActiveSlot].mons[i].mon, sHatchedEggEggMoves[j]) == MON_HAS_MAX_MOVES)
                         break;
                 }
             }
@@ -245,19 +249,6 @@ static void TransferEggMoves(void)
 
 void StorePokemonInDaycare(struct Pokemon *mon, struct DaycareMon *daycareMon)
 {
-    if (MonHasMail(mon))
-    {
-        u8 mailId;
-
-        StringCopy(daycareMon->mail.otName, gSaveBlock2Ptr->playerName);
-        GetMonNicknameVanilla(mon, daycareMon->mail.monName);
-        StripExtCtrlCodes(daycareMon->mail.monName);
-        daycareMon->mail.gameLanguage = GAME_LANGUAGE;
-        daycareMon->mail.monLanguage = GetMonData(mon, MON_DATA_LANGUAGE);
-        mailId = GetMonData(mon, MON_DATA_MAIL);
-        daycareMon->mail.message = gSaveBlock1Ptr->mail[mailId];
-        TakeMailFromMon(mon);
-    }
 
     u32 newSpecies = GetFormChangeTargetSpecies(mon, FORM_CHANGE_DEPOSIT, 0);
     if (newSpecies != GetMonData(mon, MON_DATA_SPECIES))
@@ -285,23 +276,21 @@ static void StorePokemonInEmptyDaycareSlot(struct Pokemon *mon, struct DayCare *
 void StoreSelectedPokemonInDaycare(void)
 {
     u8 monId = GetCursorSelectionMonId();
-    StorePokemonInEmptyDaycareSlot(&gPlayerParty[monId], &gSaveBlock1Ptr->daycare);
+    StorePokemonInEmptyDaycareSlot(&gPlayerParty[monId], &gSaveBlock1Ptr->ranchSlots[gRanchActiveSlot]);
 }
 
-// Shifts the second daycare Pokémon slot into the first slot.
+// Shifts the second ranch Pokémon slot into the first slot.
 static void ShiftDaycareSlots(struct DayCare *daycare)
 {
-    // This condition is only satisfied when the player takes out the first Pokémon from the daycare.
+    // This condition is only satisfied when the player takes out the first Pokémon from the pen.
     if (GetBoxMonData(&daycare->mons[1].mon, MON_DATA_SPECIES) != SPECIES_NONE
         && GetBoxMonData(&daycare->mons[0].mon, MON_DATA_SPECIES) == SPECIES_NONE)
     {
         daycare->mons[0].mon = daycare->mons[1].mon;
         ZeroBoxMonData(&daycare->mons[1].mon);
 
-        daycare->mons[0].mail = daycare->mons[1].mail;
         daycare->mons[0].steps = daycare->mons[1].steps;
         daycare->mons[1].steps = 0;
-        ClearDaycareMonMail(&daycare->mons[1].mail);
     }
 }
 
@@ -370,11 +359,6 @@ static u16 TakeSelectedPokemonFromDaycare(struct DaycareMon *daycareMon)
     }
 
     gPlayerParty[PARTY_SIZE - 1] = pokemon;
-    if (daycareMon->mail.message.itemId)
-    {
-        GiveMailToMon(&gPlayerParty[PARTY_SIZE - 1], &daycareMon->mail.message);
-        ClearDaycareMonMail(&daycareMon->mail);
-    }
 
     ZeroBoxMonData(&daycareMon->mon);
     daycareMon->steps = 0;
@@ -392,7 +376,7 @@ static u16 TakeSelectedPokemonMonFromDaycareShiftSlots(struct DayCare *daycare, 
 
 u16 TakePokemonFromDaycare(void)
 {
-    return TakeSelectedPokemonMonFromDaycareShiftSlots(&gSaveBlock1Ptr->daycare, gSpecialVar_0x8004);
+    return TakeSelectedPokemonMonFromDaycareShiftSlots(&gSaveBlock1Ptr->ranchSlots[gRanchActiveSlot], gSpecialVar_0x8004);
 }
 
 static u8 GetLevelAfterDaycareSteps(struct BoxPokemon *mon, u32 steps)
@@ -442,40 +426,27 @@ static u16 GetDaycareCostForMon(struct DayCare *daycare, u8 slotId)
 
 void GetDaycareCost(void)
 {
-    gSpecialVar_0x8005 = GetDaycareCostForMon(&gSaveBlock1Ptr->daycare, gSpecialVar_0x8004);
+    gSpecialVar_0x8005 = GetDaycareCostForMon(&gSaveBlock1Ptr->ranchSlots[gRanchActiveSlot], gSpecialVar_0x8004);
 }
 
 static void UNUSED Debug_AddDaycareSteps(u16 numSteps)
 {
-    gSaveBlock1Ptr->daycare.mons[0].steps += numSteps;
-    gSaveBlock1Ptr->daycare.mons[1].steps += numSteps;
+    gSaveBlock1Ptr->ranchSlots[gRanchActiveSlot].mons[0].steps += numSteps;
+    gSaveBlock1Ptr->ranchSlots[gRanchActiveSlot].mons[1].steps += numSteps;
 }
 
 u8 GetNumLevelsGainedFromDaycare(void)
 {
-    if (GetBoxMonData(&gSaveBlock1Ptr->daycare.mons[gSpecialVar_0x8004].mon, MON_DATA_SPECIES) != 0)
-        return GetNumLevelsGainedForDaycareMon(&gSaveBlock1Ptr->daycare.mons[gSpecialVar_0x8004]);
+    if (GetBoxMonData(&gSaveBlock1Ptr->ranchSlots[gRanchActiveSlot].mons[gSpecialVar_0x8004].mon, MON_DATA_SPECIES) != 0)
+        return GetNumLevelsGainedForDaycareMon(&gSaveBlock1Ptr->ranchSlots[gRanchActiveSlot].mons[gSpecialVar_0x8004]);
 
     return 0;
-}
-
-static void ClearDaycareMonMail(struct DaycareMail *mail)
-{
-    s32 i;
-
-    for (i = 0; i < PLAYER_NAME_LENGTH + 1; i++)
-        mail->otName[i] = 0;
-    for (i = 0; i < VANILLA_POKEMON_NAME_LENGTH + 1; i++)
-        mail->monName[i] = 0;
-
-    ClearMail(&mail->message);
 }
 
 static void ClearDaycareMon(struct DaycareMon *daycareMon)
 {
     ZeroBoxMonData(&daycareMon->mon);
     daycareMon->steps = 0;
-    ClearDaycareMonMail(&daycareMon->mail);
 }
 
 static void UNUSED ClearAllDaycareData(struct DayCare *daycare)
@@ -587,24 +558,24 @@ static void _TriggerPendingDaycareEgg(struct DayCare *daycare)
         daycare->offspringPersonality = personality;
     }
 
-    FlagSet(FLAG_PENDING_DAYCARE_EGG);
+    FlagSet(FLAG_PENDING_RANCH_EGG_START + gRanchActiveSlot);
 }
 
 // Functionally unused
 static void _TriggerPendingDaycareMaleEgg(struct DayCare *daycare)
 {
     daycare->offspringPersonality = (Random()) | (EGG_GENDER_MALE);
-    FlagSet(FLAG_PENDING_DAYCARE_EGG);
+    FlagSet(FLAG_PENDING_RANCH_EGG_START + gRanchActiveSlot);
 }
 
 void TriggerPendingDaycareEgg(void)
 {
-    _TriggerPendingDaycareEgg(&gSaveBlock1Ptr->daycare);
+    _TriggerPendingDaycareEgg(&gSaveBlock1Ptr->ranchSlots[gRanchActiveSlot]);
 }
 
 static void UNUSED TriggerPendingDaycareMaleEgg(void)
 {
-    _TriggerPendingDaycareMaleEgg(&gSaveBlock1Ptr->daycare);
+    _TriggerPendingDaycareMaleEgg(&gSaveBlock1Ptr->ranchSlots[gRanchActiveSlot]);
 }
 
 static void InheritIVs(struct Pokemon *egg, struct DayCare *daycare)
@@ -944,7 +915,8 @@ static void RemoveEggFromDayCare(struct DayCare *daycare)
 
 void RejectEggFromDayCare(void)
 {
-    RemoveEggFromDayCare(&gSaveBlock1Ptr->daycare);
+    RemoveEggFromDayCare(&gSaveBlock1Ptr->ranchSlots[gRanchActiveSlot]);
+    FlagClear(FLAG_PENDING_RANCH_EGG_START + gRanchActiveSlot);
 }
 
 static void AlterEggSpeciesWithIncenseItem(u16 *species, struct DayCare *daycare)
@@ -1151,7 +1123,7 @@ static void SetInitialEggData(struct Pokemon *mon, u16 species, struct DayCare *
 
 void GiveEggFromDaycare(void)
 {
-    _GiveEggFromDaycare(&gSaveBlock1Ptr->daycare);
+    _GiveEggFromDaycare(&gSaveBlock1Ptr->ranchSlots[gRanchActiveSlot]);
 }
 
 static bool8 TryProduceOrHatchEgg(struct DayCare *daycare)
@@ -1214,7 +1186,19 @@ static bool8 TryProduceOrHatchEgg(struct DayCare *daycare)
 
 bool8 ShouldEggHatch(void)
 {
-    return TryProduceOrHatchEgg(&gSaveBlock1Ptr->daycare);
+    // Iterate all ranch slots for step counting and egg production
+    u8 savedSlot = gRanchActiveSlot;
+    for (u8 s = 0; s < RANCH_SLOT_COUNT; s++)
+    {
+        gRanchActiveSlot = s;
+        if (TryProduceOrHatchEgg(&gSaveBlock1Ptr->ranchSlots[s]))
+        {
+            gRanchActiveSlot = savedSlot;
+            return TRUE;
+        }
+    }
+    gRanchActiveSlot = savedSlot;
+    return FALSE;
 }
 
 static bool8 IsEggPending(struct DayCare *daycare)
@@ -1249,18 +1233,18 @@ u16 GetSelectedMonNicknameAndSpecies(void)
 
 void GetDaycareMonNicknames(void)
 {
-    _GetDaycareMonNicknames(&gSaveBlock1Ptr->daycare);
+    _GetDaycareMonNicknames(&gSaveBlock1Ptr->ranchSlots[gRanchActiveSlot]);
 }
 
 u8 GetDaycareState(void)
 {
     u8 numMons;
-    if (IsEggPending(&gSaveBlock1Ptr->daycare))
+    if (IsEggPending(&gSaveBlock1Ptr->ranchSlots[gRanchActiveSlot]))
     {
         return DAYCARE_EGG_WAITING;
     }
 
-    numMons = CountPokemonInDaycare(&gSaveBlock1Ptr->daycare);
+    numMons = CountPokemonInDaycare(&gSaveBlock1Ptr->ranchSlots[gRanchActiveSlot]);
     if (numMons != 0)
     {
         return numMons + 1; // DAYCARE_ONE_MON or DAYCARE_TWO_MONS
@@ -1271,7 +1255,7 @@ u8 GetDaycareState(void)
 
 static u8 UNUSED GetDaycarePokemonCount(void)
 {
-    u8 ret = CountPokemonInDaycare(&gSaveBlock1Ptr->daycare);
+    u8 ret = CountPokemonInDaycare(&gSaveBlock1Ptr->ranchSlots[gRanchActiveSlot]);
     if (ret)
         return ret;
 
@@ -1361,7 +1345,7 @@ u8 GetDaycareCompatibilityScore(struct DayCare *daycare)
 static u8 GetDaycareCompatibilityScoreFromSave(void)
 {
     // Changed to also store result for scripts
-    gSpecialVar_Result = GetDaycareCompatibilityScore(&gSaveBlock1Ptr->daycare);
+    gSpecialVar_Result = GetDaycareCompatibilityScore(&gSaveBlock1Ptr->ranchSlots[gRanchActiveSlot]);
     return gSpecialVar_Result;
 }
 
@@ -1512,8 +1496,8 @@ static void DaycarePrintMonInfo(u8 windowId, u32 daycareSlotId, u8 y)
 {
     if (daycareSlotId < (unsigned) DAYCARE_MON_COUNT)
     {
-        DaycarePrintMonNickname(&gSaveBlock1Ptr->daycare, windowId, daycareSlotId, y);
-        DaycarePrintMonLvl(&gSaveBlock1Ptr->daycare, windowId, daycareSlotId, y);
+        DaycarePrintMonNickname(&gSaveBlock1Ptr->ranchSlots[gRanchActiveSlot], windowId, daycareSlotId, y);
+        DaycarePrintMonLvl(&gSaveBlock1Ptr->ranchSlots[gRanchActiveSlot], windowId, daycareSlotId, y);
     }
 }
 
@@ -1599,4 +1583,167 @@ static u8 ModifyBreedingScoreForOvalCharm(u8 score)
     }
 
     return score;
+}
+
+// =====================================================
+// Ranch Breeding System — New Special Functions
+// =====================================================
+
+// Sets the active ranch slot from gSpecialVar_0x8004.
+// Called from scripts before any pen-specific operation.
+void RanchSetActiveSlot(void)
+{
+    u8 slot = gSpecialVar_0x8004;
+    if (slot >= RANCH_SLOT_COUNT)
+        slot = 0;
+    gRanchActiveSlot = slot;
+}
+
+// Returns the state of the currently active pen (same semantics as GetDaycareState).
+// Result goes into gSpecialVar_Result.
+void RanchGetPenState(void)
+{
+    gSpecialVar_Result = GetDaycareState();
+}
+
+// Counts how many pens have a pending egg flag set.
+// Result goes into gSpecialVar_Result.
+void RanchCountPendingEggs(void)
+{
+    u8 count = 0;
+    u8 i;
+    for (i = 0; i < RANCH_SLOT_COUNT; i++)
+    {
+        if (FlagGet(FLAG_PENDING_RANCH_EGG_START + i))
+            count++;
+    }
+    gSpecialVar_Result = count;
+}
+
+// Collects eggs from all pens that have a pending egg, adding them to the party.
+// Stops if the party is full. Returns number of eggs collected in gSpecialVar_Result.
+void RanchCollectAllEggs(void)
+{
+    u8 collected = 0;
+    u8 savedSlot = gRanchActiveSlot;
+    u8 i;
+
+    for (i = 0; i < RANCH_SLOT_COUNT; i++)
+    {
+        if (FlagGet(FLAG_PENDING_RANCH_EGG_START + i) && CalculatePlayerPartyCount() < PARTY_SIZE)
+        {
+            gRanchActiveSlot = i;
+            _GiveEggFromDaycare(&gSaveBlock1Ptr->ranchSlots[i]);
+            FlagClear(FLAG_PENDING_RANCH_EGG_START + i);
+            collected++;
+        }
+    }
+
+    gRanchActiveSlot = savedSlot;
+    gSpecialVar_Result = collected;
+}
+
+// Builds the pen-selection multichoice menu with species/gender info.
+// Each entry is formatted as "Pen N (Species♂, Species♀)".
+// Pushes 9 items onto the dynamic multichoice stack (8 pens + Back).
+// IMPORTANT: MultichoiceDynamic system calls Free() on each item.name,
+// so each name must be Alloc'd.
+#define PEN_STR_LEN 60
+
+static u8 *AppendGenderChar(u8 *dst, u8 gender)
+{
+    if (gender == MON_MALE)
+        *dst++ = CHAR_MALE;
+    else if (gender == MON_FEMALE)
+        *dst++ = CHAR_FEMALE;
+    return dst;
+}
+
+void RanchBuildPenMenu(void)
+{
+    u8 i;
+    u8 scratch[PEN_STR_LEN];
+
+    for (i = 0; i < RANCH_SLOT_COUNT; i++)
+    {
+        struct DayCare *pen = &gSaveBlock1Ptr->ranchSlots[i];
+        u8 *p = scratch;
+        u16 species0 = GetBoxMonData(&pen->mons[0].mon, MON_DATA_SPECIES);
+        u16 species1 = GetBoxMonData(&pen->mons[1].mon, MON_DATA_SPECIES);
+        struct ListMenuItem item;
+        u8 *allocBuf;
+
+        // "Pen N"
+        *p++ = CHAR_P;
+        *p++ = CHAR_e;
+        *p++ = CHAR_n;
+        *p++ = CHAR_SPACE;
+        *p++ = CHAR_1 + i;
+        *p = EOS;
+
+        if (species0 != SPECIES_NONE || species1 != SPECIES_NONE)
+        {
+            *p++ = CHAR_SPACE;
+            *p++ = CHAR_LEFT_PAREN;
+            *p = EOS;
+
+            if (species0 != SPECIES_NONE)
+            {
+                p = StringAppend(p, GetSpeciesName(species0));
+                u8 gender0 = GetBoxMonGender(&pen->mons[0].mon);
+                p = AppendGenderChar(p, gender0);
+                *p = EOS;
+            }
+
+            if (species0 != SPECIES_NONE && species1 != SPECIES_NONE)
+            {
+                *p++ = CHAR_COMMA;
+                *p++ = CHAR_SPACE;
+                *p = EOS;
+            }
+
+            if (species1 != SPECIES_NONE)
+            {
+                p = StringAppend(p, GetSpeciesName(species1));
+                u8 gender1 = GetBoxMonGender(&pen->mons[1].mon);
+                p = AppendGenderChar(p, gender1);
+                *p = EOS;
+            }
+
+            *p++ = CHAR_RIGHT_PAREN;
+            *p = EOS;
+        }
+
+        // Append "!" if an egg is ready in this pen
+        if (FlagGet(FLAG_PENDING_RANCH_EGG_START + i))
+        {
+            *p++ = CHAR_SPACE;
+            *p++ = CHAR_EXCL_MARK;
+            *p = EOS;
+        }
+
+        // Alloc and copy — the multichoice system will Free() this
+        allocBuf = Alloc(PEN_STR_LEN);
+        StringCopy(allocBuf, scratch);
+        item.name = allocBuf;
+        item.id = i;
+        MultichoiceDynamic_PushElement(item);
+    }
+
+    // "Back" as the last option
+    {
+        struct ListMenuItem backItem;
+        u8 *allocBuf;
+        u8 *p = scratch;
+        *p++ = CHAR_B;
+        *p++ = CHAR_a;
+        *p++ = CHAR_c;
+        *p++ = CHAR_k;
+        *p = EOS;
+        allocBuf = Alloc(PEN_STR_LEN);
+        StringCopy(allocBuf, scratch);
+        backItem.name = allocBuf;
+        backItem.id = 8;
+        MultichoiceDynamic_PushElement(backItem);
+    }
 }

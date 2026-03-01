@@ -37,4 +37,11 @@ bool8 SpeciesCanLearnEggMove(u16 species, u16 move);
 void StorePokemonInDaycare(struct Pokemon *mon, struct DaycareMon *daycareMon);
 u8 GetEggMoves(struct Pokemon *pokemon, u16 *eggMoves);
 
+// Ranch breeding system
+extern u8 gRanchActiveSlot;
+void RanchSetActiveSlot(void);
+void RanchGetPenState(void);
+void RanchCountPendingEggs(void);
+void RanchCollectAllEggs(void);
+
 #endif // GUARD_DAYCARE_H
