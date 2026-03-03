@@ -4415,7 +4415,7 @@
       "id": "LAYOUT_RANCH_ENTRANCE",
       "name": "RanchEntrance_Layout",
       "width": 20,
-      "height": 20,
+      "height": 26,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Petalburg",
       "border_filepath": "data/layouts/RanchEntrance/border.bin",
@@ -4440,6 +4440,36 @@
       "secondary_tileset": "gTileset_PokemonDayCare",
       "border_filepath": "data/layouts/LittlerootRanch_ManagementCenter/border.bin",
       "blockdata_filepath": "data/layouts/LittlerootRanch_ManagementCenter/map.bin"
+    },
+    {
+      "id": "LAYOUT_LITTLEROOT_RANCH_EAST",
+      "name": "LittlerootRanch_East_Layout",
+      "width": 20,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/LittlerootRanch_East/border.bin",
+      "blockdata_filepath": "data/layouts/LittlerootRanch_East/map.bin"
+    },
+    {
+      "id": "LAYOUT_LITTLEROOT_RANCH_WEST",
+      "name": "LittlerootRanch_West_Layout",
+      "width": 20,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/LittlerootRanch_West/border.bin",
+      "blockdata_filepath": "data/layouts/LittlerootRanch_West/map.bin"
+    },
+    {
+      "id": "LAYOUT_LITTLEROOT_RANCH_CENTER",
+      "name": "LittlerootRanch_Center_Layout",
+      "width": 20,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Petalburg",
+      "border_filepath": "data/layouts/LittlerootRanch_Center/border.bin",
+      "blockdata_filepath": "data/layouts/LittlerootRanch_Center/map.bin"
     }
   ]
 }

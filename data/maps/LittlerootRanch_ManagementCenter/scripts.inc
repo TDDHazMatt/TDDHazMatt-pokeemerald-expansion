@@ -505,19 +505,50 @@ LittlerootRanch_ManagementCenter_EventScript_UpgradeCheckAssistant:
 	@ "Add Pokemon Assistant" — if extra mons < 2
 	goto_if_ge VAR_RANCH_EXTRA_MONS, 2, LittlerootRanch_ManagementCenter_EventScript_UpgradeSkipAssistant
 	dynmultipush LittlerootRanch_ManagementCenter_Text_UpgradeAddAssistant, 2
-	goto LittlerootRanch_ManagementCenter_EventScript_UpgradeFinishMenu
+	goto LittlerootRanch_ManagementCenter_EventScript_UpgradeCheckBerryFields
 
 LittlerootRanch_ManagementCenter_EventScript_UpgradeSkipAssistant:
+	goto LittlerootRanch_ManagementCenter_EventScript_UpgradeCheckBerryFields
+
+LittlerootRanch_ManagementCenter_EventScript_UpgradeCheckBerryFields:
+	@ "Berry Fields" — if not yet purchased
+	goto_if_set FLAG_RANCH_BERRY_FIELDS_PURCHASED, LittlerootRanch_ManagementCenter_EventScript_UpgradeSkipBerryFields
+	dynmultipush LittlerootRanch_ManagementCenter_Text_UpgradeBerryFields, 4
+	goto LittlerootRanch_ManagementCenter_EventScript_UpgradeCheckRanchCenter
+
+LittlerootRanch_ManagementCenter_EventScript_UpgradeSkipBerryFields:
+	goto LittlerootRanch_ManagementCenter_EventScript_UpgradeCheckRanchCenter
+
+LittlerootRanch_ManagementCenter_EventScript_UpgradeCheckRanchCenter:
+	@ "Ranch Center" — if not yet purchased
+	goto_if_set FLAG_RANCH_CENTER_PURCHASED, LittlerootRanch_ManagementCenter_EventScript_UpgradeSkipRanchCenter
+	dynmultipush LittlerootRanch_ManagementCenter_Text_UpgradeRanchCenter, 5
+	goto LittlerootRanch_ManagementCenter_EventScript_UpgradeCheckRanchEast
+
+LittlerootRanch_ManagementCenter_EventScript_UpgradeSkipRanchCenter:
+	goto LittlerootRanch_ManagementCenter_EventScript_UpgradeCheckRanchEast
+
+LittlerootRanch_ManagementCenter_EventScript_UpgradeCheckRanchEast:
+	@ "Ranch East" — if not yet purchased
+	goto_if_set FLAG_RANCH_EAST_PURCHASED, LittlerootRanch_ManagementCenter_EventScript_UpgradeSkipRanchEast
+	dynmultipush LittlerootRanch_ManagementCenter_Text_UpgradeRanchEast, 6
+	goto LittlerootRanch_ManagementCenter_EventScript_UpgradeFinishMenu
+
+LittlerootRanch_ManagementCenter_EventScript_UpgradeSkipRanchEast:
 	goto LittlerootRanch_ManagementCenter_EventScript_UpgradeFinishMenu
 
 LittlerootRanch_ManagementCenter_EventScript_UpgradeFinishMenu:
-	dynmultipush LittlerootRanch_ManagementCenter_Text_UpgradeNevermind, 3
-	dynmultistack 0, 0, FALSE, 5, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	dynmultipush LittlerootRanch_ManagementCenter_Text_UpgradeNevermind, 7
+	dynmultistack 0, 0, FALSE, 8, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	switch VAR_RESULT
 	case 0, LittlerootRanch_ManagementCenter_EventScript_BuyPen
 	case 1, LittlerootRanch_ManagementCenter_EventScript_BuyTrainer
 	case 2, LittlerootRanch_ManagementCenter_EventScript_BuyAssistant
 	case 3, LittlerootRanch_ManagementCenter_EventScript_UpgradeExit
+	case 4, LittlerootRanch_ManagementCenter_EventScript_BuyBerryFields
+	case 5, LittlerootRanch_ManagementCenter_EventScript_BuyRanchCenter
+	case 6, LittlerootRanch_ManagementCenter_EventScript_BuyRanchEast
+	case 7, LittlerootRanch_ManagementCenter_EventScript_UpgradeExit
 	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_UpgradeExit
 	end
 
@@ -629,6 +660,51 @@ LittlerootRanch_ManagementCenter_EventScript_UpgradeExit:
 	msgbox LittlerootRanch_ManagementCenter_Text_UpgradeBye, MSGBOX_DEFAULT
 	release
 	end
+
+@ --- Buy Berry Fields ---
+LittlerootRanch_ManagementCenter_EventScript_BuyBerryFields:
+	setvar VAR_0x8005, 5000
+	msgbox LittlerootRanch_ManagementCenter_Text_UpgradeBerryFieldsCost, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LittlerootRanch_ManagementCenter_EventScript_UpgradeDecline
+	specialvar VAR_RESULT, IsEnoughForCostInVar0x8005
+	goto_if_eq VAR_RESULT, 0, LittlerootRanch_ManagementCenter_EventScript_UpgradeNoMoney
+	special SubtractMoneyFromVar0x8005
+	playse SE_SHOP
+	setflag FLAG_RANCH_BERRY_FIELDS_PURCHASED
+	msgbox LittlerootRanch_ManagementCenter_Text_UpgradeBerryFieldsDone, MSGBOX_DEFAULT
+	waitse
+	closemessage
+	goto LittlerootRanch_ManagementCenter_EventScript_UpgradeMenu
+
+@ --- Buy Ranch Center ---
+LittlerootRanch_ManagementCenter_EventScript_BuyRanchCenter:
+	setvar VAR_0x8005, 5000
+	msgbox LittlerootRanch_ManagementCenter_Text_UpgradeRanchCenterCost, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LittlerootRanch_ManagementCenter_EventScript_UpgradeDecline
+	specialvar VAR_RESULT, IsEnoughForCostInVar0x8005
+	goto_if_eq VAR_RESULT, 0, LittlerootRanch_ManagementCenter_EventScript_UpgradeNoMoney
+	special SubtractMoneyFromVar0x8005
+	playse SE_SHOP
+	setflag FLAG_RANCH_CENTER_PURCHASED
+	msgbox LittlerootRanch_ManagementCenter_Text_UpgradeRanchCenterDone, MSGBOX_DEFAULT
+	waitse
+	closemessage
+	goto LittlerootRanch_ManagementCenter_EventScript_UpgradeMenu
+
+@ --- Buy Ranch East ---
+LittlerootRanch_ManagementCenter_EventScript_BuyRanchEast:
+	setvar VAR_0x8005, 5000
+	msgbox LittlerootRanch_ManagementCenter_Text_UpgradeRanchEastCost, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LittlerootRanch_ManagementCenter_EventScript_UpgradeDecline
+	specialvar VAR_RESULT, IsEnoughForCostInVar0x8005
+	goto_if_eq VAR_RESULT, 0, LittlerootRanch_ManagementCenter_EventScript_UpgradeNoMoney
+	special SubtractMoneyFromVar0x8005
+	playse SE_SHOP
+	setflag FLAG_RANCH_EAST_PURCHASED
+	msgbox LittlerootRanch_ManagementCenter_Text_UpgradeRanchEastDone, MSGBOX_DEFAULT
+	waitse
+	closemessage
+	goto LittlerootRanch_ManagementCenter_EventScript_UpgradeMenu
 
 @ ──────────────────────────────────────────────
 @ Job Board NPC
@@ -1054,6 +1130,39 @@ LittlerootRanch_ManagementCenter_Text_UpgradeNotEnough:
 LittlerootRanch_ManagementCenter_Text_UpgradeBye:
 	.string "Come back if you need\n"
 	.string "anything else!$"
+
+LittlerootRanch_ManagementCenter_Text_UpgradeBerryFields:
+	.string "Berry Fields$"
+
+LittlerootRanch_ManagementCenter_Text_UpgradeRanchCenter:
+	.string "Ranch Center$"
+
+LittlerootRanch_ManagementCenter_Text_UpgradeRanchEast:
+	.string "Ranch East$"
+
+LittlerootRanch_ManagementCenter_Text_UpgradeBerryFieldsCost:
+	.string "The Berry Fields expansion\n"
+	.string "costs ¥5,000. Interested?$"
+
+LittlerootRanch_ManagementCenter_Text_UpgradeRanchCenterCost:
+	.string "Expanding to the Ranch Center\n"
+	.string "costs ¥5,000. Interested?$"
+
+LittlerootRanch_ManagementCenter_Text_UpgradeRanchEastCost:
+	.string "The Ranch East expansion\n"
+	.string "costs ¥5,000. Interested?$"
+
+LittlerootRanch_ManagementCenter_Text_UpgradeBerryFieldsDone:
+	.string "The Berry Fields are now\n"
+	.string "open! Head on over!$"
+
+LittlerootRanch_ManagementCenter_Text_UpgradeRanchCenterDone:
+	.string "The Ranch Center path is\n"
+	.string "now clear! Go check it out!$"
+
+LittlerootRanch_ManagementCenter_Text_UpgradeRanchEastDone:
+	.string "The Ranch East area is now\n"
+	.string "accessible! Enjoy!$"
 
 @ ==============================================
 @ Strings - Job Board

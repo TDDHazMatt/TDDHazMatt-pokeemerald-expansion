@@ -1169,3 +1169,9 @@ EventScript_VsSeekerChargingDone::
 	.include "data/maps/BreedingBarn/scripts.inc"
 
 	.include "data/maps/LittlerootRanch_ManagementCenter/scripts.inc"
+
+	.include "data/maps/LittlerootRanch_East/scripts.inc"
+
+	.include "data/maps/LittlerootRanch_West/scripts.inc"
+
+	.include "data/maps/LittlerootRanch_Center/scripts.inc"

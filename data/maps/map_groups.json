@@ -625,6 +625,9 @@
   "gMapGroup_LittlerootRanch": [
     "RanchEntrance",
     "BreedingBarn",
-    "LittlerootRanch_ManagementCenter"
+    "LittlerootRanch_ManagementCenter",
+    "LittlerootRanch_Center",
+    "LittlerootRanch_West",
+    "LittlerootRanch_East"
   ]
 }

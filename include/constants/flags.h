@@ -53,9 +53,9 @@
 #define FLAG_PENDING_RANCH_EGG_5 (FLAG_PENDING_RANCH_EGG_START + 5) // Pen 6
 #define FLAG_PENDING_RANCH_EGG_6 (FLAG_PENDING_RANCH_EGG_START + 6) // Pen 7
 #define FLAG_PENDING_RANCH_EGG_7 (FLAG_PENDING_RANCH_EGG_START + 7) // Pen 8
-#define FLAG_UNUSED_0x028    0x28 // Unused Flag
-#define FLAG_UNUSED_0x029    0x29 // Unused Flag
-#define FLAG_UNUSED_0x02A    0x2A // Unused Flag
+#define FLAG_RANCH_BERRY_FIELDS_PURCHASED  0x28 // Set when Berry Fields upgrade is purchased
+#define FLAG_RANCH_CENTER_PURCHASED        0x29 // Set when Ranch Center upgrade is purchased
+#define FLAG_RANCH_EAST_PURCHASED          0x2A // Set when Ranch East upgrade is purchased
 #define FLAG_UNUSED_0x02B    0x2B // Unused Flag
 #define FLAG_UNUSED_0x02C    0x2C // Unused Flag
 #define FLAG_UNUSED_0x02D    0x2D // Unused Flag
