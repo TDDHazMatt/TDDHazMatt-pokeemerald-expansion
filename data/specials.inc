@@ -584,3 +584,10 @@ gSpecials::
 	def_special RanchJobBoard_DeliverMon
 	def_special RanchJobBoard_CollectReward
 	def_special SleepUntilTimeOfDay
+	def_special BerryJobBoard_Refresh
+	def_special BerryJobBoard_GetSlotState
+	def_special BerryJobBoard_BufferRequestInfo
+	def_special BerryJobBoard_DeclineRequest
+	def_special BerryJobBoard_CheckBerryInBag
+	def_special BerryJobBoard_DeliverBerries
+	def_special BerryJobBoard_CollectReward

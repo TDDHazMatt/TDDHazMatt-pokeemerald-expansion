@@ -76,6 +76,7 @@
 #define RANCH_SLOT_COUNT         8  // Total breeding pens
 #define RANCH_THIRD_SLOT_COUNT   2  // Pens 0-1 can hold a 3rd mon
 #define RANCH_REQUEST_COUNT      4  // Job board request slots
+#define BERRY_REQUEST_COUNT      4  // Berry board request slots
 #define POKEBLOCKS_COUNT 40
 #define OBJECT_EVENTS_COUNT 16
 #define MAIL_COUNT (10 + PARTY_SIZE)

@@ -859,6 +859,143 @@ LittlerootRanch_ManagementCenter_EventScript_JobExit:
 	release
 	end
 
+@ ──────────────────────────────────────────────
+@ Berry Board NPC
+@ ──────────────────────────────────────────────
+LittlerootRanch_ManagementCenter_EventScript_BerryBoardNPC::
+	lock
+	faceplayer
+	special BerryJobBoard_Refresh
+	msgbox LittlerootRanch_ManagementCenter_Text_BerryGreeting, MSGBOX_DEFAULT
+
+LittlerootRanch_ManagementCenter_EventScript_BerryMenu:
+	closemessage
+	dynmultipush LittlerootRanch_ManagementCenter_Text_BerrySlot1, 0
+	dynmultipush LittlerootRanch_ManagementCenter_Text_BerrySlot2, 1
+	dynmultipush LittlerootRanch_ManagementCenter_Text_BerrySlot3, 2
+	dynmultipush LittlerootRanch_ManagementCenter_Text_BerrySlot4, 3
+	dynmultipush LittlerootRanch_ManagementCenter_Text_BerryBack, 4
+	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	switch VAR_RESULT
+	case 0, LittlerootRanch_ManagementCenter_EventScript_BerryViewSlot0
+	case 1, LittlerootRanch_ManagementCenter_EventScript_BerryViewSlot1
+	case 2, LittlerootRanch_ManagementCenter_EventScript_BerryViewSlot2
+	case 3, LittlerootRanch_ManagementCenter_EventScript_BerryViewSlot3
+	case 4, LittlerootRanch_ManagementCenter_EventScript_BerryExit
+	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_BerryExit
+	end
+
+@ --- Set slot and jump to shared handler ---
+LittlerootRanch_ManagementCenter_EventScript_BerryViewSlot0:
+	setvar VAR_0x8004, 0
+	setvar VAR_0x8006, 0
+	goto LittlerootRanch_ManagementCenter_EventScript_BerryViewSlot
+LittlerootRanch_ManagementCenter_EventScript_BerryViewSlot1:
+	setvar VAR_0x8004, 1
+	setvar VAR_0x8006, 1
+	goto LittlerootRanch_ManagementCenter_EventScript_BerryViewSlot
+LittlerootRanch_ManagementCenter_EventScript_BerryViewSlot2:
+	setvar VAR_0x8004, 2
+	setvar VAR_0x8006, 2
+	goto LittlerootRanch_ManagementCenter_EventScript_BerryViewSlot
+LittlerootRanch_ManagementCenter_EventScript_BerryViewSlot3:
+	setvar VAR_0x8004, 3
+	setvar VAR_0x8006, 3
+	goto LittlerootRanch_ManagementCenter_EventScript_BerryViewSlot
+
+LittlerootRanch_ManagementCenter_EventScript_BerryViewSlot:
+	special BerryJobBoard_GetSlotState
+	@ State 0 = empty (fulfilled/collected) → wait until tomorrow
+	goto_if_eq VAR_RESULT, 0, LittlerootRanch_ManagementCenter_EventScript_BerrySlotPending
+	special BerryJobBoard_BufferRequestInfo
+	@ State 3 = declined → wait until tomorrow
+	goto_if_eq VAR_RESULT, 3, LittlerootRanch_ManagementCenter_EventScript_BerrySlotPending
+	@ State 2 = complete → auto-collect
+	goto_if_eq VAR_RESULT, 2, LittlerootRanch_ManagementCenter_EventScript_BerryComplete
+	@ Show request details
+	msgbox LittlerootRanch_ManagementCenter_Text_BerryRequestDetail, MSGBOX_DEFAULT
+	closemessage
+	@ Deliver / Decline / Back
+	dynmultipush LittlerootRanch_ManagementCenter_Text_BerryDeliver, 0
+	dynmultipush LittlerootRanch_ManagementCenter_Text_BerryDecline, 1
+	dynmultipush LittlerootRanch_ManagementCenter_Text_BerryBack, 2
+	dynmultistack 0, 0, FALSE, 4, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	switch VAR_RESULT
+	case 0, LittlerootRanch_ManagementCenter_EventScript_BerryDeliverStart
+	case 1, LittlerootRanch_ManagementCenter_EventScript_BerryDeclineConfirm
+	case 2, LittlerootRanch_ManagementCenter_EventScript_BerryMenu
+	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_BerryMenu
+	end
+
+@ --- Pending slot → wait message ---
+LittlerootRanch_ManagementCenter_EventScript_BerrySlotPending:
+	msgbox LittlerootRanch_ManagementCenter_Text_BerrySlotWait, MSGBOX_DEFAULT
+	closemessage
+	goto LittlerootRanch_ManagementCenter_EventScript_BerryMenu
+
+@ --- Collect reward (request complete) ---
+LittlerootRanch_ManagementCenter_EventScript_BerryComplete:
+	copyvar VAR_0x8004, VAR_0x8006
+	special BerryJobBoard_CollectReward
+	buffernumberstring STR_VAR_2, VAR_RESULT
+	playse SE_SHOP
+	msgbox LittlerootRanch_ManagementCenter_Text_BerryRewardCollected, MSGBOX_DEFAULT
+	waitse
+	closemessage
+	goto LittlerootRanch_ManagementCenter_EventScript_BerryMenu
+
+@ --- Deliver berries ---
+LittlerootRanch_ManagementCenter_EventScript_BerryDeliverStart:
+	copyvar VAR_0x8004, VAR_0x8006
+	special BerryJobBoard_CheckBerryInBag
+	goto_if_eq VAR_RESULT, 0, LittlerootRanch_ManagementCenter_EventScript_BerryNotEnough
+	@ Player has enough — deliver them
+	special BerryJobBoard_DeliverBerries
+	goto_if_eq VAR_RESULT, 1, LittlerootRanch_ManagementCenter_EventScript_BerryDeliverDone
+	@ Still in progress (shouldn't happen since we deliver all at once, but just in case)
+	msgbox LittlerootRanch_ManagementCenter_Text_BerryDelivered, MSGBOX_DEFAULT
+	closemessage
+	goto LittlerootRanch_ManagementCenter_EventScript_BerryMenu
+
+LittlerootRanch_ManagementCenter_EventScript_BerryDeliverDone:
+	msgbox LittlerootRanch_ManagementCenter_Text_BerryAllDelivered, MSGBOX_DEFAULT
+	closemessage
+	goto LittlerootRanch_ManagementCenter_EventScript_BerryComplete
+
+LittlerootRanch_ManagementCenter_EventScript_BerryNotEnough:
+	msgbox LittlerootRanch_ManagementCenter_Text_BerryNotEnoughBag, MSGBOX_DEFAULT
+	closemessage
+	goto LittlerootRanch_ManagementCenter_EventScript_BerryMenu
+
+@ --- Decline ---
+LittlerootRanch_ManagementCenter_EventScript_BerryDeclineConfirm:
+	msgbox LittlerootRanch_ManagementCenter_Text_BerryDeclineAsk, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LittlerootRanch_ManagementCenter_EventScript_BerryDeclineNo
+	copyvar VAR_0x8004, VAR_0x8006
+	special BerryJobBoard_DeclineRequest
+	goto_if_eq VAR_RESULT, 0, LittlerootRanch_ManagementCenter_EventScript_BerryDeclinedNoPay
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	playse SE_SHOP
+	msgbox LittlerootRanch_ManagementCenter_Text_BerryDeclinedPartial, MSGBOX_DEFAULT
+	waitse
+	closemessage
+	goto LittlerootRanch_ManagementCenter_EventScript_BerryMenu
+
+LittlerootRanch_ManagementCenter_EventScript_BerryDeclinedNoPay:
+	msgbox LittlerootRanch_ManagementCenter_Text_BerryDeclinedDone, MSGBOX_DEFAULT
+	closemessage
+	goto LittlerootRanch_ManagementCenter_EventScript_BerryMenu
+
+LittlerootRanch_ManagementCenter_EventScript_BerryDeclineNo:
+	closemessage
+	goto LittlerootRanch_ManagementCenter_EventScript_BerryMenu
+
+@ --- Exit ---
+LittlerootRanch_ManagementCenter_EventScript_BerryExit:
+	msgbox LittlerootRanch_ManagementCenter_Text_BerryBye, MSGBOX_DEFAULT
+	release
+	end
+
 @ ==============================================
 @ Strings - Menu
 @ ==============================================
@@ -1243,3 +1380,75 @@ LittlerootRanch_ManagementCenter_Text_JobSlotPending:
 LittlerootRanch_ManagementCenter_Text_JobBye:
 	.string "Check back tomorrow for\n"
 	.string "new requests!$"
+
+@ ==============================================
+@ Strings - Berry Board
+@ ==============================================
+LittlerootRanch_ManagementCenter_Text_BerryGreeting:
+	.string "Welcome to the BERRY BOARD!\p"
+	.string "Folks around here are looking\n"
+	.string "for specific BERRIES.\p"
+	.string "Which request interests you?$"
+
+LittlerootRanch_ManagementCenter_Text_BerrySlot1:
+	.string "Request 1$"
+
+LittlerootRanch_ManagementCenter_Text_BerrySlot2:
+	.string "Request 2$"
+
+LittlerootRanch_ManagementCenter_Text_BerrySlot3:
+	.string "Request 3$"
+
+LittlerootRanch_ManagementCenter_Text_BerrySlot4:
+	.string "Request 4$"
+
+LittlerootRanch_ManagementCenter_Text_BerryBack:
+	.string "Back$"
+
+LittlerootRanch_ManagementCenter_Text_BerryRequestDetail:
+	.string "Wanted: {STR_VAR_1}\n"
+	.string "Qty: {STR_VAR_2}   {STR_VAR_3}$"
+
+LittlerootRanch_ManagementCenter_Text_BerryDeliver:
+	.string "Deliver$"
+
+LittlerootRanch_ManagementCenter_Text_BerryDecline:
+	.string "Decline$"
+
+LittlerootRanch_ManagementCenter_Text_BerryDelivered:
+	.string "Thank you! We still need\n"
+	.string "a few more.$"
+
+LittlerootRanch_ManagementCenter_Text_BerryAllDelivered:
+	.string "That's everything!\n"
+	.string "The order is complete!$"
+
+LittlerootRanch_ManagementCenter_Text_BerryRewardCollected:
+	.string "Here's your reward:\n"
+	.string "¥{STR_VAR_2}! Thank you!$"
+
+LittlerootRanch_ManagementCenter_Text_BerryNotEnoughBag:
+	.string "You don't have enough of\n"
+	.string "that BERRY in your BAG.$"
+
+LittlerootRanch_ManagementCenter_Text_BerryDeclineAsk:
+	.string "Are you sure you want to\n"
+	.string "decline this request?$"
+
+LittlerootRanch_ManagementCenter_Text_BerryDeclinedPartial:
+	.string "Request declined.\p"
+	.string "Since you delivered some,\n"
+	.string "here's ¥{STR_VAR_1}.$"
+
+LittlerootRanch_ManagementCenter_Text_BerryDeclinedDone:
+	.string "Request declined.\n"
+	.string "Check back tomorrow.$"
+
+LittlerootRanch_ManagementCenter_Text_BerrySlotWait:
+	.string "No request here right now.\n"
+	.string "Check back tomorrow.$"
+
+LittlerootRanch_ManagementCenter_Text_BerryBye:
+	.string "Check back tomorrow for\n"
+	.string "new berry requests!$"
+

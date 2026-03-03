@@ -887,6 +887,22 @@ struct RanchJobBoard
     u16 lastRefreshDay;
 };
 
+struct BerryRequest
+{
+    u16 berryItem;     // ITEM_xxx_BERRY (ITEM_NONE = empty slot)
+    u8  quantity;      // How many needed (2-10)
+    u8  fulfilled;     // How many delivered so far
+    u8  difficulty;    // 1 = easy, 2 = medium, 3 = hard
+    bool8 declined;    // TRUE if player declined
+    u16 reward;        // Money reward
+};
+
+struct BerryJobBoard
+{
+    struct BerryRequest requests[BERRY_REQUEST_COUNT];
+    u16 lastRefreshDay;
+};
+
 struct LilycoveLadyQuiz
 {
     /*0x000*/ u8 id;
@@ -1162,6 +1178,7 @@ struct SaveBlock1
     /*0x3030*/ struct DayCare ranchSlots[RANCH_SLOT_COUNT];
     /*0x3030*/ struct BoxPokemon ranchThirdMon[RANCH_THIRD_SLOT_COUNT]; // 3rd mon slot for pens 0-1
     struct RanchJobBoard ranchJobBoard;
+    struct BerryJobBoard berryJobBoard;
 #if FREE_LINK_BATTLE_RECORDS == FALSE
     /*0x3150*/ struct LinkBattleRecords linkBattleRecords;
 #endif //FREE_LINK_BATTLE_RECORDS
