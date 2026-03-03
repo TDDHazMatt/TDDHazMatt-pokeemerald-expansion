@@ -11,7 +11,9 @@
 #include "map_name_popup.h"
 #include "palette.h"
 #include "region_map.h"
+#include "overworld.h"
 #include "rtc.h"
+#include "datetime.h"
 #include "start_menu.h"
 #include "string_util.h"
 #include "task.h"
@@ -313,6 +315,38 @@ static const u8 sRegionMapSectionId_To_PopUpThemeIdMapping_BW[] =
     [MAPSEC_TRAINER_HILL - KANTO_MAPSEC_COUNT] = MAPPOPUP_THEME_BW_DEFAULT,
 };
 
+static const u8 sText_TimeOfDay_Morning[] = _("Morning");
+static const u8 sText_TimeOfDay_Day[]     = _("Day");
+static const u8 sText_TimeOfDay_Evening[] = _("Evening");
+static const u8 sText_TimeOfDay_Night[]   = _("Night");
+
+static const u8 *const sTimeOfDayStrings[] =
+{
+    [TIME_MORNING] = sText_TimeOfDay_Morning,
+    [TIME_DAY]     = sText_TimeOfDay_Day,
+    [TIME_EVENING] = sText_TimeOfDay_Evening,
+    [TIME_NIGHT]   = sText_TimeOfDay_Night,
+};
+
+static const u8 sText_DayOfWeek_Sun[] = _("Sun");
+static const u8 sText_DayOfWeek_Mon[] = _("Mon");
+static const u8 sText_DayOfWeek_Tue[] = _("Tue");
+static const u8 sText_DayOfWeek_Wed[] = _("Wed");
+static const u8 sText_DayOfWeek_Thu[] = _("Thu");
+static const u8 sText_DayOfWeek_Fri[] = _("Fri");
+static const u8 sText_DayOfWeek_Sat[] = _("Sat");
+
+static const u8 *const sDayOfWeekStrings[WEEKDAY_COUNT] =
+{
+    [WEEKDAY_SUN] = sText_DayOfWeek_Sun,
+    [WEEKDAY_MON] = sText_DayOfWeek_Mon,
+    [WEEKDAY_TUE] = sText_DayOfWeek_Tue,
+    [WEEKDAY_WED] = sText_DayOfWeek_Wed,
+    [WEEKDAY_THU] = sText_DayOfWeek_Thu,
+    [WEEKDAY_FRI] = sText_DayOfWeek_Fri,
+    [WEEKDAY_SAT] = sText_DayOfWeek_Sat,
+};
+
 static const u8 sText_PyramidFloor1[] = _("PYRAMID FLOOR 1");
 static const u8 sText_PyramidFloor2[] = _("PYRAMID FLOOR 2");
 static const u8 sText_PyramidFloor3[] = _("PYRAMID FLOOR 3");
@@ -507,13 +541,46 @@ void HideMapNamePopUpWindow(void)
 static void UpdateSecondaryPopUpWindow(u8 secondaryPopUpWindowId)
 {
     u8 mapDisplayHeader[24];
+    u8 todBuffer[24];
+    u8 dowBuffer[24];
     u8 *withoutPrefixPtr = &(mapDisplayHeader[0]);
+    u8 timeX, todX;
+    u8 dow;
 
+    // Draw clock time on the right
     if (OW_POPUP_BW_TIME_MODE != OW_POPUP_BW_TIME_NONE)
     {
         RtcCalcLocalTime();
         FormatDecimalTimeWithoutSeconds(withoutPrefixPtr, gLocalTime.hours, gLocalTime.minutes, OW_POPUP_BW_TIME_MODE == OW_POPUP_BW_TIME_24_HR);
-        AddTextPrinterParameterized(secondaryPopUpWindowId, FONT_SMALL, mapDisplayHeader, GetStringRightAlignXOffset(FONT_SMALL, mapDisplayHeader, DISPLAY_WIDTH) - 5, 8, TEXT_SKIP_DRAW, NULL);
+        timeX = GetStringRightAlignXOffset(FONT_SMALL, mapDisplayHeader, DISPLAY_WIDTH) - 5;
+        AddTextPrinterParameterized(secondaryPopUpWindowId, FONT_SMALL, mapDisplayHeader, timeX, 8, TEXT_SKIP_DRAW, NULL);
+
+        // Draw time-of-day label just to the left of the time
+        if (gTimeOfDay < ARRAY_COUNT(sTimeOfDayStrings))
+        {
+            StringCopy(todBuffer, sTimeOfDayStrings[gTimeOfDay]);
+            todX = timeX - GetStringWidth(FONT_SMALL, todBuffer, 0) - 4;
+            AddTextPrinterParameterized(secondaryPopUpWindowId, FONT_SMALL, todBuffer, todX, 8, TEXT_SKIP_DRAW, NULL);
+
+            // Draw day-of-week label just to the left of the time-of-day
+            // Use direct modular arithmetic instead of GetDayOfWeek() to avoid
+            // the O(n) DateTime_AddDays loop with large fake RTC day counts
+            dow = (gGen3Epoch.dayOfWeek + gLocalTime.days) % WEEKDAY_COUNT;
+            if (dow < WEEKDAY_COUNT)
+            {
+                StringCopy(dowBuffer, sDayOfWeekStrings[dow]);
+                AddTextPrinterParameterized(secondaryPopUpWindowId, FONT_SMALL, dowBuffer, todX - GetStringWidth(FONT_SMALL, dowBuffer, 0) - 4, 8, TEXT_SKIP_DRAW, NULL);
+            }
+        }
+    }
+    else
+    {
+        // No time display, show time-of-day label right-aligned instead
+        if (gTimeOfDay < ARRAY_COUNT(sTimeOfDayStrings))
+        {
+            StringCopy(withoutPrefixPtr, sTimeOfDayStrings[gTimeOfDay]);
+            AddTextPrinterParameterized(secondaryPopUpWindowId, FONT_SMALL, mapDisplayHeader, GetStringRightAlignXOffset(FONT_SMALL, mapDisplayHeader, DISPLAY_WIDTH) - 5, 8, TEXT_SKIP_DRAW, NULL);
+        }
     }
     CopyWindowToVram(secondaryPopUpWindowId, COPYWIN_FULL);
 }

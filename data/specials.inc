@@ -583,3 +583,4 @@ gSpecials::
 	def_special RanchJobBoard_CheckPartyMon
 	def_special RanchJobBoard_DeliverMon
 	def_special RanchJobBoard_CollectReward
+	def_special SleepUntilTimeOfDay

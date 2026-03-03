@@ -300,3 +300,80 @@ PlayersHouse_2F_Text_ItsAGameCube:
 	.string "It's a Nintendo GameCube.\p"
 	.string "A Game Boy Advance is connected to\n"
 	.string "serve as the Controller.$"
+
+@ Bed sleep-until script (shared between both player houses)
+PlayersHouse_2F_EventScript_Bed::
+	lockall
+	msgbox PlayersHouse_2F_Text_SleepUntil, MSGBOX_DEFAULT
+	dynmultipush PlayersHouse_2F_Text_Morning, 0
+	dynmultipush PlayersHouse_2F_Text_Day, 1
+	dynmultipush PlayersHouse_2F_Text_Evening, 2
+	dynmultipush PlayersHouse_2F_Text_Night, 3
+	dynmultipush PlayersHouse_2F_Text_Cancel, 5
+	dynmultistack 0, 0, FALSE, 5, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	switch VAR_RESULT
+	case 0, PlayersHouse_2F_EventScript_SleepMorning
+	case 1, PlayersHouse_2F_EventScript_SleepDay
+	case 2, PlayersHouse_2F_EventScript_SleepEvening
+	case 3, PlayersHouse_2F_EventScript_SleepNight
+	case 5, PlayersHouse_2F_EventScript_SleepCancel
+	case MULTI_B_PRESSED, PlayersHouse_2F_EventScript_SleepCancel
+	end
+
+PlayersHouse_2F_EventScript_SleepMorning::
+	setvar VAR_0x8004, 0
+	goto PlayersHouse_2F_EventScript_DoSleep
+	end
+
+PlayersHouse_2F_EventScript_SleepDay::
+	setvar VAR_0x8004, 1
+	goto PlayersHouse_2F_EventScript_DoSleep
+	end
+
+PlayersHouse_2F_EventScript_SleepEvening::
+	setvar VAR_0x8004, 2
+	goto PlayersHouse_2F_EventScript_DoSleep
+	end
+
+PlayersHouse_2F_EventScript_SleepNight::
+	setvar VAR_0x8004, 3
+	goto PlayersHouse_2F_EventScript_DoSleep
+	end
+
+PlayersHouse_2F_EventScript_DoSleep::
+	closemessage
+	fadescreen FADE_TO_BLACK
+	special SleepUntilTimeOfDay
+	playse SE_SAVE
+	delay 60
+	fadescreen FADE_FROM_BLACK
+	special HealPlayerParty
+	msgbox PlayersHouse_2F_Text_WokeUp, MSGBOX_DEFAULT
+	releaseall
+	end
+
+PlayersHouse_2F_EventScript_SleepCancel::
+	closemessage
+	releaseall
+	end
+
+PlayersHouse_2F_Text_SleepUntil:
+	.string "Sleep until?$"
+
+PlayersHouse_2F_Text_Morning:
+	.string "Morning$"
+
+PlayersHouse_2F_Text_Day:
+	.string "Day$"
+
+PlayersHouse_2F_Text_Evening:
+	.string "Evening$"
+
+PlayersHouse_2F_Text_Night:
+	.string "Night$"
+
+PlayersHouse_2F_Text_Cancel:
+	.string "Cancel$"
+
+PlayersHouse_2F_Text_WokeUp:
+	.string "{PLAYER} woke up feeling rested!$"

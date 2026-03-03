@@ -219,6 +219,8 @@ EWRAM_DATA static bool8 sIsAmbientCryWaterMon = FALSE;
 EWRAM_DATA static u8 sHoursOverride = 0; // used to override apparent time of day hours
 EWRAM_DATA struct LinkPlayerObjectEvent gLinkPlayerObjectEvents[4] = {0};
 EWRAM_DATA bool8 gExitStairsMovementDisabled = FALSE;
+EWRAM_DATA static u8 sPrevTimeOfDay = 0;
+EWRAM_DATA static bool8 sPrevTimeOfDayInitialized = FALSE;
 
 static const struct WarpData sDummyWarpData =
 {
@@ -1623,6 +1625,10 @@ void UpdateTimeOfDay(void)
         gTimeBlend.startBlend = gTimeBlend.endBlend = gTimeOfDayBlend[TIME_DAY];
         gTimeOfDay = TIME_DAY;
     }
+
+    // Show map popup when time of day transitions
+    // (actual popup is triggered from OverworldBasic to ensure window system is ready)
+    sPrevTimeOfDay = gTimeOfDay;
 }
 
 #undef MORNING_HOUR_MIDDLE
@@ -1719,7 +1725,14 @@ static void OverworldBasic(void)
         u32 *bld0 = (u32*)&cachedBlend;
         u32 *bld1 = (u32*)&gTimeBlend;
         gTimeUpdateCounter = (SECONDS_PER_MINUTE * 60 / FakeRtc_GetSecondsRatio());
-        UpdateTimeOfDay();
+        {
+            u8 prevTimeOfDay = sPrevTimeOfDay;
+            UpdateTimeOfDay();
+            // Show map popup when time of day transitions
+            if (sPrevTimeOfDayInitialized && gTimeOfDay != prevTimeOfDay)
+                ShowMapNamePopup();
+            sPrevTimeOfDayInitialized = TRUE;
+        }
         FormChangeTimeUpdate();
         if (MapHasNaturalLight(gMapHeader.mapType) &&
            (bld0[0] != bld1[0]
