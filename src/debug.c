@@ -3058,15 +3058,37 @@ static void DebugAction_Give_MaxBattlePoints(u8 taskId)
 
 static void DebugAction_Give_DayCareEgg(u8 taskId)
 {
-    s32 emptySlot = Daycare_FindEmptySpot(&gSaveBlock1Ptr->ranchSlots[0]);
-    if (emptySlot == 0) // no daycare mons
-        Debug_DestroyMenu_Full_Script(taskId, DebugScript_ZeroDaycareMons);
-    else if (emptySlot == 1) // 1 daycare mon
-        Debug_DestroyMenu_Full_Script(taskId, DebugScript_OneDaycareMons);
-    else if (GetDaycareCompatibilityScore(&gSaveBlock1Ptr->ranchSlots[0]) == PARENTS_INCOMPATIBLE) // not compatible parents
-        Debug_DestroyMenu_Full_Script(taskId, DebugScript_DaycareMonsNotCompatible);
-    else // 2 pokemon which can have a pokemon baby together
+    u32 i;
+    u8 savedSlot = gRanchActiveSlot;
+    bool8 triggeredAny = FALSE;
+
+    for (i = 0; i < RANCH_SLOT_COUNT; i++)
+    {
+        struct DayCare *daycare = &gSaveBlock1Ptr->ranchSlots[i];
+
+        // Skip pens without 2 mons or incompatible parents
+        if (CountPokemonInDaycare(daycare) < 2)
+            continue;
+        if (GetDaycareCompatibilityScore(daycare) == PARENTS_INCOMPATIBLE)
+            continue;
+        // Skip pens that already have a pending egg
+        if (daycare->offspringPersonality != 0)
+            continue;
+
+        gRanchActiveSlot = i;
         TriggerPendingDaycareEgg();
+        triggeredAny = TRUE;
+    }
+
+    gRanchActiveSlot = savedSlot;
+
+    if (!triggeredAny)
+        Debug_DestroyMenu_Full_Script(taskId, DebugScript_DaycareMonsNotCompatible);
+    else
+    {
+        Debug_DestroyMenu_Full(taskId);
+        ScriptContext_Enable();
+    }
 }
 
 // *******************************

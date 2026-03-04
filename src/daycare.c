@@ -948,6 +948,58 @@ static const struct {
     { SPECIES_PICHU, ITEM_LIGHT_BALL, MOVE_VOLT_TACKLE },
 };
 
+#if P_BREEDING_MUTATIONS == TRUE
+// Breeding Mutation Table
+// When a mutation roll succeeds (1 in P_BREEDING_MUTATION_CHANCE), the egg species
+// is looked up here using both parents' base egg species.
+// If a match is found, the egg becomes 'mutatedSpecies' instead.
+static const struct {
+    u16 motherBaseSpecies;   // Base egg species of the mother
+    u16 fatherBaseSpecies;   // Base egg species of the father
+    u16 mutatedSpecies;      // The mutated offspring species
+} sBreedingMutationTable[] =
+{
+    // Mother,              Father,              Mutated Offspring
+    // --- Route 101 / 102 / 103 examples ---
+    { SPECIES_ZIGZAGOON,    SPECIES_POOCHYENA,   SPECIES_ZIGZAGOON_GALAR },
+    { SPECIES_POOCHYENA,    SPECIES_ZIGZAGOON,   SPECIES_NICKIT },
+    { SPECIES_LOTAD,        SPECIES_WINGULL,      SPECIES_DUCKLETT },
+    { SPECIES_WINGULL,      SPECIES_LOTAD,        SPECIES_PSYDUCK },
+    { SPECIES_SEEDOT,       SPECIES_POOCHYENA,   SPECIES_ZORUA },
+    { SPECIES_SURSKIT,      SPECIES_LOTAD,        SPECIES_DEWPIDER },
+    { SPECIES_WURMPLE,      SPECIES_SURSKIT,      SPECIES_WIMPOD },
+};
+
+static u16 TryApplyBreedingMutation(u16 species, struct DayCare *daycare, u8 *parentSlots)
+{
+    u32 i;
+    u16 motherSpecies, fatherSpecies;
+    u16 motherBaseSpecies, fatherBaseSpecies;
+
+    // 1 in P_BREEDING_MUTATION_CHANCE chance to attempt a mutation
+    if ((Random() % P_BREEDING_MUTATION_CHANCE) != 0)
+        return species;
+
+    // Get the base egg species of each parent (so evolved forms match too)
+    motherSpecies = GetBoxMonData(&daycare->mons[parentSlots[0]].mon, MON_DATA_SPECIES);
+    fatherSpecies = GetBoxMonData(&daycare->mons[parentSlots[1]].mon, MON_DATA_SPECIES);
+    motherBaseSpecies = GetEggSpecies(motherSpecies);
+    fatherBaseSpecies = GetEggSpecies(fatherSpecies);
+
+    for (i = 0; i < ARRAY_COUNT(sBreedingMutationTable); i++)
+    {
+        if (sBreedingMutationTable[i].motherBaseSpecies == motherBaseSpecies
+         && sBreedingMutationTable[i].fatherBaseSpecies == fatherBaseSpecies)
+        {
+            return sBreedingMutationTable[i].mutatedSpecies;
+        }
+    }
+
+    // No match found in table, keep original species
+    return species;
+}
+#endif // P_BREEDING_MUTATIONS
+
 static void GiveMoveIfItem(struct Pokemon *mon, struct DayCare *daycare)
 {
     u16 i, species = GetMonData(mon, MON_DATA_SPECIES);
@@ -1058,6 +1110,9 @@ static void _GiveEggFromDaycare(struct DayCare *daycare)
         return;
 
     species = DetermineEggSpeciesAndParentSlots(daycare, parentSlots);
+#if P_BREEDING_MUTATIONS == TRUE
+    species = TryApplyBreedingMutation(species, daycare, parentSlots);
+#endif
     if (P_INCENSE_BREEDING < GEN_9)
         AlterEggSpeciesWithIncenseItem(&species, daycare);
     SetInitialEggData(&egg, species, daycare);
