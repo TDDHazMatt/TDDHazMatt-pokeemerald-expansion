@@ -52,6 +52,8 @@ LittlerootRanch_ManagementCenter_EventScript_PenMenu:
 @ --- Pen is empty ---
 LittlerootRanch_ManagementCenter_EventScript_PenEmpty:
 	closemessage
+	special RanchHasDiffuser
+	goto_if_eq VAR_RESULT, 1, LittlerootRanch_ManagementCenter_EventScript_PenEmpty_Diffuser
 	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuDeposit, 0
 	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuBack, 1
 	dynmultistack 0, 0, FALSE, 3, FALSE, 0, DYN_MULTICHOICE_CB_NONE
@@ -61,12 +63,32 @@ LittlerootRanch_ManagementCenter_EventScript_PenEmpty:
 	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_PenSelect
 	end
 
+LittlerootRanch_ManagementCenter_EventScript_PenEmpty_Diffuser:
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuDeposit, 0
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuIncense, 1
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuBack, 2
+	dynmultistack 0, 0, FALSE, 4, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	switch VAR_RESULT
+	case 0, LittlerootRanch_ManagementCenter_EventScript_DepositMon
+	case 1, LittlerootRanch_ManagementCenter_EventScript_ManageIncense
+	case 2, LittlerootRanch_ManagementCenter_EventScript_PenSelect
+	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_PenSelect
+	end
+
 @ --- One mon in pen ---
 LittlerootRanch_ManagementCenter_EventScript_PenOneMon:
 	closemessage
 	special RanchHasTrainer
-	goto_if_eq VAR_RESULT, 1, LittlerootRanch_ManagementCenter_EventScript_PenOneMon_Train
-	@ No trainer — Deposit / Withdraw / Back
+	copyvar VAR_0x8006, VAR_RESULT
+	special RanchHasDiffuser
+	copyvar VAR_0x8007, VAR_RESULT
+	goto_if_eq VAR_0x8006, 0, LittlerootRanch_ManagementCenter_EventScript_PenOneMon_NoTrain
+	goto_if_eq VAR_0x8007, 1, LittlerootRanch_ManagementCenter_EventScript_PenOneMon_TrainDiffuser
+	goto LittlerootRanch_ManagementCenter_EventScript_PenOneMon_Train
+
+LittlerootRanch_ManagementCenter_EventScript_PenOneMon_NoTrain:
+	goto_if_eq VAR_0x8007, 1, LittlerootRanch_ManagementCenter_EventScript_PenOneMon_Diffuser
+	@ No trainer, no diffuser — Deposit / Withdraw / Back
 	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuDeposit, 0
 	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuWithdraw, 1
 	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuBack, 2
@@ -92,12 +114,51 @@ LittlerootRanch_ManagementCenter_EventScript_PenOneMon_Train:
 	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_PenSelect
 	end
 
+LittlerootRanch_ManagementCenter_EventScript_PenOneMon_Diffuser:
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuDeposit, 0
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuWithdraw, 1
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuIncense, 2
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuBack, 3
+	dynmultistack 0, 0, FALSE, 5, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	switch VAR_RESULT
+	case 0, LittlerootRanch_ManagementCenter_EventScript_DepositMon
+	case 1, LittlerootRanch_ManagementCenter_EventScript_WithdrawMon
+	case 2, LittlerootRanch_ManagementCenter_EventScript_ManageIncense
+	case 3, LittlerootRanch_ManagementCenter_EventScript_PenSelect
+	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_PenSelect
+	end
+
+LittlerootRanch_ManagementCenter_EventScript_PenOneMon_TrainDiffuser:
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuDeposit, 0
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuWithdraw, 1
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuTrain, 2
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuIncense, 3
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuBack, 4
+	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	switch VAR_RESULT
+	case 0, LittlerootRanch_ManagementCenter_EventScript_DepositMon
+	case 1, LittlerootRanch_ManagementCenter_EventScript_WithdrawMon
+	case 2, LittlerootRanch_ManagementCenter_EventScript_TrainToggle
+	case 3, LittlerootRanch_ManagementCenter_EventScript_ManageIncense
+	case 4, LittlerootRanch_ManagementCenter_EventScript_PenSelect
+	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_PenSelect
+	end
+
 @ --- Two mons, no egg yet ---
 LittlerootRanch_ManagementCenter_EventScript_PenTwoMons:
 	closemessage
 	special RanchHasTrainer
-	goto_if_eq VAR_RESULT, 1, LittlerootRanch_ManagementCenter_EventScript_PenTwoMons_Train
-	@ No trainer — Withdraw / Compatibility / Back
+	copyvar VAR_0x8006, VAR_RESULT
+	special RanchHasDiffuser
+	copyvar VAR_0x8007, VAR_RESULT
+	@ Branch on trainer + diffuser combos
+	goto_if_eq VAR_0x8006, 0, LittlerootRanch_ManagementCenter_EventScript_PenTwoMons_NoTrain
+	goto_if_eq VAR_0x8007, 1, LittlerootRanch_ManagementCenter_EventScript_PenTwoMons_TrainDiffuser
+	goto LittlerootRanch_ManagementCenter_EventScript_PenTwoMons_Train
+
+LittlerootRanch_ManagementCenter_EventScript_PenTwoMons_NoTrain:
+	goto_if_eq VAR_0x8007, 1, LittlerootRanch_ManagementCenter_EventScript_PenTwoMons_Diffuser
+	@ No trainer, no diffuser — Withdraw / Compatibility / Back
 	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuWithdraw, 0
 	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuCompatibility, 1
 	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuBack, 2
@@ -123,12 +184,50 @@ LittlerootRanch_ManagementCenter_EventScript_PenTwoMons_Train:
 	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_PenSelect
 	end
 
+LittlerootRanch_ManagementCenter_EventScript_PenTwoMons_Diffuser:
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuWithdraw, 0
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuCompatibility, 1
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuIncense, 2
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuBack, 3
+	dynmultistack 0, 0, FALSE, 5, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	switch VAR_RESULT
+	case 0, LittlerootRanch_ManagementCenter_EventScript_WithdrawMon
+	case 1, LittlerootRanch_ManagementCenter_EventScript_CheckCompat
+	case 2, LittlerootRanch_ManagementCenter_EventScript_ManageIncense
+	case 3, LittlerootRanch_ManagementCenter_EventScript_PenSelect
+	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_PenSelect
+	end
+
+LittlerootRanch_ManagementCenter_EventScript_PenTwoMons_TrainDiffuser:
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuWithdraw, 0
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuCompatibility, 1
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuTrain, 2
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuIncense, 3
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuBack, 4
+	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	switch VAR_RESULT
+	case 0, LittlerootRanch_ManagementCenter_EventScript_WithdrawMon
+	case 1, LittlerootRanch_ManagementCenter_EventScript_CheckCompat
+	case 2, LittlerootRanch_ManagementCenter_EventScript_TrainToggle
+	case 3, LittlerootRanch_ManagementCenter_EventScript_ManageIncense
+	case 4, LittlerootRanch_ManagementCenter_EventScript_PenSelect
+	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_PenSelect
+	end
+
 @ --- Egg waiting ---
 LittlerootRanch_ManagementCenter_EventScript_PenEggWaiting:
 	closemessage
 	special RanchHasTrainer
-	goto_if_eq VAR_RESULT, 1, LittlerootRanch_ManagementCenter_EventScript_PenEggWaiting_Train
-	@ No trainer — TakeEgg / Withdraw / Back
+	copyvar VAR_0x8006, VAR_RESULT
+	special RanchHasDiffuser
+	copyvar VAR_0x8007, VAR_RESULT
+	goto_if_eq VAR_0x8006, 0, LittlerootRanch_ManagementCenter_EventScript_PenEggWaiting_NoTrain
+	goto_if_eq VAR_0x8007, 1, LittlerootRanch_ManagementCenter_EventScript_PenEggWaiting_TrainDiffuser
+	goto LittlerootRanch_ManagementCenter_EventScript_PenEggWaiting_Train
+
+LittlerootRanch_ManagementCenter_EventScript_PenEggWaiting_NoTrain:
+	goto_if_eq VAR_0x8007, 1, LittlerootRanch_ManagementCenter_EventScript_PenEggWaiting_Diffuser
+	@ No trainer, no diffuser — TakeEgg / Withdraw / Back
 	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuTakeEgg, 0
 	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuWithdraw, 1
 	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuBack, 2
@@ -151,6 +250,36 @@ LittlerootRanch_ManagementCenter_EventScript_PenEggWaiting_Train:
 	case 1, LittlerootRanch_ManagementCenter_EventScript_WithdrawMon
 	case 2, LittlerootRanch_ManagementCenter_EventScript_TrainToggle
 	case 3, LittlerootRanch_ManagementCenter_EventScript_PenSelect
+	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_PenSelect
+	end
+
+LittlerootRanch_ManagementCenter_EventScript_PenEggWaiting_Diffuser:
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuTakeEgg, 0
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuWithdraw, 1
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuIncense, 2
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuBack, 3
+	dynmultistack 0, 0, FALSE, 5, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	switch VAR_RESULT
+	case 0, LittlerootRanch_ManagementCenter_EventScript_TakeEgg
+	case 1, LittlerootRanch_ManagementCenter_EventScript_WithdrawMon
+	case 2, LittlerootRanch_ManagementCenter_EventScript_ManageIncense
+	case 3, LittlerootRanch_ManagementCenter_EventScript_PenSelect
+	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_PenSelect
+	end
+
+LittlerootRanch_ManagementCenter_EventScript_PenEggWaiting_TrainDiffuser:
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuTakeEgg, 0
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuWithdraw, 1
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuTrain, 2
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuIncense, 3
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuBack, 4
+	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	switch VAR_RESULT
+	case 0, LittlerootRanch_ManagementCenter_EventScript_TakeEgg
+	case 1, LittlerootRanch_ManagementCenter_EventScript_WithdrawMon
+	case 2, LittlerootRanch_ManagementCenter_EventScript_TrainToggle
+	case 3, LittlerootRanch_ManagementCenter_EventScript_ManageIncense
+	case 4, LittlerootRanch_ManagementCenter_EventScript_PenSelect
 	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_PenSelect
 	end
 
@@ -475,6 +604,7 @@ LittlerootRanch_ManagementCenter_EventScript_UpgradeNPC::
 LittlerootRanch_ManagementCenter_EventScript_UpgradeMenu:
 	@ Build menu dynamically — hide maxed-out upgrades
 	@ VAR_0x8006 tracks the next menu id
+	closemessage
 	setvar VAR_0x8006, 0
 
 	@ "Add a Pen" — if pens < 8
@@ -505,9 +635,18 @@ LittlerootRanch_ManagementCenter_EventScript_UpgradeCheckAssistant:
 	@ "Add Pokemon Assistant" — if extra mons < 2
 	goto_if_ge VAR_RANCH_EXTRA_MONS, 2, LittlerootRanch_ManagementCenter_EventScript_UpgradeSkipAssistant
 	dynmultipush LittlerootRanch_ManagementCenter_Text_UpgradeAddAssistant, 2
-	goto LittlerootRanch_ManagementCenter_EventScript_UpgradeCheckBerryFields
+	goto LittlerootRanch_ManagementCenter_EventScript_UpgradeCheckDiffuser
 
 LittlerootRanch_ManagementCenter_EventScript_UpgradeSkipAssistant:
+	goto LittlerootRanch_ManagementCenter_EventScript_UpgradeCheckDiffuser
+
+LittlerootRanch_ManagementCenter_EventScript_UpgradeCheckDiffuser:
+	@ "Incense Diffuser" — if diffusers < 8
+	goto_if_ge VAR_RANCH_DIFFUSERS_PURCHASED, 8, LittlerootRanch_ManagementCenter_EventScript_UpgradeSkipDiffuser
+	dynmultipush LittlerootRanch_ManagementCenter_Text_UpgradeAddDiffuser, 3
+	goto LittlerootRanch_ManagementCenter_EventScript_UpgradeCheckBerryFields
+
+LittlerootRanch_ManagementCenter_EventScript_UpgradeSkipDiffuser:
 	goto LittlerootRanch_ManagementCenter_EventScript_UpgradeCheckBerryFields
 
 LittlerootRanch_ManagementCenter_EventScript_UpgradeCheckBerryFields:
@@ -544,7 +683,7 @@ LittlerootRanch_ManagementCenter_EventScript_UpgradeFinishMenu:
 	case 0, LittlerootRanch_ManagementCenter_EventScript_BuyPen
 	case 1, LittlerootRanch_ManagementCenter_EventScript_BuyTrainer
 	case 2, LittlerootRanch_ManagementCenter_EventScript_BuyAssistant
-	case 3, LittlerootRanch_ManagementCenter_EventScript_UpgradeExit
+	case 3, LittlerootRanch_ManagementCenter_EventScript_BuyDiffuser
 	case 4, LittlerootRanch_ManagementCenter_EventScript_BuyBerryFields
 	case 5, LittlerootRanch_ManagementCenter_EventScript_BuyRanchCenter
 	case 6, LittlerootRanch_ManagementCenter_EventScript_BuyRanchEast
@@ -705,6 +844,125 @@ LittlerootRanch_ManagementCenter_EventScript_BuyRanchEast:
 	waitse
 	closemessage
 	goto LittlerootRanch_ManagementCenter_EventScript_UpgradeMenu
+
+@ --- Buy an Incense Diffuser ---
+LittlerootRanch_ManagementCenter_EventScript_BuyDiffuser:
+	setvar VAR_0x8005, 3000
+	msgbox LittlerootRanch_ManagementCenter_Text_UpgradeDiffuserCost, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LittlerootRanch_ManagementCenter_EventScript_UpgradeDecline
+	specialvar VAR_RESULT, IsEnoughForCostInVar0x8005
+	goto_if_eq VAR_RESULT, 0, LittlerootRanch_ManagementCenter_EventScript_UpgradeNoMoney
+	special SubtractMoneyFromVar0x8005
+	playse SE_SHOP
+	addvar VAR_RANCH_DIFFUSERS_PURCHASED, 1
+	msgbox LittlerootRanch_ManagementCenter_Text_UpgradeDiffuserDone, MSGBOX_DEFAULT
+	waitse
+	closemessage
+	goto LittlerootRanch_ManagementCenter_EventScript_UpgradeMenu
+
+@ ──────────────────────────────────────────────
+@ Incense Diffuser Management (from pen sub-menu)
+@ ──────────────────────────────────────────────
+LittlerootRanch_ManagementCenter_EventScript_ManageIncense:
+	special RanchGetInstalledIncense
+	goto_if_ne VAR_RESULT, 0, LittlerootRanch_ManagementCenter_EventScript_IncenseInstalled
+	@ No incense installed
+	msgbox LittlerootRanch_ManagementCenter_Text_IncenseEmpty, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LittlerootRanch_ManagementCenter_EventScript_BackToPen
+	@ Open bag to choose an incense
+	goto LittlerootRanch_ManagementCenter_EventScript_ChooseIncense
+	end
+
+LittlerootRanch_ManagementCenter_EventScript_IncenseInstalled:
+	@ STR_VAR_1 has the incense name
+	msgbox LittlerootRanch_ManagementCenter_Text_IncenseCurrently, MSGBOX_DEFAULT
+	closemessage
+	dynmultipush LittlerootRanch_ManagementCenter_Text_IncenseReplace, 0
+	dynmultipush LittlerootRanch_ManagementCenter_Text_IncenseRemove, 1
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuBack, 2
+	dynmultistack 0, 0, FALSE, 4, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	switch VAR_RESULT
+	case 0, LittlerootRanch_ManagementCenter_EventScript_ChooseIncense
+	case 1, LittlerootRanch_ManagementCenter_EventScript_DoRemoveIncense
+	case 2, LittlerootRanch_ManagementCenter_EventScript_BackToPen
+	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_BackToPen
+	end
+
+LittlerootRanch_ManagementCenter_EventScript_ChooseIncense:
+	closemessage
+	dynmultipush LittlerootRanch_ManagementCenter_Text_IncLax, 0
+	dynmultipush LittlerootRanch_ManagementCenter_Text_IncSea, 1
+	dynmultipush LittlerootRanch_ManagementCenter_Text_IncFull, 2
+	dynmultipush LittlerootRanch_ManagementCenter_Text_IncLuck, 3
+	dynmultipush LittlerootRanch_ManagementCenter_Text_IncOdd, 4
+	dynmultipush LittlerootRanch_ManagementCenter_Text_IncPure, 5
+	dynmultipush LittlerootRanch_ManagementCenter_Text_IncRock, 6
+	dynmultipush LittlerootRanch_ManagementCenter_Text_IncRose, 7
+	dynmultipush LittlerootRanch_ManagementCenter_Text_IncWave, 8
+	dynmultipush LittlerootRanch_ManagementCenter_Text_IncMutative, 9
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuBack, 10
+	dynmultistack 0, 0, FALSE, 6, TRUE, 0, DYN_MULTICHOICE_CB_NONE
+	switch VAR_RESULT
+	case 0, LittlerootRanch_ManagementCenter_EventScript_InstallLax
+	case 1, LittlerootRanch_ManagementCenter_EventScript_InstallSea
+	case 2, LittlerootRanch_ManagementCenter_EventScript_InstallFull
+	case 3, LittlerootRanch_ManagementCenter_EventScript_InstallLuck
+	case 4, LittlerootRanch_ManagementCenter_EventScript_InstallOdd
+	case 5, LittlerootRanch_ManagementCenter_EventScript_InstallPure
+	case 6, LittlerootRanch_ManagementCenter_EventScript_InstallRock
+	case 7, LittlerootRanch_ManagementCenter_EventScript_InstallRose
+	case 8, LittlerootRanch_ManagementCenter_EventScript_InstallWave
+	case 9, LittlerootRanch_ManagementCenter_EventScript_InstallMutative
+	case 10, LittlerootRanch_ManagementCenter_EventScript_BackToPen
+	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_BackToPen
+	end
+
+LittlerootRanch_ManagementCenter_EventScript_InstallLax:
+	setvar VAR_0x8004, ITEM_LAX_INCENSE
+	goto LittlerootRanch_ManagementCenter_EventScript_DoInstallIncense
+LittlerootRanch_ManagementCenter_EventScript_InstallSea:
+	setvar VAR_0x8004, ITEM_SEA_INCENSE
+	goto LittlerootRanch_ManagementCenter_EventScript_DoInstallIncense
+LittlerootRanch_ManagementCenter_EventScript_InstallFull:
+	setvar VAR_0x8004, ITEM_FULL_INCENSE
+	goto LittlerootRanch_ManagementCenter_EventScript_DoInstallIncense
+LittlerootRanch_ManagementCenter_EventScript_InstallLuck:
+	setvar VAR_0x8004, ITEM_LUCK_INCENSE
+	goto LittlerootRanch_ManagementCenter_EventScript_DoInstallIncense
+LittlerootRanch_ManagementCenter_EventScript_InstallOdd:
+	setvar VAR_0x8004, ITEM_ODD_INCENSE
+	goto LittlerootRanch_ManagementCenter_EventScript_DoInstallIncense
+LittlerootRanch_ManagementCenter_EventScript_InstallPure:
+	setvar VAR_0x8004, ITEM_PURE_INCENSE
+	goto LittlerootRanch_ManagementCenter_EventScript_DoInstallIncense
+LittlerootRanch_ManagementCenter_EventScript_InstallRock:
+	setvar VAR_0x8004, ITEM_ROCK_INCENSE
+	goto LittlerootRanch_ManagementCenter_EventScript_DoInstallIncense
+LittlerootRanch_ManagementCenter_EventScript_InstallRose:
+	setvar VAR_0x8004, ITEM_ROSE_INCENSE
+	goto LittlerootRanch_ManagementCenter_EventScript_DoInstallIncense
+LittlerootRanch_ManagementCenter_EventScript_InstallWave:
+	setvar VAR_0x8004, ITEM_WAVE_INCENSE
+	goto LittlerootRanch_ManagementCenter_EventScript_DoInstallIncense
+LittlerootRanch_ManagementCenter_EventScript_InstallMutative:
+	setvar VAR_0x8004, ITEM_MUTATIVE_INCENSE
+	goto LittlerootRanch_ManagementCenter_EventScript_DoInstallIncense
+
+LittlerootRanch_ManagementCenter_EventScript_DoInstallIncense:
+	special RanchInstallIncense
+	goto_if_eq VAR_RESULT, 0, LittlerootRanch_ManagementCenter_EventScript_IncenseFailedInstall
+	msgbox LittlerootRanch_ManagementCenter_Text_IncenseInstallDone, MSGBOX_DEFAULT
+	goto LittlerootRanch_ManagementCenter_EventScript_BackToPen
+
+LittlerootRanch_ManagementCenter_EventScript_IncenseFailedInstall:
+	msgbox LittlerootRanch_ManagementCenter_Text_IncenseFailed, MSGBOX_DEFAULT
+	goto LittlerootRanch_ManagementCenter_EventScript_BackToPen
+
+LittlerootRanch_ManagementCenter_EventScript_DoRemoveIncense:
+	special RanchRemoveIncense
+	goto_if_eq VAR_RESULT, 0, LittlerootRanch_ManagementCenter_EventScript_BackToPen
+	msgbox LittlerootRanch_ManagementCenter_Text_IncenseRemoved, MSGBOX_DEFAULT
+	goto LittlerootRanch_ManagementCenter_EventScript_BackToPen
 
 @ ──────────────────────────────────────────────
 @ Job Board NPC
@@ -1452,3 +1710,71 @@ LittlerootRanch_ManagementCenter_Text_BerryBye:
 	.string "Check back tomorrow for\n"
 	.string "new berry requests!$"
 
+@ ==============================================
+@ Strings - Incense Diffuser
+@ ==============================================
+
+@ Upgrade NPC
+LittlerootRanch_ManagementCenter_Text_UpgradeAddDiffuser:
+	.string "Incense Diffuser$"
+
+LittlerootRanch_ManagementCenter_Text_UpgradeDiffuserCost:
+	.string "An Incense Diffuser for one\n"
+	.string "pen costs ¥3,000. Interested?$"
+
+LittlerootRanch_ManagementCenter_Text_UpgradeDiffuserDone:
+	.string "A new Incense Diffuser has\n"
+	.string "been installed!$"
+
+@ Pen sub-menu option
+LittlerootRanch_ManagementCenter_Text_MenuIncense:
+	.string "Incense$"
+
+@ Incense management
+LittlerootRanch_ManagementCenter_Text_IncenseEmpty:
+	.string "The diffuser in this pen is\n"
+	.string "empty. Install an incense?$"
+
+LittlerootRanch_ManagementCenter_Text_IncenseCurrently:
+	.string "This pen's diffuser has\n"
+	.string "{STR_VAR_1} installed.$"
+
+LittlerootRanch_ManagementCenter_Text_IncenseReplace:
+	.string "Replace$"
+
+LittlerootRanch_ManagementCenter_Text_IncenseRemove:
+	.string "Remove$"
+
+LittlerootRanch_ManagementCenter_Text_IncenseInstallDone:
+	.string "{STR_VAR_1} has been installed\n"
+	.string "in the diffuser!$"
+
+LittlerootRanch_ManagementCenter_Text_IncenseFailed:
+	.string "You don't have that incense\n"
+	.string "in your BAG.$"
+
+LittlerootRanch_ManagementCenter_Text_IncenseRemoved:
+	.string "{STR_VAR_1} was removed and\n"
+	.string "returned to your BAG.$"
+
+@ Incense type names for selection menu
+LittlerootRanch_ManagementCenter_Text_IncLax:
+	.string "Lax Incense$"
+LittlerootRanch_ManagementCenter_Text_IncSea:
+	.string "Sea Incense$"
+LittlerootRanch_ManagementCenter_Text_IncFull:
+	.string "Full Incense$"
+LittlerootRanch_ManagementCenter_Text_IncLuck:
+	.string "Luck Incense$"
+LittlerootRanch_ManagementCenter_Text_IncOdd:
+	.string "Odd Incense$"
+LittlerootRanch_ManagementCenter_Text_IncPure:
+	.string "Pure Incense$"
+LittlerootRanch_ManagementCenter_Text_IncRock:
+	.string "Rock Incense$"
+LittlerootRanch_ManagementCenter_Text_IncRose:
+	.string "Rose Incense$"
+LittlerootRanch_ManagementCenter_Text_IncWave:
+	.string "Wave Incense$"
+LittlerootRanch_ManagementCenter_Text_IncMutative:
+	.string "Mutative Incense$"

@@ -591,3 +591,7 @@ gSpecials::
 	def_special BerryJobBoard_CheckBerryInBag
 	def_special BerryJobBoard_DeliverBerries
 	def_special BerryJobBoard_CollectReward
+	def_special RanchHasDiffuser
+	def_special RanchGetInstalledIncense
+	def_special RanchInstallIncense
+	def_special RanchRemoveIncense

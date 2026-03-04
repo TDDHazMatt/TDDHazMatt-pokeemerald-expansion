@@ -866,6 +866,7 @@ struct DayCare
     u32 offspringPersonality;
     u32 stepCounter;
     bool8 training; // If FALSE, mons do not gain XP from walking
+    u16 incenseItem; // Installed incense diffuser item (ITEM_NONE = empty)
 };
 
 struct RanchRequest

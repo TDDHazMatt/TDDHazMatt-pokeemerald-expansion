@@ -8279,6 +8279,23 @@ const struct Item gItemsInfo[] =
         .iconPalette = gItemIconPalette_PureIncense,
     },
 
+    [ITEM_MUTATIVE_INCENSE] =
+    {
+        .name = ITEM_NAME("Mutative Incns"),
+        .price = 5000,
+        .description = COMPOUND_STRING(
+            "A strange incense\n"
+            "that causes unusual\n"
+            "mutations in eggs."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_INCENSE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 10,
+        .iconPic = gItemIcon_PureIncense,
+        .iconPalette = gItemIconPalette_PureIncense,
+    },
+
 // Contest Scarves
 
     [ITEM_RED_SCARF] =
