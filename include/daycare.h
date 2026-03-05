@@ -43,5 +43,8 @@ void RanchSetActiveSlot(void);
 void RanchGetPenState(void);
 void RanchCountPendingEggs(void);
 void RanchCollectAllEggs(void);
+void RanchGetAssistantInfo(void);
+void RanchStoreAssistant(void);
+void RanchRemoveAssistant(void);
 
 #endif // GUARD_DAYCARE_H

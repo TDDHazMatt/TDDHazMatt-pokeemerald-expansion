@@ -2679,6 +2679,44 @@ static u16 TryApplyBreedingMutation(u16 species, struct DayCare *daycare, u8 *pa
         }
     }
 
+    // Genderless + Ditto exception:
+    // When a genderless mon breeds with Ditto, use the Pokemon Assistant
+    // (3rd mon slot) as a substitute second parent for mutation table lookups.
+    if (gRanchActiveSlot < RANCH_THIRD_SLOT_COUNT)
+    {
+        bool8 motherIsDitto = IS_DITTO(motherBaseSpecies);
+        bool8 fatherIsDitto = IS_DITTO(fatherBaseSpecies);
+        u16 genderlessMon = SPECIES_NONE;
+
+        if (motherIsDitto && GetBoxMonGender(&daycare->mons[parentSlots[1]].mon) == MON_GENDERLESS)
+            genderlessMon = fatherBaseSpecies;
+        else if (fatherIsDitto && GetBoxMonGender(&daycare->mons[parentSlots[0]].mon) == MON_GENDERLESS)
+            genderlessMon = motherBaseSpecies;
+
+        if (genderlessMon != SPECIES_NONE)
+        {
+            struct BoxPokemon *assistant = &gSaveBlock1Ptr->ranchThirdMon[gRanchActiveSlot];
+            u16 assistantSpecies = GetBoxMonData(assistant, MON_DATA_SPECIES);
+
+            if (assistantSpecies != SPECIES_NONE && GetBoxMonGender(assistant) == MON_GENDERLESS)
+            {
+                u16 assistantBase = GetEggSpecies(assistantSpecies);
+
+                // Try both orderings since the table isn't symmetric
+                for (i = 0; i < ARRAY_COUNT(sBreedingMutationTable); i++)
+                {
+                    if ((sBreedingMutationTable[i].motherBaseSpecies == genderlessMon
+                      && sBreedingMutationTable[i].fatherBaseSpecies == assistantBase)
+                     || (sBreedingMutationTable[i].motherBaseSpecies == assistantBase
+                      && sBreedingMutationTable[i].fatherBaseSpecies == genderlessMon))
+                    {
+                        return sBreedingMutationTable[i].mutatedSpecies;
+                    }
+                }
+            }
+        }
+    }
+
     // No match found in table, keep original species
     return species;
 }
@@ -3620,4 +3658,89 @@ void RanchRemoveIncense(void)
         CopyItemName(item, gStringVar1);
     }
     gSpecialVar_Result = item;
+}
+
+// =====================================================
+// Pokemon Assistant (3rd mon slot) – pens 0-1 only
+// =====================================================
+
+// Checks whether the active pen supports an assistant slot and whether one is present.
+// VAR_RESULT: 0 = slot not available for this pen, 1 = slot empty, 2 = slot occupied
+// If occupied, buffers the assistant's nickname into STR_VAR_1.
+void RanchGetAssistantInfo(void)
+{
+    if (gRanchActiveSlot >= RANCH_THIRD_SLOT_COUNT)
+    {
+        gSpecialVar_Result = 0; // not available
+        return;
+    }
+
+    struct BoxPokemon *assistant = &gSaveBlock1Ptr->ranchThirdMon[gRanchActiveSlot];
+    u16 species = GetBoxMonData(assistant, MON_DATA_SPECIES);
+
+    if (species == SPECIES_NONE)
+    {
+        gSpecialVar_Result = 1; // empty
+    }
+    else
+    {
+        GetBoxMonNickname(assistant, gStringVar1);
+        gSpecialVar_Result = 2; // occupied
+    }
+}
+
+// Stores the selected party mon into the active pen's assistant slot.
+// The mon is removed from the party.
+// Expects the party selection to have been made via ChooseSendDaycareMon.
+void RanchStoreAssistant(void)
+{
+    u8 monId;
+
+    if (gRanchActiveSlot >= RANCH_THIRD_SLOT_COUNT)
+        return;
+
+    monId = GetCursorSelectionMonId();
+    gSaveBlock1Ptr->ranchThirdMon[gRanchActiveSlot] = gPlayerParty[monId].box;
+    GetBoxMonNickname(&gSaveBlock1Ptr->ranchThirdMon[gRanchActiveSlot], gStringVar1);
+    ZeroMonData(&gPlayerParty[monId]);
+    CompactPartySlots();
+    CalculatePlayerPartyCount();
+}
+
+// Returns the assistant mon to the player's party.
+// VAR_RESULT = species (for cry). Buffers nickname into STR_VAR_1.
+void RanchRemoveAssistant(void)
+{
+    struct BoxPokemon *assistant;
+    struct Pokemon mon;
+    u16 species;
+
+    if (gRanchActiveSlot >= RANCH_THIRD_SLOT_COUNT)
+    {
+        gSpecialVar_Result = SPECIES_NONE;
+        return;
+    }
+
+    assistant = &gSaveBlock1Ptr->ranchThirdMon[gRanchActiveSlot];
+    species = GetBoxMonData(assistant, MON_DATA_SPECIES);
+
+    if (species == SPECIES_NONE)
+    {
+        gSpecialVar_Result = SPECIES_NONE;
+        return;
+    }
+
+    // Rebuild a full Pokemon from the BoxPokemon
+    ZeroMonData(&mon);
+    mon.box = *assistant;
+    CalculateMonStats(&mon);
+    GetBoxMonNickname(assistant, gStringVar1);
+
+    // Add to party
+    gPlayerParty[CalculatePlayerPartyCount()] = mon;
+    CalculatePlayerPartyCount();
+
+    // Clear the assistant slot
+    ZeroBoxMonData(assistant);
+    gSpecialVar_Result = species;
 }

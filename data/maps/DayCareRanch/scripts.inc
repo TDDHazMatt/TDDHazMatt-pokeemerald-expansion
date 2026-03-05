@@ -99,6 +99,24 @@ DayCareRanch_EventScript_PenTwoMons:
 	special ShowFieldMessageStringVar4
 	waitmessage
 	waitbuttonpress
+	@ Check if this pen supports an assistant slot
+	special RanchGetAssistantInfo
+	goto_if_eq VAR_RESULT, 0, DayCareRanch_EventScript_PenTwoMonsNoAssist
+	@ Pen supports assistant – show menu with assistant option
+	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, \
+		DayCareRanch_Text_MenuWithdraw, \
+		DayCareRanch_Text_MenuCompatibility, \
+		DayCareRanch_Text_MenuAssistant, \
+		DayCareRanch_Text_MenuBack
+	switch VAR_RESULT
+	case 0, DayCareRanch_EventScript_WithdrawMon
+	case 1, DayCareRanch_EventScript_CheckCompat
+	case 2, DayCareRanch_EventScript_AssistantMenu
+	case 3, DayCareRanch_EventScript_PenSelect
+	case MULTI_B_PRESSED, DayCareRanch_EventScript_PenSelect
+	end
+
+DayCareRanch_EventScript_PenTwoMonsNoAssist:
 	dynmultichoice 0, 0, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, \
 		DayCareRanch_Text_MenuWithdraw, \
 		DayCareRanch_Text_MenuCompatibility, \
@@ -114,6 +132,24 @@ DayCareRanch_EventScript_PenTwoMons:
 DayCareRanch_EventScript_PenEggWaiting:
 	special GetDaycareMonNicknames
 	msgbox DayCareRanch_Text_EggWaiting, MSGBOX_DEFAULT
+	@ Check if this pen supports an assistant slot
+	special RanchGetAssistantInfo
+	goto_if_eq VAR_RESULT, 0, DayCareRanch_EventScript_PenEggNoAssist
+	@ Pen supports assistant
+	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, \
+		DayCareRanch_Text_MenuTakeEgg, \
+		DayCareRanch_Text_MenuWithdraw, \
+		DayCareRanch_Text_MenuAssistant, \
+		DayCareRanch_Text_MenuBack
+	switch VAR_RESULT
+	case 0, DayCareRanch_EventScript_TakeEgg
+	case 1, DayCareRanch_EventScript_WithdrawMon
+	case 2, DayCareRanch_EventScript_AssistantMenu
+	case 3, DayCareRanch_EventScript_PenSelect
+	case MULTI_B_PRESSED, DayCareRanch_EventScript_PenSelect
+	end
+
+DayCareRanch_EventScript_PenEggNoAssist:
 	dynmultichoice 0, 0, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, \
 		DayCareRanch_Text_MenuTakeEgg, \
 		DayCareRanch_Text_MenuWithdraw, \
@@ -360,6 +396,84 @@ DayCareRanch_EventScript_ShowLevelGain:
 	return
 
 @ ──────────────────────────────────────────────
+@ Pokemon Assistant (3rd mon slot)
+@ ──────────────────────────────────────────────
+DayCareRanch_EventScript_AssistantMenu:
+	special RanchGetAssistantInfo
+	switch VAR_RESULT
+	case 1, DayCareRanch_EventScript_AssistantEmpty
+	case 2, DayCareRanch_EventScript_AssistantOccupied
+	@ 0 = not available (shouldn't reach here)
+	goto DayCareRanch_EventScript_PenMenu
+	end
+
+DayCareRanch_EventScript_AssistantEmpty:
+	msgbox DayCareRanch_Text_AssistantSlotEmpty, MSGBOX_DEFAULT
+	dynmultichoice 0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, \
+		DayCareRanch_Text_MenuDepositAssistant, \
+		DayCareRanch_Text_MenuBack
+	switch VAR_RESULT
+	case 0, DayCareRanch_EventScript_DepositAssistant
+	case 1, DayCareRanch_EventScript_PenMenu
+	case MULTI_B_PRESSED, DayCareRanch_EventScript_PenMenu
+	end
+
+DayCareRanch_EventScript_AssistantOccupied:
+	@ STR_VAR_1 has the assistant's nickname from RanchGetAssistantInfo
+	msgbox DayCareRanch_Text_AssistantIs, MSGBOX_DEFAULT
+	dynmultichoice 0, 0, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, \
+		DayCareRanch_Text_MenuWithdrawAssistant, \
+		DayCareRanch_Text_MenuSwapAssistant, \
+		DayCareRanch_Text_MenuBack
+	switch VAR_RESULT
+	case 0, DayCareRanch_EventScript_WithdrawAssistant
+	case 1, DayCareRanch_EventScript_SwapAssistant
+	case 2, DayCareRanch_EventScript_PenMenu
+	case MULTI_B_PRESSED, DayCareRanch_EventScript_PenMenu
+	end
+
+DayCareRanch_EventScript_DepositAssistant:
+	specialvar VAR_RESULT, CountPartyNonEggMons
+	goto_if_eq VAR_RESULT, 1, DayCareRanch_EventScript_OnlyOneMon
+	specialvar VAR_RESULT, CountPartyAliveNonEggMons
+	goto_if_eq VAR_RESULT, 2, DayCareRanch_EventScript_OnlyTwoAliveMons
+	msgbox DayCareRanch_Text_WhichMonAssistant, MSGBOX_DEFAULT
+	fadescreen FADE_TO_BLACK
+	special ChooseSendDaycareMon
+	waitstate
+	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, DayCareRanch_EventScript_PenMenu
+	specialvar VAR_RESULT, CountPartyAliveNonEggMons_IgnoreVar0x8004Slot
+	goto_if_eq VAR_RESULT, 0, DayCareRanch_EventScript_OnlyOneAliveMon
+	special RanchStoreAssistant
+	callnative UpdateFollowingPokemon
+	waitse
+	msgbox DayCareRanch_Text_AssistantDeposited, MSGBOX_DEFAULT
+	goto DayCareRanch_EventScript_PenMenu
+	end
+
+DayCareRanch_EventScript_WithdrawAssistant:
+	specialvar VAR_RESULT, CalculatePlayerPartyCount
+	goto_if_eq VAR_RESULT, PARTY_SIZE, DayCareRanch_EventScript_PartyFull
+	specialvar VAR_0x8005, RanchRemoveAssistant
+	@ STR_VAR_1 has nickname, VAR_0x8005 has species
+	waitse
+	playmoncry VAR_0x8005, CRY_MODE_NORMAL
+	msgbox DayCareRanch_Text_AssistantWithdrawn, MSGBOX_DEFAULT
+	waitmoncry
+	goto DayCareRanch_EventScript_PenMenu
+	end
+
+DayCareRanch_EventScript_SwapAssistant:
+	@ First withdraw the current assistant
+	specialvar VAR_RESULT, CalculatePlayerPartyCount
+	goto_if_eq VAR_RESULT, PARTY_SIZE, DayCareRanch_EventScript_PartyFull
+	specialvar VAR_0x8005, RanchRemoveAssistant
+	msgbox DayCareRanch_Text_AssistantReturned, MSGBOX_DEFAULT
+	@ Then deposit a new one
+	goto DayCareRanch_EventScript_DepositAssistant
+	end
+
+@ ──────────────────────────────────────────────
 @ Exit
 @ ──────────────────────────────────────────────
 DayCareRanch_EventScript_Exit:
@@ -409,6 +523,18 @@ DayCareRanch_Text_MenuTakeEgg:
 
 DayCareRanch_Text_MenuBack:
 	.string "Back$"
+
+DayCareRanch_Text_MenuAssistant:
+	.string "POKéMON Assistant$"
+
+DayCareRanch_Text_MenuDepositAssistant:
+	.string "Place Assistant$"
+
+DayCareRanch_Text_MenuWithdrawAssistant:
+	.string "Take Back$"
+
+DayCareRanch_Text_MenuSwapAssistant:
+	.string "Swap Assistant$"
 
 @ ==============================================
 @ Strings — Pen Names
@@ -558,6 +684,35 @@ DayCareRanch_Text_StatusOne:
 
 DayCareRanch_Text_StatusDone:
 	.string "That's all for now.$"
+
+@ ==============================================
+@ Strings — Assistant
+@ ==============================================
+DayCareRanch_Text_AssistantSlotEmpty:
+	.string "This pen's POKéMON ASSISTANT\n"
+	.string "slot is empty.\p"
+	.string "An assistant helps genderless\n"
+	.string "POKéMON produce mutations.$"
+
+DayCareRanch_Text_AssistantIs:
+	.string "This pen's assistant is\n"
+	.string "{STR_VAR_1}.$"
+
+DayCareRanch_Text_WhichMonAssistant:
+	.string "Which POKéMON should be the\n"
+	.string "assistant?$"
+
+DayCareRanch_Text_AssistantDeposited:
+	.string "{STR_VAR_1} was placed as the\n"
+	.string "pen's assistant.$"
+
+DayCareRanch_Text_AssistantWithdrawn:
+	.string "Took back {STR_VAR_1} from\n"
+	.string "the assistant slot.$"
+
+DayCareRanch_Text_AssistantReturned:
+	.string "{STR_VAR_1} was returned\n"
+	.string "to you.$"
 
 @ ==============================================
 @ Strings — General

@@ -595,3 +595,6 @@ gSpecials::
 	def_special RanchGetInstalledIncense
 	def_special RanchInstallIncense
 	def_special RanchRemoveIncense
+	def_special RanchGetAssistantInfo
+	def_special RanchStoreAssistant
+	def_special RanchRemoveAssistant
