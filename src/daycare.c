@@ -969,44 +969,44 @@ static const struct {
     { SPECIES_TREECKO         , SPECIES_SWABLU          , SPECIES_TREECKO          }, // Dragon
     { SPECIES_TREECKO         , SPECIES_SEVIPER         , SPECIES_TREECKO          }, // Dragon
     { SPECIES_TREECKO         , SPECIES_FEEBAS          , SPECIES_TREECKO          }, // Dragon
-    { SPECIES_TREECKO         , SPECIES_TROPIUS         , SPECIES_TREECKO          }, // Monster
+    { SPECIES_TREECKO         , SPECIES_TROPIUS         , SPECIES_CHIKORITA          }, // Monster
     { SPECIES_TREECKO         , SPECIES_RHYHORN         , SPECIES_TREECKO          }, // Monster
-    { SPECIES_TREECKO         , SPECIES_HORSEA          , SPECIES_TREECKO          }, // Dragon
+    { SPECIES_TREECKO         , SPECIES_HORSEA          , SPECIES_SOBBLE          }, // Dragon
     { SPECIES_TREECKO         , SPECIES_BAGON           , SPECIES_TREECKO          }, // Dragon
 
     // --- #4 TORCHIC (Field) as Mother ---
     { SPECIES_TORCHIC         , SPECIES_POOCHYENA       , SPECIES_TORCHIC          }, // Field
     { SPECIES_TORCHIC         , SPECIES_ZIGZAGOON       , SPECIES_TORCHIC          }, // Field
-    { SPECIES_TORCHIC         , SPECIES_SEEDOT          , SPECIES_TORCHIC          }, // Field
+    { SPECIES_TORCHIC         , SPECIES_SEEDOT          , SPECIES_ROWLET          }, // Field
     { SPECIES_TORCHIC         , SPECIES_SLAKOTH         , SPECIES_TORCHIC          }, // Field
     { SPECIES_TORCHIC         , SPECIES_WHISMUR         , SPECIES_TORCHIC          }, // Field
     { SPECIES_TORCHIC         , SPECIES_SKITTY          , SPECIES_TORCHIC          }, // Field
     { SPECIES_TORCHIC         , SPECIES_MAWILE          , SPECIES_TORCHIC          }, // Field
-    { SPECIES_TORCHIC         , SPECIES_ELECTRIKE       , SPECIES_TORCHIC          }, // Field
+    { SPECIES_TORCHIC         , SPECIES_ELECTRIKE       , SPECIES_WATTREL          }, // Field
     { SPECIES_TORCHIC         , SPECIES_WAILMER         , SPECIES_TORCHIC          }, // Field
     { SPECIES_TORCHIC         , SPECIES_NUMEL           , SPECIES_TORCHIC          }, // Field
-    { SPECIES_TORCHIC         , SPECIES_TORKOAL         , SPECIES_TORCHIC          }, // Field
+    { SPECIES_TORCHIC         , SPECIES_TORKOAL         , SPECIES_FLETCHLING          }, // Field
     { SPECIES_TORCHIC         , SPECIES_SPOINK          , SPECIES_TORCHIC          }, // Field
     { SPECIES_TORCHIC         , SPECIES_SANDSHREW       , SPECIES_TORCHIC          }, // Field
     { SPECIES_TORCHIC         , SPECIES_SPINDA          , SPECIES_TORCHIC          }, // Field
-    { SPECIES_TORCHIC         , SPECIES_ZANGOOSE        , SPECIES_TORCHIC          }, // Field
+    { SPECIES_TORCHIC         , SPECIES_ZANGOOSE        , SPECIES_HAWLUCHA          }, // Field
     { SPECIES_TORCHIC         , SPECIES_SEVIPER         , SPECIES_TORCHIC          }, // Field
     { SPECIES_TORCHIC         , SPECIES_KECLEON         , SPECIES_TORCHIC          }, // Field
     { SPECIES_TORCHIC         , SPECIES_ABSOL           , SPECIES_TORCHIC          }, // Field
-    { SPECIES_TORCHIC         , SPECIES_VULPIX          , SPECIES_TORCHIC          }, // Field
+    { SPECIES_TORCHIC         , SPECIES_VULPIX          , SPECIES_GROWLITHE          }, // Field
     { SPECIES_TORCHIC         , SPECIES_PIKACHU         , SPECIES_TORCHIC          }, // Field
-    { SPECIES_TORCHIC         , SPECIES_PSYDUCK         , SPECIES_TORCHIC          }, // Field
+    { SPECIES_TORCHIC         , SPECIES_PSYDUCK         , SPECIES_FLAMIGO          }, // Field
     { SPECIES_TORCHIC         , SPECIES_GIRAFARIG       , SPECIES_TORCHIC          }, // Field
     { SPECIES_TORCHIC         , SPECIES_PHANPY          , SPECIES_TORCHIC          }, // Field
     { SPECIES_TORCHIC         , SPECIES_RHYHORN         , SPECIES_TORCHIC          }, // Field
-    { SPECIES_TORCHIC         , SPECIES_SPHEAL          , SPECIES_TORCHIC          }, // Field
+    { SPECIES_TORCHIC         , SPECIES_SPHEAL          , SPECIES_PIPLUP          }, // Field
 
     // --- #7 MUDKIP (Monster/Water1) as Mother ---
     { SPECIES_MUDKIP          , SPECIES_TREECKO         , SPECIES_MUDKIP           }, // Monster
-    { SPECIES_MUDKIP          , SPECIES_LOTAD           , SPECIES_MUDKIP           }, // Water1
+    { SPECIES_MUDKIP          , SPECIES_LOTAD           , SPECIES_WOOPER           }, // Water1
     { SPECIES_MUDKIP          , SPECIES_WINGULL         , SPECIES_MUDKIP           }, // Water1
     { SPECIES_MUDKIP          , SPECIES_SURSKIT         , SPECIES_MUDKIP           }, // Water1
-    { SPECIES_MUDKIP          , SPECIES_WHISMUR         , SPECIES_MUDKIP           }, // Monster
+    { SPECIES_MUDKIP          , SPECIES_WHISMUR         , SPECIES_CROAGUNK           }, // Monster
     { SPECIES_MUDKIP          , SPECIES_MARILL          , SPECIES_MUDKIP           }, // Water1
     { SPECIES_MUDKIP          , SPECIES_ARON            , SPECIES_MUDKIP           }, // Monster
     { SPECIES_MUDKIP          , SPECIES_CORPHISH        , SPECIES_MUDKIP           }, // Water1
@@ -1014,7 +1014,7 @@ static const struct {
     { SPECIES_MUDKIP          , SPECIES_TROPIUS         , SPECIES_MUDKIP           }, // Monster
     { SPECIES_MUDKIP          , SPECIES_PSYDUCK         , SPECIES_MUDKIP           }, // Water1
     { SPECIES_MUDKIP          , SPECIES_RHYHORN         , SPECIES_MUDKIP           }, // Monster
-    { SPECIES_MUDKIP          , SPECIES_SPHEAL          , SPECIES_MUDKIP           }, // Water1
+    { SPECIES_MUDKIP          , SPECIES_SPHEAL          , SPECIES_TYMPOLE           }, // Water1
     { SPECIES_MUDKIP          , SPECIES_CLAMPERL        , SPECIES_MUDKIP           }, // Water1
     { SPECIES_MUDKIP          , SPECIES_RELICANTH       , SPECIES_MUDKIP           }, // Water1
     { SPECIES_MUDKIP          , SPECIES_CORSOLA         , SPECIES_MUDKIP           }, // Water1
@@ -1022,15 +1022,15 @@ static const struct {
 
     // --- #10 POOCHYENA (Field) as Mother ---
     { SPECIES_POOCHYENA       , SPECIES_TORCHIC         , SPECIES_POOCHYENA        }, // Field
-    { SPECIES_POOCHYENA       , SPECIES_ZIGZAGOON       , SPECIES_POOCHYENA        }, // Field
-    { SPECIES_POOCHYENA       , SPECIES_SEEDOT          , SPECIES_POOCHYENA        }, // Field
+    { SPECIES_POOCHYENA       , SPECIES_ZIGZAGOON       , SPECIES_LILLIPUP        }, // Field
+    { SPECIES_POOCHYENA       , SPECIES_SEEDOT          , SPECIES_SKIDDO        }, // Field
     { SPECIES_POOCHYENA       , SPECIES_SLAKOTH         , SPECIES_POOCHYENA        }, // Field
-    { SPECIES_POOCHYENA       , SPECIES_WHISMUR         , SPECIES_POOCHYENA        }, // Field
-    { SPECIES_POOCHYENA       , SPECIES_SKITTY          , SPECIES_POOCHYENA        }, // Field
-    { SPECIES_POOCHYENA       , SPECIES_MAWILE          , SPECIES_POOCHYENA        }, // Field
+    { SPECIES_POOCHYENA       , SPECIES_WHISMUR         , SPECIES_GREAVARD        }, // Field
+    { SPECIES_POOCHYENA       , SPECIES_SKITTY          , SPECIES_FURFROU        }, // Field
+    { SPECIES_POOCHYENA       , SPECIES_MAWILE          , SPECIES_FIDOUGH        }, // Field
     { SPECIES_POOCHYENA       , SPECIES_ELECTRIKE       , SPECIES_POOCHYENA        }, // Field
     { SPECIES_POOCHYENA       , SPECIES_WAILMER         , SPECIES_POOCHYENA        }, // Field
-    { SPECIES_POOCHYENA       , SPECIES_NUMEL           , SPECIES_POOCHYENA        }, // Field
+    { SPECIES_POOCHYENA       , SPECIES_NUMEL           , SPECIES_HOUNDOUR        }, // Field
     { SPECIES_POOCHYENA       , SPECIES_TORKOAL         , SPECIES_POOCHYENA        }, // Field
     { SPECIES_POOCHYENA       , SPECIES_SPOINK          , SPECIES_POOCHYENA        }, // Field
     { SPECIES_POOCHYENA       , SPECIES_SANDSHREW       , SPECIES_POOCHYENA        }, // Field
@@ -1038,68 +1038,68 @@ static const struct {
     { SPECIES_POOCHYENA       , SPECIES_ZANGOOSE        , SPECIES_POOCHYENA        }, // Field
     { SPECIES_POOCHYENA       , SPECIES_SEVIPER         , SPECIES_POOCHYENA        }, // Field
     { SPECIES_POOCHYENA       , SPECIES_KECLEON         , SPECIES_POOCHYENA        }, // Field
-    { SPECIES_POOCHYENA       , SPECIES_ABSOL           , SPECIES_POOCHYENA        }, // Field
-    { SPECIES_POOCHYENA       , SPECIES_VULPIX          , SPECIES_POOCHYENA        }, // Field
+    { SPECIES_POOCHYENA       , SPECIES_ABSOL           , SPECIES_ZORUA        }, // Field
+    { SPECIES_POOCHYENA       , SPECIES_VULPIX          , SPECIES_GROWLITHE        }, // Field
     { SPECIES_POOCHYENA       , SPECIES_PIKACHU         , SPECIES_POOCHYENA        }, // Field
     { SPECIES_POOCHYENA       , SPECIES_PSYDUCK         , SPECIES_POOCHYENA        }, // Field
     { SPECIES_POOCHYENA       , SPECIES_GIRAFARIG       , SPECIES_POOCHYENA        }, // Field
-    { SPECIES_POOCHYENA       , SPECIES_PHANPY          , SPECIES_POOCHYENA        }, // Field
-    { SPECIES_POOCHYENA       , SPECIES_RHYHORN         , SPECIES_POOCHYENA        }, // Field
+    { SPECIES_POOCHYENA       , SPECIES_PHANPY          , SPECIES_MASCHIFF        }, // Field
+    { SPECIES_POOCHYENA       , SPECIES_RHYHORN         , SPECIES_ROCKRUFF        }, // Field
     { SPECIES_POOCHYENA       , SPECIES_SPHEAL          , SPECIES_POOCHYENA        }, // Field
 
     // --- #12 ZIGZAGOON (Field) as Mother ---
     { SPECIES_ZIGZAGOON       , SPECIES_TORCHIC         , SPECIES_ZIGZAGOON        }, // Field
-    { SPECIES_ZIGZAGOON       , SPECIES_POOCHYENA       , SPECIES_ZIGZAGOON        }, // Field
+    { SPECIES_ZIGZAGOON       , SPECIES_POOCHYENA       , SPECIES_ZIGZAGOON_GALAR        }, // Field
     { SPECIES_ZIGZAGOON       , SPECIES_SEEDOT          , SPECIES_ZIGZAGOON        }, // Field
     { SPECIES_ZIGZAGOON       , SPECIES_SLAKOTH         , SPECIES_ZIGZAGOON        }, // Field
     { SPECIES_ZIGZAGOON       , SPECIES_WHISMUR         , SPECIES_ZIGZAGOON        }, // Field
-    { SPECIES_ZIGZAGOON       , SPECIES_SKITTY          , SPECIES_ZIGZAGOON        }, // Field
+    { SPECIES_ZIGZAGOON       , SPECIES_SKITTY          , SPECIES_SENTRET        }, // Field
     { SPECIES_ZIGZAGOON       , SPECIES_MAWILE          , SPECIES_ZIGZAGOON        }, // Field
     { SPECIES_ZIGZAGOON       , SPECIES_ELECTRIKE       , SPECIES_ZIGZAGOON        }, // Field
-    { SPECIES_ZIGZAGOON       , SPECIES_WAILMER         , SPECIES_ZIGZAGOON        }, // Field
-    { SPECIES_ZIGZAGOON       , SPECIES_NUMEL           , SPECIES_ZIGZAGOON        }, // Field
+    { SPECIES_ZIGZAGOON       , SPECIES_WAILMER         , SPECIES_BIDOOF        }, // Field
+    { SPECIES_ZIGZAGOON       , SPECIES_NUMEL           , SPECIES_SKWOVET        }, // Field
     { SPECIES_ZIGZAGOON       , SPECIES_TORKOAL         , SPECIES_ZIGZAGOON        }, // Field
     { SPECIES_ZIGZAGOON       , SPECIES_SPOINK          , SPECIES_ZIGZAGOON        }, // Field
     { SPECIES_ZIGZAGOON       , SPECIES_SANDSHREW       , SPECIES_ZIGZAGOON        }, // Field
     { SPECIES_ZIGZAGOON       , SPECIES_SPINDA          , SPECIES_ZIGZAGOON        }, // Field
-    { SPECIES_ZIGZAGOON       , SPECIES_ZANGOOSE        , SPECIES_ZIGZAGOON        }, // Field
-    { SPECIES_ZIGZAGOON       , SPECIES_SEVIPER         , SPECIES_ZIGZAGOON        }, // Field
-    { SPECIES_ZIGZAGOON       , SPECIES_KECLEON         , SPECIES_ZIGZAGOON        }, // Field
+    { SPECIES_ZIGZAGOON       , SPECIES_ZANGOOSE        , SPECIES_PATRAT        }, // Field
+    { SPECIES_ZIGZAGOON       , SPECIES_SEVIPER         , SPECIES_STUNKY        }, // Field
+    { SPECIES_ZIGZAGOON       , SPECIES_KECLEON         , SPECIES_SHROODLE        }, // Field
     { SPECIES_ZIGZAGOON       , SPECIES_ABSOL           , SPECIES_ZIGZAGOON        }, // Field
     { SPECIES_ZIGZAGOON       , SPECIES_VULPIX          , SPECIES_ZIGZAGOON        }, // Field
-    { SPECIES_ZIGZAGOON       , SPECIES_PIKACHU         , SPECIES_ZIGZAGOON        }, // Field
+    { SPECIES_ZIGZAGOON       , SPECIES_PIKACHU         , SPECIES_RATTATA        }, // Field
     { SPECIES_ZIGZAGOON       , SPECIES_PSYDUCK         , SPECIES_ZIGZAGOON        }, // Field
     { SPECIES_ZIGZAGOON       , SPECIES_GIRAFARIG       , SPECIES_ZIGZAGOON        }, // Field
     { SPECIES_ZIGZAGOON       , SPECIES_PHANPY          , SPECIES_ZIGZAGOON        }, // Field
     { SPECIES_ZIGZAGOON       , SPECIES_RHYHORN         , SPECIES_ZIGZAGOON        }, // Field
-    { SPECIES_ZIGZAGOON       , SPECIES_SPHEAL          , SPECIES_ZIGZAGOON        }, // Field
+    { SPECIES_ZIGZAGOON       , SPECIES_SPHEAL          , SPECIES_BUIZEL        }, // Field
 
     // --- #15 WURMPLE (Bug) as Mother ---
-    { SPECIES_WURMPLE         , SPECIES_SURSKIT         , SPECIES_WURMPLE          }, // Bug
-    { SPECIES_WURMPLE         , SPECIES_NINCADA         , SPECIES_WURMPLE          }, // Bug
-    { SPECIES_WURMPLE         , SPECIES_VOLBEAT         , SPECIES_WURMPLE          }, // Bug
-    { SPECIES_WURMPLE         , SPECIES_ILLUMISE        , SPECIES_WURMPLE          }, // Bug
-    { SPECIES_WURMPLE         , SPECIES_TRAPINCH        , SPECIES_WURMPLE          }, // Bug
-    { SPECIES_WURMPLE         , SPECIES_ANORITH         , SPECIES_WURMPLE          }, // Bug
-    { SPECIES_WURMPLE         , SPECIES_PINSIR          , SPECIES_WURMPLE          }, // Bug
+    { SPECIES_WURMPLE         , SPECIES_SURSKIT         , SPECIES_WIMPOD          }, // Bug
+    { SPECIES_WURMPLE         , SPECIES_NINCADA         , SPECIES_WEEDLE          }, // Bug
+    { SPECIES_WURMPLE         , SPECIES_VOLBEAT         , SPECIES_SEWADDLE          }, // Bug
+    { SPECIES_WURMPLE         , SPECIES_ILLUMISE        , SPECIES_SEWADDLE          }, // Bug
+    { SPECIES_WURMPLE         , SPECIES_TRAPINCH        , SPECIES_CATERPIE          }, // Bug
+    { SPECIES_WURMPLE         , SPECIES_ANORITH         , SPECIES_SCATTERBUG          }, // Bug
+    { SPECIES_WURMPLE         , SPECIES_PINSIR          , SPECIES_GRUBBIN          }, // Bug
     { SPECIES_WURMPLE         , SPECIES_HERACROSS       , SPECIES_WURMPLE          }, // Bug
 
     // --- #20 LOTAD (Water1/Grass) as Mother ---
-    { SPECIES_LOTAD           , SPECIES_MUDKIP          , SPECIES_LOTAD            }, // Water1
+    { SPECIES_LOTAD           , SPECIES_MUDKIP          , SPECIES_FROAKIE            }, // Water1
     { SPECIES_LOTAD           , SPECIES_SEEDOT          , SPECIES_LOTAD            }, // Grass
     { SPECIES_LOTAD           , SPECIES_WINGULL         , SPECIES_LOTAD            }, // Water1
     { SPECIES_LOTAD           , SPECIES_SURSKIT         , SPECIES_LOTAD            }, // Water1
     { SPECIES_LOTAD           , SPECIES_SHROOMISH       , SPECIES_LOTAD            }, // Grass
-    { SPECIES_LOTAD           , SPECIES_MARILL          , SPECIES_LOTAD            }, // Water1
+    { SPECIES_LOTAD           , SPECIES_MARILL          , SPECIES_TADBULB            }, // Water1
     { SPECIES_LOTAD           , SPECIES_ODDISH          , SPECIES_LOTAD            }, // Grass
     { SPECIES_LOTAD           , SPECIES_ROSELIA         , SPECIES_LOTAD            }, // Grass
-    { SPECIES_LOTAD           , SPECIES_CACNEA          , SPECIES_LOTAD            }, // Grass
-    { SPECIES_LOTAD           , SPECIES_CORPHISH        , SPECIES_LOTAD            }, // Water1
+    { SPECIES_LOTAD           , SPECIES_CACNEA          , SPECIES_PINCURCHIN            }, // Grass
+    { SPECIES_LOTAD           , SPECIES_CORPHISH        , SPECIES_PARAS            }, // Water1
     { SPECIES_LOTAD           , SPECIES_FEEBAS          , SPECIES_LOTAD            }, // Water1
     { SPECIES_LOTAD           , SPECIES_TROPIUS         , SPECIES_LOTAD            }, // Grass
     { SPECIES_LOTAD           , SPECIES_PSYDUCK         , SPECIES_LOTAD            }, // Water1
     { SPECIES_LOTAD           , SPECIES_SPHEAL          , SPECIES_LOTAD            }, // Water1
-    { SPECIES_LOTAD           , SPECIES_CLAMPERL        , SPECIES_LOTAD            }, // Water1
+    { SPECIES_LOTAD           , SPECIES_CLAMPERL        , SPECIES_PYUKUMUKU            }, // Water1
     { SPECIES_LOTAD           , SPECIES_RELICANTH       , SPECIES_LOTAD            }, // Water1
     { SPECIES_LOTAD           , SPECIES_CORSOLA         , SPECIES_LOTAD            }, // Water1
     { SPECIES_LOTAD           , SPECIES_HORSEA          , SPECIES_LOTAD            }, // Water1
@@ -1108,100 +1108,100 @@ static const struct {
     { SPECIES_SEEDOT          , SPECIES_TORCHIC         , SPECIES_SEEDOT           }, // Field
     { SPECIES_SEEDOT          , SPECIES_POOCHYENA       , SPECIES_SEEDOT           }, // Field
     { SPECIES_SEEDOT          , SPECIES_ZIGZAGOON       , SPECIES_SEEDOT           }, // Field
-    { SPECIES_SEEDOT          , SPECIES_LOTAD           , SPECIES_SEEDOT           }, // Grass
-    { SPECIES_SEEDOT          , SPECIES_SHROOMISH       , SPECIES_SEEDOT           }, // Grass
+    { SPECIES_SEEDOT          , SPECIES_LOTAD           , SPECIES_BURMY           }, // Grass
+    { SPECIES_SEEDOT          , SPECIES_SHROOMISH       , SPECIES_GOSSIFLEUR           }, // Grass
     { SPECIES_SEEDOT          , SPECIES_SLAKOTH         , SPECIES_SEEDOT           }, // Field
-    { SPECIES_SEEDOT          , SPECIES_WHISMUR         , SPECIES_SEEDOT           }, // Field
+    { SPECIES_SEEDOT          , SPECIES_WHISMUR         , SPECIES_SMOLIV           }, // Field
     { SPECIES_SEEDOT          , SPECIES_SKITTY          , SPECIES_SEEDOT           }, // Field
-    { SPECIES_SEEDOT          , SPECIES_MAWILE          , SPECIES_SEEDOT           }, // Field
+    { SPECIES_SEEDOT          , SPECIES_MAWILE          , SPECIES_COMFEY           }, // Field
     { SPECIES_SEEDOT          , SPECIES_ELECTRIKE       , SPECIES_SEEDOT           }, // Field
-    { SPECIES_SEEDOT          , SPECIES_ODDISH          , SPECIES_SEEDOT           }, // Grass
-    { SPECIES_SEEDOT          , SPECIES_ROSELIA         , SPECIES_SEEDOT           }, // Grass
-    { SPECIES_SEEDOT          , SPECIES_WAILMER         , SPECIES_SEEDOT           }, // Field
+    { SPECIES_SEEDOT          , SPECIES_ODDISH          , SPECIES_BELLSPROUT           }, // Grass
+    { SPECIES_SEEDOT          , SPECIES_ROSELIA         , SPECIES_SUNKERN           }, // Grass
+    { SPECIES_SEEDOT          , SPECIES_WAILMER         , SPECIES_PUMPKABOO           }, // Field
     { SPECIES_SEEDOT          , SPECIES_NUMEL           , SPECIES_SEEDOT           }, // Field
-    { SPECIES_SEEDOT          , SPECIES_TORKOAL         , SPECIES_SEEDOT           }, // Field
+    { SPECIES_SEEDOT          , SPECIES_TORKOAL         , SPECIES_TURTWIG           }, // Field
     { SPECIES_SEEDOT          , SPECIES_SPOINK          , SPECIES_SEEDOT           }, // Field
     { SPECIES_SEEDOT          , SPECIES_SANDSHREW       , SPECIES_SEEDOT           }, // Field
-    { SPECIES_SEEDOT          , SPECIES_SPINDA          , SPECIES_SEEDOT           }, // Field
-    { SPECIES_SEEDOT          , SPECIES_CACNEA          , SPECIES_SEEDOT           }, // Grass
+    { SPECIES_SEEDOT          , SPECIES_SPINDA          , SPECIES_CHERUBI           }, // Field
+    { SPECIES_SEEDOT          , SPECIES_CACNEA          , SPECIES_TANGELA           }, // Grass
     { SPECIES_SEEDOT          , SPECIES_ZANGOOSE        , SPECIES_SEEDOT           }, // Field
     { SPECIES_SEEDOT          , SPECIES_SEVIPER         , SPECIES_SEEDOT           }, // Field
     { SPECIES_SEEDOT          , SPECIES_KECLEON         , SPECIES_SEEDOT           }, // Field
-    { SPECIES_SEEDOT          , SPECIES_TROPIUS         , SPECIES_SEEDOT           }, // Grass
+    { SPECIES_SEEDOT          , SPECIES_TROPIUS         , SPECIES_PINECO           }, // Grass
     { SPECIES_SEEDOT          , SPECIES_ABSOL           , SPECIES_SEEDOT           }, // Field
     { SPECIES_SEEDOT          , SPECIES_VULPIX          , SPECIES_SEEDOT           }, // Field
     { SPECIES_SEEDOT          , SPECIES_PIKACHU         , SPECIES_SEEDOT           }, // Field
-    { SPECIES_SEEDOT          , SPECIES_PSYDUCK         , SPECIES_SEEDOT           }, // Field
+    { SPECIES_SEEDOT          , SPECIES_PSYDUCK         , SPECIES_EXEGGCUTE           }, // Field
     { SPECIES_SEEDOT          , SPECIES_GIRAFARIG       , SPECIES_SEEDOT           }, // Field
     { SPECIES_SEEDOT          , SPECIES_PHANPY          , SPECIES_SEEDOT           }, // Field
-    { SPECIES_SEEDOT          , SPECIES_RHYHORN         , SPECIES_SEEDOT           }, // Field
+    { SPECIES_SEEDOT          , SPECIES_RHYHORN         , SPECIES_FERROSEED           }, // Field
     { SPECIES_SEEDOT          , SPECIES_SPHEAL          , SPECIES_SEEDOT           }, // Field
 
     // --- #26 TAILLOW (Flying) as Mother ---
-    { SPECIES_TAILLOW         , SPECIES_WINGULL         , SPECIES_TAILLOW          }, // Flying
+    { SPECIES_TAILLOW         , SPECIES_WINGULL         , SPECIES_STARLY          }, // Flying
     { SPECIES_TAILLOW         , SPECIES_ZUBAT           , SPECIES_TAILLOW          }, // Flying
-    { SPECIES_TAILLOW         , SPECIES_DODUO           , SPECIES_TAILLOW          }, // Flying
+    { SPECIES_TAILLOW         , SPECIES_DODUO           , SPECIES_PIDGEY          }, // Flying
     { SPECIES_TAILLOW         , SPECIES_SKARMORY        , SPECIES_TAILLOW          }, // Flying
-    { SPECIES_TAILLOW         , SPECIES_SWABLU          , SPECIES_TAILLOW          }, // Flying
-    { SPECIES_TAILLOW         , SPECIES_NATU            , SPECIES_TAILLOW          }, // Flying
+    { SPECIES_TAILLOW         , SPECIES_SWABLU          , SPECIES_RUFFLET          }, // Flying
+    { SPECIES_TAILLOW         , SPECIES_NATU            , SPECIES_CHATOT          }, // Flying
 
     // --- #28 WINGULL (Water1/Flying) as Mother ---
     { SPECIES_WINGULL         , SPECIES_MUDKIP          , SPECIES_WINGULL          }, // Water1
     { SPECIES_WINGULL         , SPECIES_LOTAD           , SPECIES_WINGULL          }, // Water1
-    { SPECIES_WINGULL         , SPECIES_TAILLOW         , SPECIES_WINGULL          }, // Flying
+    { SPECIES_WINGULL         , SPECIES_TAILLOW         , SPECIES_STARLY          }, // Flying
     { SPECIES_WINGULL         , SPECIES_SURSKIT         , SPECIES_WINGULL          }, // Water1
     { SPECIES_WINGULL         , SPECIES_MARILL          , SPECIES_WINGULL          }, // Water1
-    { SPECIES_WINGULL         , SPECIES_ZUBAT           , SPECIES_WINGULL          }, // Flying
-    { SPECIES_WINGULL         , SPECIES_DODUO           , SPECIES_WINGULL          }, // Flying
-    { SPECIES_WINGULL         , SPECIES_SKARMORY        , SPECIES_WINGULL          }, // Flying
+    { SPECIES_WINGULL         , SPECIES_ZUBAT           , SPECIES_SQUAWKABILLY          }, // Flying
+    { SPECIES_WINGULL         , SPECIES_DODUO           , SPECIES_BOMBIRDIER          }, // Flying
+    { SPECIES_WINGULL         , SPECIES_SKARMORY        , SPECIES_VULLABY          }, // Flying
     { SPECIES_WINGULL         , SPECIES_SWABLU          , SPECIES_WINGULL          }, // Flying
     { SPECIES_WINGULL         , SPECIES_CORPHISH        , SPECIES_WINGULL          }, // Water1
-    { SPECIES_WINGULL         , SPECIES_FEEBAS          , SPECIES_WINGULL          }, // Water1
+    { SPECIES_WINGULL         , SPECIES_FEEBAS          , SPECIES_STUNFISK          }, // Water1
     { SPECIES_WINGULL         , SPECIES_PSYDUCK         , SPECIES_WINGULL          }, // Water1
     { SPECIES_WINGULL         , SPECIES_NATU            , SPECIES_WINGULL          }, // Flying
-    { SPECIES_WINGULL         , SPECIES_SPHEAL          , SPECIES_WINGULL          }, // Water1
+    { SPECIES_WINGULL         , SPECIES_SPHEAL          , SPECIES_EISCUE          }, // Water1
     { SPECIES_WINGULL         , SPECIES_CLAMPERL        , SPECIES_WINGULL          }, // Water1
     { SPECIES_WINGULL         , SPECIES_RELICANTH       , SPECIES_WINGULL          }, // Water1
     { SPECIES_WINGULL         , SPECIES_CORSOLA         , SPECIES_WINGULL          }, // Water1
     { SPECIES_WINGULL         , SPECIES_HORSEA          , SPECIES_WINGULL          }, // Water1
 
     // --- #30 RALTS (HumanLike/Amorphous) as Mother ---
-    { SPECIES_RALTS           , SPECIES_ABRA            , SPECIES_RALTS            }, // HumanLike
+    { SPECIES_RALTS           , SPECIES_ABRA            , SPECIES_ESPURR            }, // HumanLike
     { SPECIES_RALTS           , SPECIES_MAKUHITA        , SPECIES_RALTS            }, // HumanLike
-    { SPECIES_RALTS           , SPECIES_SABLEYE         , SPECIES_RALTS            }, // HumanLike
+    { SPECIES_RALTS           , SPECIES_SABLEYE         , SPECIES_GOTHITA            }, // HumanLike
     { SPECIES_RALTS           , SPECIES_MACHOP          , SPECIES_RALTS            }, // HumanLike
-    { SPECIES_RALTS           , SPECIES_MEDITITE        , SPECIES_RALTS            }, // HumanLike
+    { SPECIES_RALTS           , SPECIES_MEDITITE        , SPECIES_MIENFOO            }, // HumanLike
     { SPECIES_RALTS           , SPECIES_VOLBEAT         , SPECIES_RALTS            }, // HumanLike
     { SPECIES_RALTS           , SPECIES_ILLUMISE        , SPECIES_RALTS            }, // HumanLike
     { SPECIES_RALTS           , SPECIES_GULPIN          , SPECIES_RALTS            }, // Amorphous
-    { SPECIES_RALTS           , SPECIES_SLUGMA          , SPECIES_RALTS            }, // Amorphous
+    { SPECIES_RALTS           , SPECIES_SLUGMA          , SPECIES_CHARCADET            }, // Amorphous
     { SPECIES_RALTS           , SPECIES_GRIMER          , SPECIES_RALTS            }, // Amorphous
     { SPECIES_RALTS           , SPECIES_KOFFING         , SPECIES_RALTS            }, // Amorphous
     { SPECIES_RALTS           , SPECIES_SPINDA          , SPECIES_RALTS            }, // HumanLike
     { SPECIES_RALTS           , SPECIES_CACNEA          , SPECIES_RALTS            }, // HumanLike
-    { SPECIES_RALTS           , SPECIES_CASTFORM        , SPECIES_RALTS            }, // Amorphous
+    { SPECIES_RALTS           , SPECIES_CASTFORM        , SPECIES_SMEARGLE            }, // Amorphous
     { SPECIES_RALTS           , SPECIES_SHUPPET         , SPECIES_RALTS            }, // Amorphous
     { SPECIES_RALTS           , SPECIES_DUSKULL         , SPECIES_RALTS            }, // Amorphous
     { SPECIES_RALTS           , SPECIES_CHIMECHO        , SPECIES_RALTS            }, // Amorphous
     { SPECIES_RALTS           , SPECIES_WOBBUFFET       , SPECIES_RALTS            }, // Amorphous
 
     // --- #33 SURSKIT (Water1/Bug) as Mother ---
-    { SPECIES_SURSKIT         , SPECIES_MUDKIP          , SPECIES_SURSKIT          }, // Water1
-    { SPECIES_SURSKIT         , SPECIES_WURMPLE         , SPECIES_SURSKIT          }, // Bug
+    { SPECIES_SURSKIT         , SPECIES_MUDKIP          , SPECIES_RELLOR          }, // Water1
+    { SPECIES_SURSKIT         , SPECIES_WURMPLE         , SPECIES_LARVESTA          }, // Bug
     { SPECIES_SURSKIT         , SPECIES_LOTAD           , SPECIES_SURSKIT          }, // Water1
     { SPECIES_SURSKIT         , SPECIES_WINGULL         , SPECIES_SURSKIT          }, // Water1
-    { SPECIES_SURSKIT         , SPECIES_NINCADA         , SPECIES_SURSKIT          }, // Bug
+    { SPECIES_SURSKIT         , SPECIES_NINCADA         , SPECIES_DEWPIDER          }, // Bug
     { SPECIES_SURSKIT         , SPECIES_MARILL          , SPECIES_SURSKIT          }, // Water1
-    { SPECIES_SURSKIT         , SPECIES_VOLBEAT         , SPECIES_SURSKIT          }, // Bug
-    { SPECIES_SURSKIT         , SPECIES_ILLUMISE        , SPECIES_SURSKIT          }, // Bug
+    { SPECIES_SURSKIT         , SPECIES_VOLBEAT         , SPECIES_JOLTIK          }, // Bug
+    { SPECIES_SURSKIT         , SPECIES_ILLUMISE        , SPECIES_JOLTIK          }, // Bug
     { SPECIES_SURSKIT         , SPECIES_TRAPINCH        , SPECIES_SURSKIT          }, // Bug
     { SPECIES_SURSKIT         , SPECIES_CORPHISH        , SPECIES_SURSKIT          }, // Water1
     { SPECIES_SURSKIT         , SPECIES_ANORITH         , SPECIES_SURSKIT          }, // Bug
     { SPECIES_SURSKIT         , SPECIES_FEEBAS          , SPECIES_SURSKIT          }, // Water1
     { SPECIES_SURSKIT         , SPECIES_PSYDUCK         , SPECIES_SURSKIT          }, // Water1
-    { SPECIES_SURSKIT         , SPECIES_PINSIR          , SPECIES_SURSKIT          }, // Bug
-    { SPECIES_SURSKIT         , SPECIES_HERACROSS       , SPECIES_SURSKIT          }, // Bug
-    { SPECIES_SURSKIT         , SPECIES_SPHEAL          , SPECIES_SURSKIT          }, // Water1
+    { SPECIES_SURSKIT         , SPECIES_PINSIR          , SPECIES_SPINARAK          }, // Bug
+    { SPECIES_SURSKIT         , SPECIES_HERACROSS       , SPECIES_TAROUNTULA          }, // Bug
+    { SPECIES_SURSKIT         , SPECIES_SPHEAL          , SPECIES_SNOM          }, // Water1
     { SPECIES_SURSKIT         , SPECIES_CLAMPERL        , SPECIES_SURSKIT          }, // Water1
     { SPECIES_SURSKIT         , SPECIES_RELICANTH       , SPECIES_SURSKIT          }, // Water1
     { SPECIES_SURSKIT         , SPECIES_CORSOLA         , SPECIES_SURSKIT          }, // Water1
@@ -1215,31 +1215,31 @@ static const struct {
     { SPECIES_SHROOMISH       , SPECIES_MAWILE          , SPECIES_SHROOMISH        }, // Fairy
     { SPECIES_SHROOMISH       , SPECIES_PLUSLE          , SPECIES_SHROOMISH        }, // Fairy
     { SPECIES_SHROOMISH       , SPECIES_MINUN           , SPECIES_SHROOMISH        }, // Fairy
-    { SPECIES_SHROOMISH       , SPECIES_ODDISH          , SPECIES_SHROOMISH        }, // Grass
+    { SPECIES_SHROOMISH       , SPECIES_ODDISH          , SPECIES_FOONGUS        }, // Grass
     { SPECIES_SHROOMISH       , SPECIES_ROSELIA         , SPECIES_SHROOMISH        }, // Fairy/Grass
     { SPECIES_SHROOMISH       , SPECIES_CACNEA          , SPECIES_SHROOMISH        }, // Grass
     { SPECIES_SHROOMISH       , SPECIES_JIGGLYPUFF      , SPECIES_SHROOMISH        }, // Fairy
-    { SPECIES_SHROOMISH       , SPECIES_CASTFORM        , SPECIES_SHROOMISH        }, // Fairy
+    { SPECIES_SHROOMISH       , SPECIES_CASTFORM        , SPECIES_MORELULL        }, // Fairy
     { SPECIES_SHROOMISH       , SPECIES_TROPIUS         , SPECIES_SHROOMISH        }, // Grass
     { SPECIES_SHROOMISH       , SPECIES_PIKACHU         , SPECIES_SHROOMISH        }, // Fairy
     { SPECIES_SHROOMISH       , SPECIES_SNORUNT         , SPECIES_SHROOMISH        }, // Fairy
 
     // --- #37 SLAKOTH (Field) as Mother ---
-    { SPECIES_SLAKOTH         , SPECIES_TORCHIC         , SPECIES_SLAKOTH          }, // Field
+    { SPECIES_SLAKOTH         , SPECIES_TORCHIC         , SPECIES_CHIMCHAR          }, // Field
     { SPECIES_SLAKOTH         , SPECIES_POOCHYENA       , SPECIES_SLAKOTH          }, // Field
     { SPECIES_SLAKOTH         , SPECIES_ZIGZAGOON       , SPECIES_SLAKOTH          }, // Field
-    { SPECIES_SLAKOTH         , SPECIES_SEEDOT          , SPECIES_SLAKOTH          }, // Field
+    { SPECIES_SLAKOTH         , SPECIES_SEEDOT          , SPECIES_PANSAGE          }, // Field
     { SPECIES_SLAKOTH         , SPECIES_WHISMUR         , SPECIES_SLAKOTH          }, // Field
     { SPECIES_SLAKOTH         , SPECIES_SKITTY          , SPECIES_SLAKOTH          }, // Field
     { SPECIES_SLAKOTH         , SPECIES_MAWILE          , SPECIES_SLAKOTH          }, // Field
     { SPECIES_SLAKOTH         , SPECIES_ELECTRIKE       , SPECIES_SLAKOTH          }, // Field
-    { SPECIES_SLAKOTH         , SPECIES_WAILMER         , SPECIES_SLAKOTH          }, // Field
-    { SPECIES_SLAKOTH         , SPECIES_NUMEL           , SPECIES_SLAKOTH          }, // Field
+    { SPECIES_SLAKOTH         , SPECIES_WAILMER         , SPECIES_PANPOUR          }, // Field
+    { SPECIES_SLAKOTH         , SPECIES_NUMEL           , SPECIES_PANSEAR          }, // Field
     { SPECIES_SLAKOTH         , SPECIES_TORKOAL         , SPECIES_SLAKOTH          }, // Field
     { SPECIES_SLAKOTH         , SPECIES_SPOINK          , SPECIES_SLAKOTH          }, // Field
-    { SPECIES_SLAKOTH         , SPECIES_SANDSHREW       , SPECIES_SLAKOTH          }, // Field
+    { SPECIES_SLAKOTH         , SPECIES_SANDSHREW       , SPECIES_SNEASEL          }, // Field
     { SPECIES_SLAKOTH         , SPECIES_SPINDA          , SPECIES_SLAKOTH          }, // Field
-    { SPECIES_SLAKOTH         , SPECIES_ZANGOOSE        , SPECIES_SLAKOTH          }, // Field
+    { SPECIES_SLAKOTH         , SPECIES_ZANGOOSE        , SPECIES_MANKEY          }, // Field
     { SPECIES_SLAKOTH         , SPECIES_SEVIPER         , SPECIES_SLAKOTH          }, // Field
     { SPECIES_SLAKOTH         , SPECIES_KECLEON         , SPECIES_SLAKOTH          }, // Field
     { SPECIES_SLAKOTH         , SPECIES_ABSOL           , SPECIES_SLAKOTH          }, // Field
@@ -1252,45 +1252,45 @@ static const struct {
     { SPECIES_SLAKOTH         , SPECIES_SPHEAL          , SPECIES_SLAKOTH          }, // Field
 
     // --- #40 ABRA (HumanLike) as Mother ---
-    { SPECIES_ABRA            , SPECIES_RALTS           , SPECIES_ABRA             }, // HumanLike
+    { SPECIES_ABRA            , SPECIES_RALTS           , SPECIES_ESPURR             }, // HumanLike
     { SPECIES_ABRA            , SPECIES_MAKUHITA        , SPECIES_ABRA             }, // HumanLike
     { SPECIES_ABRA            , SPECIES_SABLEYE         , SPECIES_ABRA             }, // HumanLike
     { SPECIES_ABRA            , SPECIES_MACHOP          , SPECIES_ABRA             }, // HumanLike
-    { SPECIES_ABRA            , SPECIES_MEDITITE        , SPECIES_ABRA             }, // HumanLike
+    { SPECIES_ABRA            , SPECIES_MEDITITE        , SPECIES_RIOLU             }, // HumanLike
     { SPECIES_ABRA            , SPECIES_VOLBEAT         , SPECIES_ABRA             }, // HumanLike
     { SPECIES_ABRA            , SPECIES_ILLUMISE        , SPECIES_ABRA             }, // HumanLike
-    { SPECIES_ABRA            , SPECIES_SPINDA          , SPECIES_ABRA             }, // HumanLike
+    { SPECIES_ABRA            , SPECIES_SPINDA          , SPECIES_PASSIMIAN             }, // HumanLike
     { SPECIES_ABRA            , SPECIES_CACNEA          , SPECIES_ABRA             }, // HumanLike
 
     // --- #43 NINCADA (Bug) as Mother ---
-    { SPECIES_NINCADA         , SPECIES_WURMPLE         , SPECIES_NINCADA          }, // Bug
+    { SPECIES_NINCADA         , SPECIES_WURMPLE         , SPECIES_KARRABLAST          }, // Bug
     { SPECIES_NINCADA         , SPECIES_SURSKIT         , SPECIES_NINCADA          }, // Bug
-    { SPECIES_NINCADA         , SPECIES_VOLBEAT         , SPECIES_NINCADA          }, // Bug
-    { SPECIES_NINCADA         , SPECIES_ILLUMISE        , SPECIES_NINCADA          }, // Bug
+    { SPECIES_NINCADA         , SPECIES_VOLBEAT         , SPECIES_VENONAT          }, // Bug
+    { SPECIES_NINCADA         , SPECIES_ILLUMISE        , SPECIES_VENONAT          }, // Bug
     { SPECIES_NINCADA         , SPECIES_TRAPINCH        , SPECIES_NINCADA          }, // Bug
-    { SPECIES_NINCADA         , SPECIES_ANORITH         , SPECIES_NINCADA          }, // Bug
-    { SPECIES_NINCADA         , SPECIES_PINSIR          , SPECIES_NINCADA          }, // Bug
-    { SPECIES_NINCADA         , SPECIES_HERACROSS       , SPECIES_NINCADA          }, // Bug
+    { SPECIES_NINCADA         , SPECIES_ANORITH         , SPECIES_NYMBLE          }, // Bug
+    { SPECIES_NINCADA         , SPECIES_PINSIR          , SPECIES_COMBEE          }, // Bug
+    { SPECIES_NINCADA         , SPECIES_HERACROSS       , SPECIES_SKORUPI          }, // Bug
 
     // --- #46 WHISMUR (Monster/Field) as Mother ---
     { SPECIES_WHISMUR         , SPECIES_TREECKO         , SPECIES_WHISMUR          }, // Monster
     { SPECIES_WHISMUR         , SPECIES_TORCHIC         , SPECIES_WHISMUR          }, // Field
     { SPECIES_WHISMUR         , SPECIES_MUDKIP          , SPECIES_WHISMUR          }, // Monster
-    { SPECIES_WHISMUR         , SPECIES_POOCHYENA       , SPECIES_WHISMUR          }, // Field
+    { SPECIES_WHISMUR         , SPECIES_POOCHYENA       , SPECIES_SNUBBULL          }, // Field
     { SPECIES_WHISMUR         , SPECIES_ZIGZAGOON       , SPECIES_WHISMUR          }, // Field
-    { SPECIES_WHISMUR         , SPECIES_SEEDOT          , SPECIES_WHISMUR          }, // Field
-    { SPECIES_WHISMUR         , SPECIES_SLAKOTH         , SPECIES_WHISMUR          }, // Field
+    { SPECIES_WHISMUR         , SPECIES_SEEDOT          , SPECIES_GROOKEY          }, // Field
+    { SPECIES_WHISMUR         , SPECIES_SLAKOTH         , SPECIES_DUNSPARCE          }, // Field
     { SPECIES_WHISMUR         , SPECIES_SKITTY          , SPECIES_WHISMUR          }, // Field
     { SPECIES_WHISMUR         , SPECIES_MAWILE          , SPECIES_WHISMUR          }, // Field
     { SPECIES_WHISMUR         , SPECIES_ARON            , SPECIES_WHISMUR          }, // Monster
     { SPECIES_WHISMUR         , SPECIES_ELECTRIKE       , SPECIES_WHISMUR          }, // Field
     { SPECIES_WHISMUR         , SPECIES_WAILMER         , SPECIES_WHISMUR          }, // Field
     { SPECIES_WHISMUR         , SPECIES_NUMEL           , SPECIES_WHISMUR          }, // Field
-    { SPECIES_WHISMUR         , SPECIES_TORKOAL         , SPECIES_WHISMUR          }, // Field
+    { SPECIES_WHISMUR         , SPECIES_TORKOAL         , SPECIES_LARVITAR          }, // Field
     { SPECIES_WHISMUR         , SPECIES_SPOINK          , SPECIES_WHISMUR          }, // Field
     { SPECIES_WHISMUR         , SPECIES_SANDSHREW       , SPECIES_WHISMUR          }, // Field
-    { SPECIES_WHISMUR         , SPECIES_SPINDA          , SPECIES_WHISMUR          }, // Field
-    { SPECIES_WHISMUR         , SPECIES_ZANGOOSE        , SPECIES_WHISMUR          }, // Field
+    { SPECIES_WHISMUR         , SPECIES_SPINDA          , SPECIES_AUDINO          }, // Field
+    { SPECIES_WHISMUR         , SPECIES_ZANGOOSE        , SPECIES_LICKITUNG          }, // Field
     { SPECIES_WHISMUR         , SPECIES_SEVIPER         , SPECIES_WHISMUR          }, // Field
     { SPECIES_WHISMUR         , SPECIES_KECLEON         , SPECIES_WHISMUR          }, // Field
     { SPECIES_WHISMUR         , SPECIES_TROPIUS         , SPECIES_WHISMUR          }, // Monster
@@ -1307,18 +1307,18 @@ static const struct {
     { SPECIES_MAKUHITA        , SPECIES_RALTS           , SPECIES_MAKUHITA         }, // HumanLike
     { SPECIES_MAKUHITA        , SPECIES_ABRA            , SPECIES_MAKUHITA         }, // HumanLike
     { SPECIES_MAKUHITA        , SPECIES_SABLEYE         , SPECIES_MAKUHITA         }, // HumanLike
-    { SPECIES_MAKUHITA        , SPECIES_MACHOP          , SPECIES_MAKUHITA         }, // HumanLike
-    { SPECIES_MAKUHITA        , SPECIES_MEDITITE        , SPECIES_MAKUHITA         }, // HumanLike
+    { SPECIES_MAKUHITA        , SPECIES_MACHOP          , SPECIES_THROH         }, // HumanLike
+    { SPECIES_MAKUHITA        , SPECIES_MEDITITE        , SPECIES_SAWK         }, // HumanLike
     { SPECIES_MAKUHITA        , SPECIES_VOLBEAT         , SPECIES_MAKUHITA         }, // HumanLike
     { SPECIES_MAKUHITA        , SPECIES_ILLUMISE        , SPECIES_MAKUHITA         }, // HumanLike
-    { SPECIES_MAKUHITA        , SPECIES_SPINDA          , SPECIES_MAKUHITA         }, // HumanLike
+    { SPECIES_MAKUHITA        , SPECIES_SPINDA          , SPECIES_AIPOM         }, // HumanLike
     { SPECIES_MAKUHITA        , SPECIES_CACNEA          , SPECIES_MAKUHITA         }, // HumanLike
 
     // --- #50 GOLDEEN (Water2) as Mother ---
     { SPECIES_GOLDEEN         , SPECIES_MAGIKARP        , SPECIES_GOLDEEN          }, // Water2
-    { SPECIES_GOLDEEN         , SPECIES_CARVANHA        , SPECIES_GOLDEEN          }, // Water2
+    { SPECIES_GOLDEEN         , SPECIES_CARVANHA        , SPECIES_BASCULIN          }, // Water2
     { SPECIES_GOLDEEN         , SPECIES_WAILMER         , SPECIES_GOLDEEN          }, // Water2
-    { SPECIES_GOLDEEN         , SPECIES_BARBOACH        , SPECIES_GOLDEEN          }, // Water2
+    { SPECIES_GOLDEEN         , SPECIES_BARBOACH        , SPECIES_TATSUGIRI          }, // Water2
     { SPECIES_GOLDEEN         , SPECIES_RELICANTH       , SPECIES_GOLDEEN          }, // Water2
     { SPECIES_GOLDEEN         , SPECIES_CHINCHOU        , SPECIES_GOLDEEN          }, // Water2
     { SPECIES_GOLDEEN         , SPECIES_LUVDISC         , SPECIES_GOLDEEN          }, // Water2
@@ -1332,7 +1332,7 @@ static const struct {
     { SPECIES_MAGIKARP        , SPECIES_SWABLU          , SPECIES_MAGIKARP         }, // Dragon
     { SPECIES_MAGIKARP        , SPECIES_SEVIPER         , SPECIES_MAGIKARP         }, // Dragon
     { SPECIES_MAGIKARP        , SPECIES_BARBOACH        , SPECIES_MAGIKARP         }, // Water2
-    { SPECIES_MAGIKARP        , SPECIES_FEEBAS          , SPECIES_MAGIKARP         }, // Dragon
+    { SPECIES_MAGIKARP        , SPECIES_FEEBAS          , SPECIES_WISHIWASHI         }, // Dragon
     { SPECIES_MAGIKARP        , SPECIES_RELICANTH       , SPECIES_MAGIKARP         }, // Water2
     { SPECIES_MAGIKARP        , SPECIES_CHINCHOU        , SPECIES_MAGIKARP         }, // Water2
     { SPECIES_MAGIKARP        , SPECIES_LUVDISC         , SPECIES_MAGIKARP         }, // Water2
@@ -1340,10 +1340,10 @@ static const struct {
     { SPECIES_MAGIKARP        , SPECIES_BAGON           , SPECIES_MAGIKARP         }, // Dragon
 
     // --- #55 MARILL (Water1/Fairy) as Mother ---
-    { SPECIES_MARILL          , SPECIES_MUDKIP          , SPECIES_MARILL           }, // Water1
+    { SPECIES_MARILL          , SPECIES_MUDKIP          , SPECIES_POLIWAG           }, // Water1
     { SPECIES_MARILL          , SPECIES_LOTAD           , SPECIES_MARILL           }, // Water1
     { SPECIES_MARILL          , SPECIES_WINGULL         , SPECIES_MARILL           }, // Water1
-    { SPECIES_MARILL          , SPECIES_SURSKIT         , SPECIES_MARILL           }, // Water1
+    { SPECIES_MARILL          , SPECIES_SURSKIT         , SPECIES_INKAY           }, // Water1
     { SPECIES_MARILL          , SPECIES_SHROOMISH       , SPECIES_MARILL           }, // Fairy
     { SPECIES_MARILL          , SPECIES_SKITTY          , SPECIES_MARILL           }, // Fairy
     { SPECIES_MARILL          , SPECIES_MAWILE          , SPECIES_MARILL           }, // Fairy
@@ -1351,34 +1351,34 @@ static const struct {
     { SPECIES_MARILL          , SPECIES_MINUN           , SPECIES_MARILL           }, // Fairy
     { SPECIES_MARILL          , SPECIES_ROSELIA         , SPECIES_MARILL           }, // Fairy
     { SPECIES_MARILL          , SPECIES_CORPHISH        , SPECIES_MARILL           }, // Water1
-    { SPECIES_MARILL          , SPECIES_JIGGLYPUFF      , SPECIES_MARILL           }, // Fairy
+    { SPECIES_MARILL          , SPECIES_JIGGLYPUFF      , SPECIES_CHANSEY           }, // Fairy
     { SPECIES_MARILL          , SPECIES_FEEBAS          , SPECIES_MARILL           }, // Water1
     { SPECIES_MARILL          , SPECIES_CASTFORM        , SPECIES_MARILL           }, // Fairy
-    { SPECIES_MARILL          , SPECIES_PIKACHU         , SPECIES_MARILL           }, // Fairy
-    { SPECIES_MARILL          , SPECIES_PSYDUCK         , SPECIES_MARILL           }, // Water1
+    { SPECIES_MARILL          , SPECIES_PIKACHU         , SPECIES_TOGEDEMARU           }, // Fairy
+    { SPECIES_MARILL          , SPECIES_PSYDUCK         , SPECIES_DUCKLETT           }, // Water1
     { SPECIES_MARILL          , SPECIES_SNORUNT         , SPECIES_MARILL           }, // Fairy
-    { SPECIES_MARILL          , SPECIES_SPHEAL          , SPECIES_MARILL           }, // Water1
+    { SPECIES_MARILL          , SPECIES_SPHEAL          , SPECIES_OSHAWOTT           }, // Water1
     { SPECIES_MARILL          , SPECIES_CLAMPERL        , SPECIES_MARILL           }, // Water1
     { SPECIES_MARILL          , SPECIES_RELICANTH       , SPECIES_MARILL           }, // Water1
     { SPECIES_MARILL          , SPECIES_CORSOLA         , SPECIES_MARILL           }, // Water1
     { SPECIES_MARILL          , SPECIES_HORSEA          , SPECIES_MARILL           }, // Water1
 
     // --- #57 GEODUDE (Mineral) as Mother ---
-    { SPECIES_GEODUDE         , SPECIES_NOSEPASS        , SPECIES_GEODUDE          }, // Mineral
+    { SPECIES_GEODUDE         , SPECIES_NOSEPASS        , SPECIES_ROGGENROLA          }, // Mineral
     { SPECIES_GEODUDE         , SPECIES_SNORUNT         , SPECIES_GEODUDE          }, // Mineral
 
     // --- #60 NOSEPASS (Mineral) as Mother ---
-    { SPECIES_NOSEPASS        , SPECIES_GEODUDE         , SPECIES_NOSEPASS         }, // Mineral
+    { SPECIES_NOSEPASS        , SPECIES_GEODUDE         , SPECIES_ROGGENROLA         }, // Mineral
     { SPECIES_NOSEPASS        , SPECIES_SNORUNT         , SPECIES_NOSEPASS         }, // Mineral
 
     // --- #62 SKITTY (Field/Fairy) as Mother ---
     { SPECIES_SKITTY          , SPECIES_TORCHIC         , SPECIES_SKITTY           }, // Field
     { SPECIES_SKITTY          , SPECIES_POOCHYENA       , SPECIES_SKITTY           }, // Field
     { SPECIES_SKITTY          , SPECIES_ZIGZAGOON       , SPECIES_SKITTY           }, // Field
-    { SPECIES_SKITTY          , SPECIES_SEEDOT          , SPECIES_SKITTY           }, // Field
+    { SPECIES_SKITTY          , SPECIES_SEEDOT          , SPECIES_SPRIGATITO           }, // Field
     { SPECIES_SKITTY          , SPECIES_SHROOMISH       , SPECIES_SKITTY           }, // Fairy
     { SPECIES_SKITTY          , SPECIES_SLAKOTH         , SPECIES_SKITTY           }, // Field
-    { SPECIES_SKITTY          , SPECIES_WHISMUR         , SPECIES_SKITTY           }, // Field
+    { SPECIES_SKITTY          , SPECIES_WHISMUR         , SPECIES_BUNEARY           }, // Field
     { SPECIES_SKITTY          , SPECIES_MARILL          , SPECIES_SKITTY           }, // Fairy
     { SPECIES_SKITTY          , SPECIES_MAWILE          , SPECIES_SKITTY           }, // Field/Fairy
     { SPECIES_SKITTY          , SPECIES_ELECTRIKE       , SPECIES_SKITTY           }, // Field
@@ -1386,18 +1386,18 @@ static const struct {
     { SPECIES_SKITTY          , SPECIES_MINUN           , SPECIES_SKITTY           }, // Fairy
     { SPECIES_SKITTY          , SPECIES_ROSELIA         , SPECIES_SKITTY           }, // Fairy
     { SPECIES_SKITTY          , SPECIES_WAILMER         , SPECIES_SKITTY           }, // Field
-    { SPECIES_SKITTY          , SPECIES_NUMEL           , SPECIES_SKITTY           }, // Field
+    { SPECIES_SKITTY          , SPECIES_NUMEL           , SPECIES_LITLEO           }, // Field
     { SPECIES_SKITTY          , SPECIES_TORKOAL         , SPECIES_SKITTY           }, // Field
     { SPECIES_SKITTY          , SPECIES_SPOINK          , SPECIES_SKITTY           }, // Field
-    { SPECIES_SKITTY          , SPECIES_SANDSHREW       , SPECIES_SKITTY           }, // Field
-    { SPECIES_SKITTY          , SPECIES_SPINDA          , SPECIES_SKITTY           }, // Field
-    { SPECIES_SKITTY          , SPECIES_ZANGOOSE        , SPECIES_SKITTY           }, // Field
+    { SPECIES_SKITTY          , SPECIES_SANDSHREW       , SPECIES_BUNNELBY           }, // Field
+    { SPECIES_SKITTY          , SPECIES_SPINDA          , SPECIES_MEOWTH           }, // Field
+    { SPECIES_SKITTY          , SPECIES_ZANGOOSE        , SPECIES_LITTEN           }, // Field
     { SPECIES_SKITTY          , SPECIES_SEVIPER         , SPECIES_SKITTY           }, // Field
-    { SPECIES_SKITTY          , SPECIES_JIGGLYPUFF      , SPECIES_SKITTY           }, // Fairy
-    { SPECIES_SKITTY          , SPECIES_CASTFORM        , SPECIES_SKITTY           }, // Fairy
+    { SPECIES_SKITTY          , SPECIES_JIGGLYPUFF      , SPECIES_GLAMEOW           }, // Fairy
+    { SPECIES_SKITTY          , SPECIES_CASTFORM        , SPECIES_EEVEE           }, // Fairy
     { SPECIES_SKITTY          , SPECIES_KECLEON         , SPECIES_SKITTY           }, // Field
-    { SPECIES_SKITTY          , SPECIES_ABSOL           , SPECIES_SKITTY           }, // Field
-    { SPECIES_SKITTY          , SPECIES_VULPIX          , SPECIES_SKITTY           }, // Field
+    { SPECIES_SKITTY          , SPECIES_ABSOL           , SPECIES_PURRLOIN           }, // Field
+    { SPECIES_SKITTY          , SPECIES_VULPIX          , SPECIES_SCORBUNNY           }, // Field
     { SPECIES_SKITTY          , SPECIES_PIKACHU         , SPECIES_SKITTY           }, // Field/Fairy
     { SPECIES_SKITTY          , SPECIES_PSYDUCK         , SPECIES_SKITTY           }, // Field
     { SPECIES_SKITTY          , SPECIES_GIRAFARIG       , SPECIES_SKITTY           }, // Field
@@ -1411,17 +1411,17 @@ static const struct {
     { SPECIES_ZUBAT           , SPECIES_WINGULL         , SPECIES_ZUBAT            }, // Flying
     { SPECIES_ZUBAT           , SPECIES_DODUO           , SPECIES_ZUBAT            }, // Flying
     { SPECIES_ZUBAT           , SPECIES_SKARMORY        , SPECIES_ZUBAT            }, // Flying
-    { SPECIES_ZUBAT           , SPECIES_SWABLU          , SPECIES_ZUBAT            }, // Flying
+    { SPECIES_ZUBAT           , SPECIES_SWABLU          , SPECIES_NOIBAT            }, // Flying
     { SPECIES_ZUBAT           , SPECIES_NATU            , SPECIES_ZUBAT            }, // Flying
 
     // --- #67 TENTACOOL (Water3) as Mother ---
-    { SPECIES_TENTACOOL       , SPECIES_CORPHISH        , SPECIES_TENTACOOL        }, // Water3
-    { SPECIES_TENTACOOL       , SPECIES_LILEEP          , SPECIES_TENTACOOL        }, // Water3
+    { SPECIES_TENTACOOL       , SPECIES_CORPHISH        , SPECIES_CLOBBOPUS        }, // Water3
+    { SPECIES_TENTACOOL       , SPECIES_LILEEP          , SPECIES_TOEDSCOOL        }, // Water3
     { SPECIES_TENTACOOL       , SPECIES_ANORITH         , SPECIES_TENTACOOL        }, // Water3
-    { SPECIES_TENTACOOL       , SPECIES_CORSOLA         , SPECIES_TENTACOOL        }, // Water3
+    { SPECIES_TENTACOOL       , SPECIES_CORSOLA         , SPECIES_MAREANIE        }, // Water3
 
     // --- #69 SABLEYE (HumanLike) as Mother ---
-    { SPECIES_SABLEYE         , SPECIES_RALTS           , SPECIES_SABLEYE          }, // HumanLike
+    { SPECIES_SABLEYE         , SPECIES_RALTS           , SPECIES_IMPIDIMP          }, // HumanLike
     { SPECIES_SABLEYE         , SPECIES_ABRA            , SPECIES_SABLEYE          }, // HumanLike
     { SPECIES_SABLEYE         , SPECIES_MAKUHITA        , SPECIES_SABLEYE          }, // HumanLike
     { SPECIES_SABLEYE         , SPECIES_MACHOP          , SPECIES_SABLEYE          }, // HumanLike
@@ -1444,7 +1444,7 @@ static const struct {
     { SPECIES_MAWILE          , SPECIES_ELECTRIKE       , SPECIES_MAWILE           }, // Field
     { SPECIES_MAWILE          , SPECIES_PLUSLE          , SPECIES_MAWILE           }, // Fairy
     { SPECIES_MAWILE          , SPECIES_MINUN           , SPECIES_MAWILE           }, // Fairy
-    { SPECIES_MAWILE          , SPECIES_ROSELIA         , SPECIES_MAWILE           }, // Fairy
+    { SPECIES_MAWILE          , SPECIES_ROSELIA         , SPECIES_SPRITZEE           }, // Fairy
     { SPECIES_MAWILE          , SPECIES_WAILMER         , SPECIES_MAWILE           }, // Field
     { SPECIES_MAWILE          , SPECIES_NUMEL           , SPECIES_MAWILE           }, // Field
     { SPECIES_MAWILE          , SPECIES_TORKOAL         , SPECIES_MAWILE           }, // Field
@@ -1453,17 +1453,17 @@ static const struct {
     { SPECIES_MAWILE          , SPECIES_SPINDA          , SPECIES_MAWILE           }, // Field
     { SPECIES_MAWILE          , SPECIES_ZANGOOSE        , SPECIES_MAWILE           }, // Field
     { SPECIES_MAWILE          , SPECIES_SEVIPER         , SPECIES_MAWILE           }, // Field
-    { SPECIES_MAWILE          , SPECIES_JIGGLYPUFF      , SPECIES_MAWILE           }, // Fairy
-    { SPECIES_MAWILE          , SPECIES_CASTFORM        , SPECIES_MAWILE           }, // Fairy
+    { SPECIES_MAWILE          , SPECIES_JIGGLYPUFF      , SPECIES_TINKATINK           }, // Fairy
+    { SPECIES_MAWILE          , SPECIES_CASTFORM        , SPECIES_HONEDGE           }, // Fairy
     { SPECIES_MAWILE          , SPECIES_KECLEON         , SPECIES_MAWILE           }, // Field
-    { SPECIES_MAWILE          , SPECIES_ABSOL           , SPECIES_MAWILE           }, // Field
+    { SPECIES_MAWILE          , SPECIES_ABSOL           , SPECIES_PAWNIARD           }, // Field
     { SPECIES_MAWILE          , SPECIES_VULPIX          , SPECIES_MAWILE           }, // Field
     { SPECIES_MAWILE          , SPECIES_PIKACHU         , SPECIES_MAWILE           }, // Field/Fairy
     { SPECIES_MAWILE          , SPECIES_PSYDUCK         , SPECIES_MAWILE           }, // Field
     { SPECIES_MAWILE          , SPECIES_GIRAFARIG       , SPECIES_MAWILE           }, // Field
     { SPECIES_MAWILE          , SPECIES_PHANPY          , SPECIES_MAWILE           }, // Field
     { SPECIES_MAWILE          , SPECIES_RHYHORN         , SPECIES_MAWILE           }, // Field
-    { SPECIES_MAWILE          , SPECIES_SNORUNT         , SPECIES_MAWILE           }, // Fairy
+    { SPECIES_MAWILE          , SPECIES_SNORUNT         , SPECIES_KLEFKI           }, // Fairy
     { SPECIES_MAWILE          , SPECIES_SPHEAL          , SPECIES_MAWILE           }, // Field
 
     // --- #71 ARON (Monster) as Mother ---
@@ -1471,7 +1471,7 @@ static const struct {
     { SPECIES_ARON            , SPECIES_MUDKIP          , SPECIES_ARON             }, // Monster
     { SPECIES_ARON            , SPECIES_WHISMUR         , SPECIES_ARON             }, // Monster
     { SPECIES_ARON            , SPECIES_TROPIUS         , SPECIES_ARON             }, // Monster
-    { SPECIES_ARON            , SPECIES_RHYHORN         , SPECIES_ARON             }, // Monster
+    { SPECIES_ARON            , SPECIES_RHYHORN         , SPECIES_SHIELDON             }, // Monster
 
     // --- #74 MACHOP (HumanLike) as Mother ---
     { SPECIES_MACHOP          , SPECIES_RALTS           , SPECIES_MACHOP           }, // HumanLike
@@ -1487,9 +1487,9 @@ static const struct {
     // --- #77 MEDITITE (HumanLike) as Mother ---
     { SPECIES_MEDITITE        , SPECIES_RALTS           , SPECIES_MEDITITE         }, // HumanLike
     { SPECIES_MEDITITE        , SPECIES_ABRA            , SPECIES_MEDITITE         }, // HumanLike
-    { SPECIES_MEDITITE        , SPECIES_MAKUHITA        , SPECIES_MEDITITE         }, // HumanLike
-    { SPECIES_MEDITITE        , SPECIES_SABLEYE         , SPECIES_MEDITITE         }, // HumanLike
-    { SPECIES_MEDITITE        , SPECIES_MACHOP          , SPECIES_MEDITITE         }, // HumanLike
+    { SPECIES_MEDITITE        , SPECIES_MAKUHITA        , SPECIES_TIMBURR         }, // HumanLike
+    { SPECIES_MEDITITE        , SPECIES_SABLEYE         , SPECIES_SCRAGGY         }, // HumanLike
+    { SPECIES_MEDITITE        , SPECIES_MACHOP          , SPECIES_TYROGUE         }, // HumanLike
     { SPECIES_MEDITITE        , SPECIES_VOLBEAT         , SPECIES_MEDITITE         }, // HumanLike
     { SPECIES_MEDITITE        , SPECIES_ILLUMISE        , SPECIES_MEDITITE         }, // HumanLike
     { SPECIES_MEDITITE        , SPECIES_SPINDA          , SPECIES_MEDITITE         }, // HumanLike
@@ -1502,32 +1502,32 @@ static const struct {
     { SPECIES_ELECTRIKE       , SPECIES_SEEDOT          , SPECIES_ELECTRIKE        }, // Field
     { SPECIES_ELECTRIKE       , SPECIES_SLAKOTH         , SPECIES_ELECTRIKE        }, // Field
     { SPECIES_ELECTRIKE       , SPECIES_WHISMUR         , SPECIES_ELECTRIKE        }, // Field
-    { SPECIES_ELECTRIKE       , SPECIES_SKITTY          , SPECIES_ELECTRIKE        }, // Field
+    { SPECIES_ELECTRIKE       , SPECIES_SKITTY          , SPECIES_YAMPER        }, // Field
     { SPECIES_ELECTRIKE       , SPECIES_MAWILE          , SPECIES_ELECTRIKE        }, // Field
     { SPECIES_ELECTRIKE       , SPECIES_WAILMER         , SPECIES_ELECTRIKE        }, // Field
     { SPECIES_ELECTRIKE       , SPECIES_NUMEL           , SPECIES_ELECTRIKE        }, // Field
     { SPECIES_ELECTRIKE       , SPECIES_TORKOAL         , SPECIES_ELECTRIKE        }, // Field
     { SPECIES_ELECTRIKE       , SPECIES_SPOINK          , SPECIES_ELECTRIKE        }, // Field
     { SPECIES_ELECTRIKE       , SPECIES_SANDSHREW       , SPECIES_ELECTRIKE        }, // Field
-    { SPECIES_ELECTRIKE       , SPECIES_SPINDA          , SPECIES_ELECTRIKE        }, // Field
+    { SPECIES_ELECTRIKE       , SPECIES_SPINDA          , SPECIES_MAREEP        }, // Field
     { SPECIES_ELECTRIKE       , SPECIES_ZANGOOSE        , SPECIES_ELECTRIKE        }, // Field
     { SPECIES_ELECTRIKE       , SPECIES_SEVIPER         , SPECIES_ELECTRIKE        }, // Field
     { SPECIES_ELECTRIKE       , SPECIES_KECLEON         , SPECIES_ELECTRIKE        }, // Field
     { SPECIES_ELECTRIKE       , SPECIES_ABSOL           , SPECIES_ELECTRIKE        }, // Field
     { SPECIES_ELECTRIKE       , SPECIES_VULPIX          , SPECIES_ELECTRIKE        }, // Field
-    { SPECIES_ELECTRIKE       , SPECIES_PIKACHU         , SPECIES_ELECTRIKE        }, // Field
+    { SPECIES_ELECTRIKE       , SPECIES_PIKACHU         , SPECIES_SHINX        }, // Field
     { SPECIES_ELECTRIKE       , SPECIES_PSYDUCK         , SPECIES_ELECTRIKE        }, // Field
     { SPECIES_ELECTRIKE       , SPECIES_GIRAFARIG       , SPECIES_ELECTRIKE        }, // Field
     { SPECIES_ELECTRIKE       , SPECIES_PHANPY          , SPECIES_ELECTRIKE        }, // Field
-    { SPECIES_ELECTRIKE       , SPECIES_RHYHORN         , SPECIES_ELECTRIKE        }, // Field
+    { SPECIES_ELECTRIKE       , SPECIES_RHYHORN         , SPECIES_CYCLIZAR        }, // Field
     { SPECIES_ELECTRIKE       , SPECIES_SPHEAL          , SPECIES_ELECTRIKE        }, // Field
 
     // --- #81 PLUSLE (Fairy) as Mother ---
     { SPECIES_PLUSLE          , SPECIES_SHROOMISH       , SPECIES_PLUSLE           }, // Fairy
     { SPECIES_PLUSLE          , SPECIES_MARILL          , SPECIES_PLUSLE           }, // Fairy
-    { SPECIES_PLUSLE          , SPECIES_SKITTY          , SPECIES_PLUSLE           }, // Fairy
+    { SPECIES_PLUSLE          , SPECIES_SKITTY          , SPECIES_TANDEMAUS           }, // Fairy
     { SPECIES_PLUSLE          , SPECIES_MAWILE          , SPECIES_PLUSLE           }, // Fairy
-    { SPECIES_PLUSLE          , SPECIES_MINUN           , SPECIES_PLUSLE           }, // Fairy
+    { SPECIES_PLUSLE          , SPECIES_MINUN           , SPECIES_PACHIRISU           }, // Fairy
     { SPECIES_PLUSLE          , SPECIES_ROSELIA         , SPECIES_PLUSLE           }, // Fairy
     { SPECIES_PLUSLE          , SPECIES_JIGGLYPUFF      , SPECIES_PLUSLE           }, // Fairy
     { SPECIES_PLUSLE          , SPECIES_CASTFORM        , SPECIES_PLUSLE           }, // Fairy
@@ -1537,9 +1537,9 @@ static const struct {
     // --- #82 MINUN (Fairy) as Mother ---
     { SPECIES_MINUN           , SPECIES_SHROOMISH       , SPECIES_MINUN            }, // Fairy
     { SPECIES_MINUN           , SPECIES_MARILL          , SPECIES_MINUN            }, // Fairy
-    { SPECIES_MINUN           , SPECIES_SKITTY          , SPECIES_MINUN            }, // Fairy
+    { SPECIES_MINUN           , SPECIES_SKITTY          , SPECIES_TANDEMAUS            }, // Fairy
     { SPECIES_MINUN           , SPECIES_MAWILE          , SPECIES_MINUN            }, // Fairy
-    { SPECIES_MINUN           , SPECIES_PLUSLE          , SPECIES_MINUN            }, // Fairy
+    { SPECIES_MINUN           , SPECIES_PLUSLE          , SPECIES_PACHIRISU            }, // Fairy
     { SPECIES_MINUN           , SPECIES_ROSELIA         , SPECIES_MINUN            }, // Fairy
     { SPECIES_MINUN           , SPECIES_JIGGLYPUFF      , SPECIES_MINUN            }, // Fairy
     { SPECIES_MINUN           , SPECIES_CASTFORM        , SPECIES_MINUN            }, // Fairy
@@ -1547,17 +1547,17 @@ static const struct {
     { SPECIES_MINUN           , SPECIES_SNORUNT         , SPECIES_MINUN            }, // Fairy
 
     // --- #87 VOLBEAT (Bug/HumanLike) as Mother ---
-    { SPECIES_VOLBEAT         , SPECIES_WURMPLE         , SPECIES_VOLBEAT          }, // Bug
+    { SPECIES_VOLBEAT         , SPECIES_WURMPLE         , SPECIES_BLIPBUG          }, // Bug
     { SPECIES_VOLBEAT         , SPECIES_RALTS           , SPECIES_VOLBEAT          }, // HumanLike
     { SPECIES_VOLBEAT         , SPECIES_SURSKIT         , SPECIES_VOLBEAT          }, // Bug
     { SPECIES_VOLBEAT         , SPECIES_ABRA            , SPECIES_VOLBEAT          }, // HumanLike
-    { SPECIES_VOLBEAT         , SPECIES_NINCADA         , SPECIES_VOLBEAT          }, // Bug
+    { SPECIES_VOLBEAT         , SPECIES_NINCADA         , SPECIES_KRICKETOT          }, // Bug
     { SPECIES_VOLBEAT         , SPECIES_MAKUHITA        , SPECIES_VOLBEAT          }, // HumanLike
     { SPECIES_VOLBEAT         , SPECIES_SABLEYE         , SPECIES_VOLBEAT          }, // HumanLike
     { SPECIES_VOLBEAT         , SPECIES_MACHOP          , SPECIES_VOLBEAT          }, // HumanLike
     { SPECIES_VOLBEAT         , SPECIES_MEDITITE        , SPECIES_VOLBEAT          }, // HumanLike
     { SPECIES_VOLBEAT         , SPECIES_ILLUMISE        , SPECIES_VOLBEAT          }, // Bug/HumanLike
-    { SPECIES_VOLBEAT         , SPECIES_SPINDA          , SPECIES_VOLBEAT          }, // HumanLike
+    { SPECIES_VOLBEAT         , SPECIES_SPINDA          , SPECIES_CUTIEFLY          }, // HumanLike
     { SPECIES_VOLBEAT         , SPECIES_TRAPINCH        , SPECIES_VOLBEAT          }, // Bug
     { SPECIES_VOLBEAT         , SPECIES_CACNEA          , SPECIES_VOLBEAT          }, // HumanLike
     { SPECIES_VOLBEAT         , SPECIES_ANORITH         , SPECIES_VOLBEAT          }, // Bug
@@ -1565,17 +1565,17 @@ static const struct {
     { SPECIES_VOLBEAT         , SPECIES_HERACROSS       , SPECIES_VOLBEAT          }, // Bug
 
     // --- #88 ILLUMISE (Bug/HumanLike) as Mother ---
-    { SPECIES_ILLUMISE        , SPECIES_WURMPLE         , SPECIES_ILLUMISE         }, // Bug
+    { SPECIES_ILLUMISE        , SPECIES_WURMPLE         , SPECIES_BLIPBUG         }, // Bug
     { SPECIES_ILLUMISE        , SPECIES_RALTS           , SPECIES_ILLUMISE         }, // HumanLike
-    { SPECIES_ILLUMISE        , SPECIES_SURSKIT         , SPECIES_ILLUMISE         }, // Bug
+    { SPECIES_ILLUMISE        , SPECIES_SURSKIT         , SPECIES_LEDYBA         }, // Bug
     { SPECIES_ILLUMISE        , SPECIES_ABRA            , SPECIES_ILLUMISE         }, // HumanLike
-    { SPECIES_ILLUMISE        , SPECIES_NINCADA         , SPECIES_ILLUMISE         }, // Bug
+    { SPECIES_ILLUMISE        , SPECIES_NINCADA         , SPECIES_KRICKETOT         }, // Bug
     { SPECIES_ILLUMISE        , SPECIES_MAKUHITA        , SPECIES_ILLUMISE         }, // HumanLike
     { SPECIES_ILLUMISE        , SPECIES_SABLEYE         , SPECIES_ILLUMISE         }, // HumanLike
     { SPECIES_ILLUMISE        , SPECIES_MACHOP          , SPECIES_ILLUMISE         }, // HumanLike
     { SPECIES_ILLUMISE        , SPECIES_MEDITITE        , SPECIES_ILLUMISE         }, // HumanLike
     { SPECIES_ILLUMISE        , SPECIES_VOLBEAT         , SPECIES_ILLUMISE         }, // Bug/HumanLike
-    { SPECIES_ILLUMISE        , SPECIES_SPINDA          , SPECIES_ILLUMISE         }, // HumanLike
+    { SPECIES_ILLUMISE        , SPECIES_SPINDA          , SPECIES_CUTIEFLY         }, // HumanLike
     { SPECIES_ILLUMISE        , SPECIES_TRAPINCH        , SPECIES_ILLUMISE         }, // Bug
     { SPECIES_ILLUMISE        , SPECIES_CACNEA          , SPECIES_ILLUMISE         }, // HumanLike
     { SPECIES_ILLUMISE        , SPECIES_ANORITH         , SPECIES_ILLUMISE         }, // Bug
@@ -1585,33 +1585,33 @@ static const struct {
     // --- #89 ODDISH (Grass) as Mother ---
     { SPECIES_ODDISH          , SPECIES_LOTAD           , SPECIES_ODDISH           }, // Grass
     { SPECIES_ODDISH          , SPECIES_SEEDOT          , SPECIES_ODDISH           }, // Grass
-    { SPECIES_ODDISH          , SPECIES_SHROOMISH       , SPECIES_ODDISH           }, // Grass
-    { SPECIES_ODDISH          , SPECIES_ROSELIA         , SPECIES_ODDISH           }, // Grass
+    { SPECIES_ODDISH          , SPECIES_SHROOMISH       , SPECIES_FOONGUS           }, // Grass
+    { SPECIES_ODDISH          , SPECIES_ROSELIA         , SPECIES_BRAMBLIN           }, // Grass
     { SPECIES_ODDISH          , SPECIES_CACNEA          , SPECIES_ODDISH           }, // Grass
     { SPECIES_ODDISH          , SPECIES_TROPIUS         , SPECIES_ODDISH           }, // Grass
 
     // --- #92 DODUO (Flying) as Mother ---
-    { SPECIES_DODUO           , SPECIES_TAILLOW         , SPECIES_DODUO            }, // Flying
+    { SPECIES_DODUO           , SPECIES_TAILLOW         , SPECIES_PIDGEY            }, // Flying
     { SPECIES_DODUO           , SPECIES_WINGULL         , SPECIES_DODUO            }, // Flying
-    { SPECIES_DODUO           , SPECIES_ZUBAT           , SPECIES_DODUO            }, // Flying
-    { SPECIES_DODUO           , SPECIES_SKARMORY        , SPECIES_DODUO            }, // Flying
+    { SPECIES_DODUO           , SPECIES_ZUBAT           , SPECIES_MURKROW            }, // Flying
+    { SPECIES_DODUO           , SPECIES_SKARMORY        , SPECIES_SPEAROW            }, // Flying
     { SPECIES_DODUO           , SPECIES_SWABLU          , SPECIES_DODUO            }, // Flying
-    { SPECIES_DODUO           , SPECIES_NATU            , SPECIES_DODUO            }, // Flying
+    { SPECIES_DODUO           , SPECIES_NATU            , SPECIES_FARFETCHD            }, // Flying
 
     // --- #94 ROSELIA (Fairy/Grass) as Mother ---
     { SPECIES_ROSELIA         , SPECIES_LOTAD           , SPECIES_ROSELIA          }, // Grass
-    { SPECIES_ROSELIA         , SPECIES_SEEDOT          , SPECIES_ROSELIA          }, // Grass
+    { SPECIES_ROSELIA         , SPECIES_SEEDOT          , SPECIES_BULBASAUR          }, // Grass
     { SPECIES_ROSELIA         , SPECIES_SHROOMISH       , SPECIES_ROSELIA          }, // Fairy/Grass
     { SPECIES_ROSELIA         , SPECIES_MARILL          , SPECIES_ROSELIA          }, // Fairy
     { SPECIES_ROSELIA         , SPECIES_SKITTY          , SPECIES_ROSELIA          }, // Fairy
     { SPECIES_ROSELIA         , SPECIES_MAWILE          , SPECIES_ROSELIA          }, // Fairy
     { SPECIES_ROSELIA         , SPECIES_PLUSLE          , SPECIES_ROSELIA          }, // Fairy
     { SPECIES_ROSELIA         , SPECIES_MINUN           , SPECIES_ROSELIA          }, // Fairy
-    { SPECIES_ROSELIA         , SPECIES_ODDISH          , SPECIES_ROSELIA          }, // Grass
-    { SPECIES_ROSELIA         , SPECIES_CACNEA          , SPECIES_ROSELIA          }, // Grass
+    { SPECIES_ROSELIA         , SPECIES_ODDISH          , SPECIES_PETILIL          }, // Grass
+    { SPECIES_ROSELIA         , SPECIES_CACNEA          , SPECIES_MARACTUS          }, // Grass
     { SPECIES_ROSELIA         , SPECIES_JIGGLYPUFF      , SPECIES_ROSELIA          }, // Fairy
-    { SPECIES_ROSELIA         , SPECIES_CASTFORM        , SPECIES_ROSELIA          }, // Fairy
-    { SPECIES_ROSELIA         , SPECIES_TROPIUS         , SPECIES_ROSELIA          }, // Grass
+    { SPECIES_ROSELIA         , SPECIES_CASTFORM        , SPECIES_FLABEBE          }, // Fairy
+    { SPECIES_ROSELIA         , SPECIES_TROPIUS         , SPECIES_APPLIN          }, // Grass
     { SPECIES_ROSELIA         , SPECIES_PIKACHU         , SPECIES_ROSELIA          }, // Fairy
     { SPECIES_ROSELIA         , SPECIES_SNORUNT         , SPECIES_ROSELIA          }, // Fairy
 
@@ -1620,20 +1620,20 @@ static const struct {
     { SPECIES_GULPIN          , SPECIES_SLUGMA          , SPECIES_GULPIN           }, // Amorphous
     { SPECIES_GULPIN          , SPECIES_GRIMER          , SPECIES_GULPIN           }, // Amorphous
     { SPECIES_GULPIN          , SPECIES_KOFFING         , SPECIES_GULPIN           }, // Amorphous
-    { SPECIES_GULPIN          , SPECIES_CASTFORM        , SPECIES_GULPIN           }, // Amorphous
+    { SPECIES_GULPIN          , SPECIES_CASTFORM        , SPECIES_SWIRLIX           }, // Amorphous
     { SPECIES_GULPIN          , SPECIES_SHUPPET         , SPECIES_GULPIN           }, // Amorphous
     { SPECIES_GULPIN          , SPECIES_DUSKULL         , SPECIES_GULPIN           }, // Amorphous
     { SPECIES_GULPIN          , SPECIES_CHIMECHO        , SPECIES_GULPIN           }, // Amorphous
     { SPECIES_GULPIN          , SPECIES_WOBBUFFET       , SPECIES_GULPIN           }, // Amorphous
 
     // --- #98 CARVANHA (Water2) as Mother ---
-    { SPECIES_CARVANHA        , SPECIES_GOLDEEN         , SPECIES_CARVANHA         }, // Water2
+    { SPECIES_CARVANHA        , SPECIES_GOLDEEN         , SPECIES_BASCULIN         }, // Water2
     { SPECIES_CARVANHA        , SPECIES_MAGIKARP        , SPECIES_CARVANHA         }, // Water2
     { SPECIES_CARVANHA        , SPECIES_WAILMER         , SPECIES_CARVANHA         }, // Water2
-    { SPECIES_CARVANHA        , SPECIES_BARBOACH        , SPECIES_CARVANHA         }, // Water2
+    { SPECIES_CARVANHA        , SPECIES_BARBOACH        , SPECIES_REMORAID         }, // Water2
     { SPECIES_CARVANHA        , SPECIES_RELICANTH       , SPECIES_CARVANHA         }, // Water2
     { SPECIES_CARVANHA        , SPECIES_CHINCHOU        , SPECIES_CARVANHA         }, // Water2
-    { SPECIES_CARVANHA        , SPECIES_LUVDISC         , SPECIES_CARVANHA         }, // Water2
+    { SPECIES_CARVANHA        , SPECIES_LUVDISC         , SPECIES_VELUZA         }, // Water2
 
     // --- #100 WAILMER (Field/Water2) as Mother ---
     { SPECIES_WAILMER         , SPECIES_TORCHIC         , SPECIES_WAILMER          }, // Field
@@ -1644,7 +1644,7 @@ static const struct {
     { SPECIES_WAILMER         , SPECIES_WHISMUR         , SPECIES_WAILMER          }, // Field
     { SPECIES_WAILMER         , SPECIES_GOLDEEN         , SPECIES_WAILMER          }, // Water2
     { SPECIES_WAILMER         , SPECIES_MAGIKARP        , SPECIES_WAILMER          }, // Water2
-    { SPECIES_WAILMER         , SPECIES_SKITTY          , SPECIES_WAILMER          }, // Field
+    { SPECIES_WAILMER         , SPECIES_SKITTY          , SPECIES_MILTANK          }, // Field
     { SPECIES_WAILMER         , SPECIES_MAWILE          , SPECIES_WAILMER          }, // Field
     { SPECIES_WAILMER         , SPECIES_ELECTRIKE       , SPECIES_WAILMER          }, // Field
     { SPECIES_WAILMER         , SPECIES_CARVANHA        , SPECIES_WAILMER          }, // Water2
@@ -1653,7 +1653,7 @@ static const struct {
     { SPECIES_WAILMER         , SPECIES_SPOINK          , SPECIES_WAILMER          }, // Field
     { SPECIES_WAILMER         , SPECIES_SANDSHREW       , SPECIES_WAILMER          }, // Field
     { SPECIES_WAILMER         , SPECIES_SPINDA          , SPECIES_WAILMER          }, // Field
-    { SPECIES_WAILMER         , SPECIES_ZANGOOSE        , SPECIES_WAILMER          }, // Field
+    { SPECIES_WAILMER         , SPECIES_ZANGOOSE        , SPECIES_SNORLAX          }, // Field
     { SPECIES_WAILMER         , SPECIES_SEVIPER         , SPECIES_WAILMER          }, // Field
     { SPECIES_WAILMER         , SPECIES_BARBOACH        , SPECIES_WAILMER          }, // Water2
     { SPECIES_WAILMER         , SPECIES_KECLEON         , SPECIES_WAILMER          }, // Field
@@ -1664,7 +1664,7 @@ static const struct {
     { SPECIES_WAILMER         , SPECIES_GIRAFARIG       , SPECIES_WAILMER          }, // Field
     { SPECIES_WAILMER         , SPECIES_PHANPY          , SPECIES_WAILMER          }, // Field
     { SPECIES_WAILMER         , SPECIES_RHYHORN         , SPECIES_WAILMER          }, // Field
-    { SPECIES_WAILMER         , SPECIES_SPHEAL          , SPECIES_WAILMER          }, // Field
+    { SPECIES_WAILMER         , SPECIES_SPHEAL          , SPECIES_DONDOZO          }, // Field
     { SPECIES_WAILMER         , SPECIES_RELICANTH       , SPECIES_WAILMER          }, // Water2
     { SPECIES_WAILMER         , SPECIES_CHINCHOU        , SPECIES_WAILMER          }, // Water2
     { SPECIES_WAILMER         , SPECIES_LUVDISC         , SPECIES_WAILMER          }, // Water2
@@ -1692,14 +1692,14 @@ static const struct {
     { SPECIES_NUMEL           , SPECIES_PIKACHU         , SPECIES_NUMEL            }, // Field
     { SPECIES_NUMEL           , SPECIES_PSYDUCK         , SPECIES_NUMEL            }, // Field
     { SPECIES_NUMEL           , SPECIES_GIRAFARIG       , SPECIES_NUMEL            }, // Field
-    { SPECIES_NUMEL           , SPECIES_PHANPY          , SPECIES_NUMEL            }, // Field
-    { SPECIES_NUMEL           , SPECIES_RHYHORN         , SPECIES_NUMEL            }, // Field
+    { SPECIES_NUMEL           , SPECIES_PHANPY          , SPECIES_HEATMOR            }, // Field
+    { SPECIES_NUMEL           , SPECIES_RHYHORN         , SPECIES_CRANIDOS            }, // Field
     { SPECIES_NUMEL           , SPECIES_SPHEAL          , SPECIES_NUMEL            }, // Field
 
     // --- #104 SLUGMA (Amorphous) as Mother ---
     { SPECIES_SLUGMA          , SPECIES_RALTS           , SPECIES_SLUGMA           }, // Amorphous
     { SPECIES_SLUGMA          , SPECIES_GULPIN          , SPECIES_SLUGMA           }, // Amorphous
-    { SPECIES_SLUGMA          , SPECIES_GRIMER          , SPECIES_SLUGMA           }, // Amorphous
+    { SPECIES_SLUGMA          , SPECIES_GRIMER          , SPECIES_SHELLOS           }, // Amorphous
     { SPECIES_SLUGMA          , SPECIES_KOFFING         , SPECIES_SLUGMA           }, // Amorphous
     { SPECIES_SLUGMA          , SPECIES_CASTFORM        , SPECIES_SLUGMA           }, // Amorphous
     { SPECIES_SLUGMA          , SPECIES_SHUPPET         , SPECIES_SLUGMA           }, // Amorphous
@@ -1717,28 +1717,28 @@ static const struct {
     { SPECIES_TORKOAL         , SPECIES_SKITTY          , SPECIES_TORKOAL          }, // Field
     { SPECIES_TORKOAL         , SPECIES_MAWILE          , SPECIES_TORKOAL          }, // Field
     { SPECIES_TORKOAL         , SPECIES_ELECTRIKE       , SPECIES_TORKOAL          }, // Field
-    { SPECIES_TORKOAL         , SPECIES_WAILMER         , SPECIES_TORKOAL          }, // Field
+    { SPECIES_TORKOAL         , SPECIES_WAILMER         , SPECIES_LAPRAS          }, // Field
     { SPECIES_TORKOAL         , SPECIES_NUMEL           , SPECIES_TORKOAL          }, // Field
     { SPECIES_TORKOAL         , SPECIES_SPOINK          , SPECIES_TORKOAL          }, // Field
     { SPECIES_TORKOAL         , SPECIES_SANDSHREW       , SPECIES_TORKOAL          }, // Field
     { SPECIES_TORKOAL         , SPECIES_SPINDA          , SPECIES_TORKOAL          }, // Field
     { SPECIES_TORKOAL         , SPECIES_ZANGOOSE        , SPECIES_TORKOAL          }, // Field
     { SPECIES_TORKOAL         , SPECIES_SEVIPER         , SPECIES_TORKOAL          }, // Field
-    { SPECIES_TORKOAL         , SPECIES_KECLEON         , SPECIES_TORKOAL          }, // Field
+    { SPECIES_TORKOAL         , SPECIES_KECLEON         , SPECIES_CHEWTLE          }, // Field
     { SPECIES_TORKOAL         , SPECIES_ABSOL           , SPECIES_TORKOAL          }, // Field
     { SPECIES_TORKOAL         , SPECIES_VULPIX          , SPECIES_TORKOAL          }, // Field
     { SPECIES_TORKOAL         , SPECIES_PIKACHU         , SPECIES_TORKOAL          }, // Field
     { SPECIES_TORKOAL         , SPECIES_PSYDUCK         , SPECIES_TORKOAL          }, // Field
     { SPECIES_TORKOAL         , SPECIES_GIRAFARIG       , SPECIES_TORKOAL          }, // Field
     { SPECIES_TORKOAL         , SPECIES_PHANPY          , SPECIES_TORKOAL          }, // Field
-    { SPECIES_TORKOAL         , SPECIES_RHYHORN         , SPECIES_TORKOAL          }, // Field
-    { SPECIES_TORKOAL         , SPECIES_SPHEAL          , SPECIES_TORKOAL          }, // Field
+    { SPECIES_TORKOAL         , SPECIES_RHYHORN         , SPECIES_TURTONATOR          }, // Field
+    { SPECIES_TORKOAL         , SPECIES_SPHEAL          , SPECIES_SQUIRTLE          }, // Field
 
     // --- #107 GRIMER (Amorphous) as Mother ---
     { SPECIES_GRIMER          , SPECIES_RALTS           , SPECIES_GRIMER           }, // Amorphous
     { SPECIES_GRIMER          , SPECIES_GULPIN          , SPECIES_GRIMER           }, // Amorphous
-    { SPECIES_GRIMER          , SPECIES_SLUGMA          , SPECIES_GRIMER           }, // Amorphous
-    { SPECIES_GRIMER          , SPECIES_KOFFING         , SPECIES_GRIMER           }, // Amorphous
+    { SPECIES_GRIMER          , SPECIES_SLUGMA          , SPECIES_GOOMY           }, // Amorphous
+    { SPECIES_GRIMER          , SPECIES_KOFFING         , SPECIES_TRUBBISH           }, // Amorphous
     { SPECIES_GRIMER          , SPECIES_CASTFORM        , SPECIES_GRIMER           }, // Amorphous
     { SPECIES_GRIMER          , SPECIES_SHUPPET         , SPECIES_GRIMER           }, // Amorphous
     { SPECIES_GRIMER          , SPECIES_DUSKULL         , SPECIES_GRIMER           }, // Amorphous
@@ -1749,8 +1749,8 @@ static const struct {
     { SPECIES_KOFFING         , SPECIES_RALTS           , SPECIES_KOFFING          }, // Amorphous
     { SPECIES_KOFFING         , SPECIES_GULPIN          , SPECIES_KOFFING          }, // Amorphous
     { SPECIES_KOFFING         , SPECIES_SLUGMA          , SPECIES_KOFFING          }, // Amorphous
-    { SPECIES_KOFFING         , SPECIES_GRIMER          , SPECIES_KOFFING          }, // Amorphous
-    { SPECIES_KOFFING         , SPECIES_CASTFORM        , SPECIES_KOFFING          }, // Amorphous
+    { SPECIES_KOFFING         , SPECIES_GRIMER          , SPECIES_TRUBBISH          }, // Amorphous
+    { SPECIES_KOFFING         , SPECIES_CASTFORM        , SPECIES_VAROOM          }, // Amorphous
     { SPECIES_KOFFING         , SPECIES_SHUPPET         , SPECIES_KOFFING          }, // Amorphous
     { SPECIES_KOFFING         , SPECIES_DUSKULL         , SPECIES_KOFFING          }, // Amorphous
     { SPECIES_KOFFING         , SPECIES_CHIMECHO        , SPECIES_KOFFING          }, // Amorphous
@@ -1760,14 +1760,14 @@ static const struct {
     { SPECIES_SPOINK          , SPECIES_TORCHIC         , SPECIES_SPOINK           }, // Field
     { SPECIES_SPOINK          , SPECIES_POOCHYENA       , SPECIES_SPOINK           }, // Field
     { SPECIES_SPOINK          , SPECIES_ZIGZAGOON       , SPECIES_SPOINK           }, // Field
-    { SPECIES_SPOINK          , SPECIES_SEEDOT          , SPECIES_SPOINK           }, // Field
+    { SPECIES_SPOINK          , SPECIES_SEEDOT          , SPECIES_HOPPIP           }, // Field
     { SPECIES_SPOINK          , SPECIES_SLAKOTH         , SPECIES_SPOINK           }, // Field
     { SPECIES_SPOINK          , SPECIES_WHISMUR         , SPECIES_SPOINK           }, // Field
     { SPECIES_SPOINK          , SPECIES_SKITTY          , SPECIES_SPOINK           }, // Field
     { SPECIES_SPOINK          , SPECIES_MAWILE          , SPECIES_SPOINK           }, // Field
     { SPECIES_SPOINK          , SPECIES_ELECTRIKE       , SPECIES_SPOINK           }, // Field
     { SPECIES_SPOINK          , SPECIES_WAILMER         , SPECIES_SPOINK           }, // Field
-    { SPECIES_SPOINK          , SPECIES_NUMEL           , SPECIES_SPOINK           }, // Field
+    { SPECIES_SPOINK          , SPECIES_NUMEL           , SPECIES_TEPIG           }, // Field
     { SPECIES_SPOINK          , SPECIES_TORKOAL         , SPECIES_SPOINK           }, // Field
     { SPECIES_SPOINK          , SPECIES_SANDSHREW       , SPECIES_SPOINK           }, // Field
     { SPECIES_SPOINK          , SPECIES_SPINDA          , SPECIES_SPOINK           }, // Field
@@ -1779,12 +1779,12 @@ static const struct {
     { SPECIES_SPOINK          , SPECIES_PIKACHU         , SPECIES_SPOINK           }, // Field
     { SPECIES_SPOINK          , SPECIES_PSYDUCK         , SPECIES_SPOINK           }, // Field
     { SPECIES_SPOINK          , SPECIES_GIRAFARIG       , SPECIES_SPOINK           }, // Field
-    { SPECIES_SPOINK          , SPECIES_PHANPY          , SPECIES_SPOINK           }, // Field
+    { SPECIES_SPOINK          , SPECIES_PHANPY          , SPECIES_LECHONK           }, // Field
     { SPECIES_SPOINK          , SPECIES_RHYHORN         , SPECIES_SPOINK           }, // Field
     { SPECIES_SPOINK          , SPECIES_SPHEAL          , SPECIES_SPOINK           }, // Field
 
     // --- #113 SANDSHREW (Field) as Mother ---
-    { SPECIES_SANDSHREW       , SPECIES_TORCHIC         , SPECIES_SANDSHREW        }, // Field
+    { SPECIES_SANDSHREW       , SPECIES_TORCHIC         , SPECIES_CHARMANDER        }, // Field
     { SPECIES_SANDSHREW       , SPECIES_POOCHYENA       , SPECIES_SANDSHREW        }, // Field
     { SPECIES_SANDSHREW       , SPECIES_ZIGZAGOON       , SPECIES_SANDSHREW        }, // Field
     { SPECIES_SANDSHREW       , SPECIES_SEEDOT          , SPECIES_SANDSHREW        }, // Field
@@ -1793,21 +1793,21 @@ static const struct {
     { SPECIES_SANDSHREW       , SPECIES_SKITTY          , SPECIES_SANDSHREW        }, // Field
     { SPECIES_SANDSHREW       , SPECIES_MAWILE          , SPECIES_SANDSHREW        }, // Field
     { SPECIES_SANDSHREW       , SPECIES_ELECTRIKE       , SPECIES_SANDSHREW        }, // Field
-    { SPECIES_SANDSHREW       , SPECIES_WAILMER         , SPECIES_SANDSHREW        }, // Field
+    { SPECIES_SANDSHREW       , SPECIES_WAILMER         , SPECIES_WIGLETT        }, // Field
     { SPECIES_SANDSHREW       , SPECIES_NUMEL           , SPECIES_SANDSHREW        }, // Field
     { SPECIES_SANDSHREW       , SPECIES_TORKOAL         , SPECIES_SANDSHREW        }, // Field
-    { SPECIES_SANDSHREW       , SPECIES_SPOINK          , SPECIES_SANDSHREW        }, // Field
+    { SPECIES_SANDSHREW       , SPECIES_SPOINK          , SPECIES_DIGLETT        }, // Field
     { SPECIES_SANDSHREW       , SPECIES_SPINDA          , SPECIES_SANDSHREW        }, // Field
-    { SPECIES_SANDSHREW       , SPECIES_ZANGOOSE        , SPECIES_SANDSHREW        }, // Field
+    { SPECIES_SANDSHREW       , SPECIES_ZANGOOSE        , SPECIES_AXEW        }, // Field
     { SPECIES_SANDSHREW       , SPECIES_SEVIPER         , SPECIES_SANDSHREW        }, // Field
     { SPECIES_SANDSHREW       , SPECIES_KECLEON         , SPECIES_SANDSHREW        }, // Field
-    { SPECIES_SANDSHREW       , SPECIES_ABSOL           , SPECIES_SANDSHREW        }, // Field
+    { SPECIES_SANDSHREW       , SPECIES_ABSOL           , SPECIES_CUBONE        }, // Field
     { SPECIES_SANDSHREW       , SPECIES_VULPIX          , SPECIES_SANDSHREW        }, // Field
     { SPECIES_SANDSHREW       , SPECIES_PIKACHU         , SPECIES_SANDSHREW        }, // Field
     { SPECIES_SANDSHREW       , SPECIES_PSYDUCK         , SPECIES_SANDSHREW        }, // Field
     { SPECIES_SANDSHREW       , SPECIES_GIRAFARIG       , SPECIES_SANDSHREW        }, // Field
-    { SPECIES_SANDSHREW       , SPECIES_PHANPY          , SPECIES_SANDSHREW        }, // Field
-    { SPECIES_SANDSHREW       , SPECIES_RHYHORN         , SPECIES_SANDSHREW        }, // Field
+    { SPECIES_SANDSHREW       , SPECIES_PHANPY          , SPECIES_HIPPOPOTAS        }, // Field
+    { SPECIES_SANDSHREW       , SPECIES_RHYHORN         , SPECIES_NIDORAN_F        }, // Field
     { SPECIES_SANDSHREW       , SPECIES_SPHEAL          , SPECIES_SANDSHREW        }, // Field
 
     // --- #115 SPINDA (Field/HumanLike) as Mother ---
@@ -1816,10 +1816,10 @@ static const struct {
     { SPECIES_SPINDA          , SPECIES_ZIGZAGOON       , SPECIES_SPINDA           }, // Field
     { SPECIES_SPINDA          , SPECIES_SEEDOT          , SPECIES_SPINDA           }, // Field
     { SPECIES_SPINDA          , SPECIES_RALTS           , SPECIES_SPINDA           }, // HumanLike
-    { SPECIES_SPINDA          , SPECIES_SLAKOTH         , SPECIES_SPINDA           }, // Field
+    { SPECIES_SPINDA          , SPECIES_SLAKOTH         , SPECIES_KOMALA           }, // Field
     { SPECIES_SPINDA          , SPECIES_ABRA            , SPECIES_SPINDA           }, // HumanLike
     { SPECIES_SPINDA          , SPECIES_WHISMUR         , SPECIES_SPINDA           }, // Field
-    { SPECIES_SPINDA          , SPECIES_MAKUHITA        , SPECIES_SPINDA           }, // HumanLike
+    { SPECIES_SPINDA          , SPECIES_MAKUHITA        , SPECIES_TEDDIURSA           }, // HumanLike
     { SPECIES_SPINDA          , SPECIES_SKITTY          , SPECIES_SPINDA           }, // Field
     { SPECIES_SPINDA          , SPECIES_SABLEYE         , SPECIES_SPINDA           }, // HumanLike
     { SPECIES_SPINDA          , SPECIES_MAWILE          , SPECIES_SPINDA           }, // Field
@@ -1829,25 +1829,25 @@ static const struct {
     { SPECIES_SPINDA          , SPECIES_VOLBEAT         , SPECIES_SPINDA           }, // HumanLike
     { SPECIES_SPINDA          , SPECIES_ILLUMISE        , SPECIES_SPINDA           }, // HumanLike
     { SPECIES_SPINDA          , SPECIES_WAILMER         , SPECIES_SPINDA           }, // Field
-    { SPECIES_SPINDA          , SPECIES_NUMEL           , SPECIES_SPINDA           }, // Field
-    { SPECIES_SPINDA          , SPECIES_TORKOAL         , SPECIES_SPINDA           }, // Field
+    { SPECIES_SPINDA          , SPECIES_NUMEL           , SPECIES_DARUMAKA           }, // Field
+    { SPECIES_SPINDA          , SPECIES_TORKOAL         , SPECIES_FUECOCO           }, // Field
     { SPECIES_SPINDA          , SPECIES_SPOINK          , SPECIES_SPINDA           }, // Field
-    { SPECIES_SPINDA          , SPECIES_SANDSHREW       , SPECIES_SPINDA           }, // Field
-    { SPECIES_SPINDA          , SPECIES_CACNEA          , SPECIES_SPINDA           }, // HumanLike
+    { SPECIES_SPINDA          , SPECIES_SANDSHREW       , SPECIES_DROWZEE           }, // Field
+    { SPECIES_SPINDA          , SPECIES_CACNEA          , SPECIES_CHESPIN           }, // HumanLike
     { SPECIES_SPINDA          , SPECIES_ZANGOOSE        , SPECIES_SPINDA           }, // Field
     { SPECIES_SPINDA          , SPECIES_SEVIPER         , SPECIES_SPINDA           }, // Field
     { SPECIES_SPINDA          , SPECIES_KECLEON         , SPECIES_SPINDA           }, // Field
-    { SPECIES_SPINDA          , SPECIES_ABSOL           , SPECIES_SPINDA           }, // Field
+    { SPECIES_SPINDA          , SPECIES_ABSOL           , SPECIES_PANCHAM           }, // Field
     { SPECIES_SPINDA          , SPECIES_VULPIX          , SPECIES_SPINDA           }, // Field
-    { SPECIES_SPINDA          , SPECIES_PIKACHU         , SPECIES_SPINDA           }, // Field
+    { SPECIES_SPINDA          , SPECIES_PIKACHU         , SPECIES_MINCCINO           }, // Field
     { SPECIES_SPINDA          , SPECIES_PSYDUCK         , SPECIES_SPINDA           }, // Field
-    { SPECIES_SPINDA          , SPECIES_GIRAFARIG       , SPECIES_SPINDA           }, // Field
+    { SPECIES_SPINDA          , SPECIES_GIRAFARIG       , SPECIES_INDEEDEE           }, // Field
     { SPECIES_SPINDA          , SPECIES_PHANPY          , SPECIES_SPINDA           }, // Field
     { SPECIES_SPINDA          , SPECIES_RHYHORN         , SPECIES_SPINDA           }, // Field
-    { SPECIES_SPINDA          , SPECIES_SPHEAL          , SPECIES_SPINDA           }, // Field
+    { SPECIES_SPINDA          , SPECIES_SPHEAL          , SPECIES_CUBCHOO           }, // Field
 
     // --- #116 SKARMORY (Flying) as Mother ---
-    { SPECIES_SKARMORY        , SPECIES_TAILLOW         , SPECIES_SKARMORY         }, // Flying
+    { SPECIES_SKARMORY        , SPECIES_TAILLOW         , SPECIES_ROOKIDEE         }, // Flying
     { SPECIES_SKARMORY        , SPECIES_WINGULL         , SPECIES_SKARMORY         }, // Flying
     { SPECIES_SKARMORY        , SPECIES_ZUBAT           , SPECIES_SKARMORY         }, // Flying
     { SPECIES_SKARMORY        , SPECIES_DODUO           , SPECIES_SKARMORY         }, // Flying
@@ -1863,7 +1863,7 @@ static const struct {
     { SPECIES_TRAPINCH        , SPECIES_VOLBEAT         , SPECIES_TRAPINCH         }, // Bug
     { SPECIES_TRAPINCH        , SPECIES_ILLUMISE        , SPECIES_TRAPINCH         }, // Bug
     { SPECIES_TRAPINCH        , SPECIES_SWABLU          , SPECIES_TRAPINCH         }, // Dragon
-    { SPECIES_TRAPINCH        , SPECIES_SEVIPER         , SPECIES_TRAPINCH         }, // Dragon
+    { SPECIES_TRAPINCH        , SPECIES_SEVIPER         , SPECIES_TOTODILE         }, // Dragon
     { SPECIES_TRAPINCH        , SPECIES_ANORITH         , SPECIES_TRAPINCH         }, // Bug
     { SPECIES_TRAPINCH        , SPECIES_FEEBAS          , SPECIES_TRAPINCH         }, // Dragon
     { SPECIES_TRAPINCH        , SPECIES_PINSIR          , SPECIES_TRAPINCH         }, // Bug
@@ -1872,58 +1872,58 @@ static const struct {
     { SPECIES_TRAPINCH        , SPECIES_BAGON           , SPECIES_TRAPINCH         }, // Dragon
 
     // --- #120 CACNEA (Grass/HumanLike) as Mother ---
-    { SPECIES_CACNEA          , SPECIES_LOTAD           , SPECIES_CACNEA           }, // Grass
-    { SPECIES_CACNEA          , SPECIES_SEEDOT          , SPECIES_CACNEA           }, // Grass
-    { SPECIES_CACNEA          , SPECIES_RALTS           , SPECIES_CACNEA           }, // HumanLike
+    { SPECIES_CACNEA          , SPECIES_LOTAD           , SPECIES_QWILFISH           }, // Grass
+    { SPECIES_CACNEA          , SPECIES_SEEDOT          , SPECIES_CAPSAKID           }, // Grass
+    { SPECIES_CACNEA          , SPECIES_RALTS           , SPECIES_BOUNSWEET           }, // HumanLike
     { SPECIES_CACNEA          , SPECIES_SHROOMISH       , SPECIES_CACNEA           }, // Grass
     { SPECIES_CACNEA          , SPECIES_ABRA            , SPECIES_CACNEA           }, // HumanLike
     { SPECIES_CACNEA          , SPECIES_MAKUHITA        , SPECIES_CACNEA           }, // HumanLike
-    { SPECIES_CACNEA          , SPECIES_SABLEYE         , SPECIES_CACNEA           }, // HumanLike
+    { SPECIES_CACNEA          , SPECIES_SABLEYE         , SPECIES_DHELMISE           }, // HumanLike
     { SPECIES_CACNEA          , SPECIES_MACHOP          , SPECIES_CACNEA           }, // HumanLike
     { SPECIES_CACNEA          , SPECIES_MEDITITE        , SPECIES_CACNEA           }, // HumanLike
     { SPECIES_CACNEA          , SPECIES_VOLBEAT         , SPECIES_CACNEA           }, // HumanLike
     { SPECIES_CACNEA          , SPECIES_ILLUMISE        , SPECIES_CACNEA           }, // HumanLike
-    { SPECIES_CACNEA          , SPECIES_ODDISH          , SPECIES_CACNEA           }, // Grass
-    { SPECIES_CACNEA          , SPECIES_ROSELIA         , SPECIES_CACNEA           }, // Grass
+    { SPECIES_CACNEA          , SPECIES_ODDISH          , SPECIES_CARNIVINE           }, // Grass
+    { SPECIES_CACNEA          , SPECIES_ROSELIA         , SPECIES_MARACTUS           }, // Grass
     { SPECIES_CACNEA          , SPECIES_SPINDA          , SPECIES_CACNEA           }, // HumanLike
     { SPECIES_CACNEA          , SPECIES_TROPIUS         , SPECIES_CACNEA           }, // Grass
 
     // --- #122 SWABLU (Flying/Dragon) as Mother ---
-    { SPECIES_SWABLU          , SPECIES_TREECKO         , SPECIES_SWABLU           }, // Dragon
-    { SPECIES_SWABLU          , SPECIES_TAILLOW         , SPECIES_SWABLU           }, // Flying
+    { SPECIES_SWABLU          , SPECIES_TREECKO         , SPECIES_COTTONEE           }, // Dragon
+    { SPECIES_SWABLU          , SPECIES_TAILLOW         , SPECIES_PIKIPEK           }, // Flying
     { SPECIES_SWABLU          , SPECIES_WINGULL         , SPECIES_SWABLU           }, // Flying
     { SPECIES_SWABLU          , SPECIES_MAGIKARP        , SPECIES_SWABLU           }, // Dragon
-    { SPECIES_SWABLU          , SPECIES_ZUBAT           , SPECIES_SWABLU           }, // Flying
+    { SPECIES_SWABLU          , SPECIES_ZUBAT           , SPECIES_WOOBAT           }, // Flying
     { SPECIES_SWABLU          , SPECIES_DODUO           , SPECIES_SWABLU           }, // Flying
     { SPECIES_SWABLU          , SPECIES_SKARMORY        , SPECIES_SWABLU           }, // Flying
     { SPECIES_SWABLU          , SPECIES_TRAPINCH        , SPECIES_SWABLU           }, // Dragon
     { SPECIES_SWABLU          , SPECIES_SEVIPER         , SPECIES_SWABLU           }, // Dragon
-    { SPECIES_SWABLU          , SPECIES_FEEBAS          , SPECIES_SWABLU           }, // Dragon
+    { SPECIES_SWABLU          , SPECIES_FEEBAS          , SPECIES_DRAMPA           }, // Dragon
     { SPECIES_SWABLU          , SPECIES_NATU            , SPECIES_SWABLU           }, // Flying
     { SPECIES_SWABLU          , SPECIES_HORSEA          , SPECIES_SWABLU           }, // Dragon
-    { SPECIES_SWABLU          , SPECIES_BAGON           , SPECIES_SWABLU           }, // Dragon
+    { SPECIES_SWABLU          , SPECIES_BAGON           , SPECIES_WOOLOO           }, // Dragon
 
     // --- #124 ZANGOOSE (Field) as Mother ---
-    { SPECIES_ZANGOOSE        , SPECIES_TORCHIC         , SPECIES_ZANGOOSE         }, // Field
+    { SPECIES_ZANGOOSE        , SPECIES_TORCHIC         , SPECIES_MAGMAR         }, // Field
     { SPECIES_ZANGOOSE        , SPECIES_POOCHYENA       , SPECIES_ZANGOOSE         }, // Field
-    { SPECIES_ZANGOOSE        , SPECIES_ZIGZAGOON       , SPECIES_ZANGOOSE         }, // Field
+    { SPECIES_ZANGOOSE        , SPECIES_ZIGZAGOON       , SPECIES_YUNGOOS         }, // Field
     { SPECIES_ZANGOOSE        , SPECIES_SEEDOT          , SPECIES_ZANGOOSE         }, // Field
-    { SPECIES_ZANGOOSE        , SPECIES_SLAKOTH         , SPECIES_ZANGOOSE         }, // Field
-    { SPECIES_ZANGOOSE        , SPECIES_WHISMUR         , SPECIES_ZANGOOSE         }, // Field
+    { SPECIES_ZANGOOSE        , SPECIES_SLAKOTH         , SPECIES_ORANGURU         }, // Field
+    { SPECIES_ZANGOOSE        , SPECIES_WHISMUR         , SPECIES_JYNX         }, // Field
     { SPECIES_ZANGOOSE        , SPECIES_SKITTY          , SPECIES_ZANGOOSE         }, // Field
-    { SPECIES_ZANGOOSE        , SPECIES_MAWILE          , SPECIES_ZANGOOSE         }, // Field
+    { SPECIES_ZANGOOSE        , SPECIES_MAWILE          , SPECIES_MR_MIME         }, // Field
     { SPECIES_ZANGOOSE        , SPECIES_ELECTRIKE       , SPECIES_ZANGOOSE         }, // Field
     { SPECIES_ZANGOOSE        , SPECIES_WAILMER         , SPECIES_ZANGOOSE         }, // Field
     { SPECIES_ZANGOOSE        , SPECIES_NUMEL           , SPECIES_ZANGOOSE         }, // Field
     { SPECIES_ZANGOOSE        , SPECIES_TORKOAL         , SPECIES_ZANGOOSE         }, // Field
     { SPECIES_ZANGOOSE        , SPECIES_SPOINK          , SPECIES_ZANGOOSE         }, // Field
     { SPECIES_ZANGOOSE        , SPECIES_SANDSHREW       , SPECIES_ZANGOOSE         }, // Field
-    { SPECIES_ZANGOOSE        , SPECIES_SPINDA          , SPECIES_ZANGOOSE         }, // Field
+    { SPECIES_ZANGOOSE        , SPECIES_SPINDA          , SPECIES_STUFFUL         }, // Field
     { SPECIES_ZANGOOSE        , SPECIES_SEVIPER         , SPECIES_ZANGOOSE         }, // Field
     { SPECIES_ZANGOOSE        , SPECIES_KECLEON         , SPECIES_ZANGOOSE         }, // Field
     { SPECIES_ZANGOOSE        , SPECIES_ABSOL           , SPECIES_ZANGOOSE         }, // Field
     { SPECIES_ZANGOOSE        , SPECIES_VULPIX          , SPECIES_ZANGOOSE         }, // Field
-    { SPECIES_ZANGOOSE        , SPECIES_PIKACHU         , SPECIES_ZANGOOSE         }, // Field
+    { SPECIES_ZANGOOSE        , SPECIES_PIKACHU         , SPECIES_ELECTABUZZ         }, // Field
     { SPECIES_ZANGOOSE        , SPECIES_PSYDUCK         , SPECIES_ZANGOOSE         }, // Field
     { SPECIES_ZANGOOSE        , SPECIES_GIRAFARIG       , SPECIES_ZANGOOSE         }, // Field
     { SPECIES_ZANGOOSE        , SPECIES_PHANPY          , SPECIES_ZANGOOSE         }, // Field
@@ -1931,7 +1931,7 @@ static const struct {
     { SPECIES_ZANGOOSE        , SPECIES_SPHEAL          , SPECIES_ZANGOOSE         }, // Field
 
     // --- #125 SEVIPER (Field/Dragon) as Mother ---
-    { SPECIES_SEVIPER         , SPECIES_TREECKO         , SPECIES_SEVIPER          }, // Dragon
+    { SPECIES_SEVIPER         , SPECIES_TREECKO         , SPECIES_SNIVY          }, // Dragon
     { SPECIES_SEVIPER         , SPECIES_TORCHIC         , SPECIES_SEVIPER          }, // Field
     { SPECIES_SEVIPER         , SPECIES_POOCHYENA       , SPECIES_SEVIPER          }, // Field
     { SPECIES_SEVIPER         , SPECIES_ZIGZAGOON       , SPECIES_SEVIPER          }, // Field
@@ -1943,8 +1943,8 @@ static const struct {
     { SPECIES_SEVIPER         , SPECIES_MAWILE          , SPECIES_SEVIPER          }, // Field
     { SPECIES_SEVIPER         , SPECIES_ELECTRIKE       , SPECIES_SEVIPER          }, // Field
     { SPECIES_SEVIPER         , SPECIES_WAILMER         , SPECIES_SEVIPER          }, // Field
-    { SPECIES_SEVIPER         , SPECIES_NUMEL           , SPECIES_SEVIPER          }, // Field
-    { SPECIES_SEVIPER         , SPECIES_TORKOAL         , SPECIES_SEVIPER          }, // Field
+    { SPECIES_SEVIPER         , SPECIES_NUMEL           , SPECIES_SILICOBRA          }, // Field
+    { SPECIES_SEVIPER         , SPECIES_TORKOAL         , SPECIES_SEVIPER         }, // Field
     { SPECIES_SEVIPER         , SPECIES_SPOINK          , SPECIES_SEVIPER          }, // Field
     { SPECIES_SEVIPER         , SPECIES_SANDSHREW       , SPECIES_SEVIPER          }, // Field
     { SPECIES_SEVIPER         , SPECIES_SPINDA          , SPECIES_SEVIPER          }, // Field
@@ -1952,41 +1952,41 @@ static const struct {
     { SPECIES_SEVIPER         , SPECIES_SWABLU          , SPECIES_SEVIPER          }, // Dragon
     { SPECIES_SEVIPER         , SPECIES_ZANGOOSE        , SPECIES_SEVIPER          }, // Field
     { SPECIES_SEVIPER         , SPECIES_FEEBAS          , SPECIES_SEVIPER          }, // Dragon
-    { SPECIES_SEVIPER         , SPECIES_KECLEON         , SPECIES_SEVIPER          }, // Field
+    { SPECIES_SEVIPER         , SPECIES_KECLEON         , SPECIES_EKANS          }, // Field
     { SPECIES_SEVIPER         , SPECIES_ABSOL           , SPECIES_SEVIPER          }, // Field
     { SPECIES_SEVIPER         , SPECIES_VULPIX          , SPECIES_SEVIPER          }, // Field
     { SPECIES_SEVIPER         , SPECIES_PIKACHU         , SPECIES_SEVIPER          }, // Field
     { SPECIES_SEVIPER         , SPECIES_PSYDUCK         , SPECIES_SEVIPER          }, // Field
     { SPECIES_SEVIPER         , SPECIES_GIRAFARIG       , SPECIES_SEVIPER          }, // Field
     { SPECIES_SEVIPER         , SPECIES_PHANPY          , SPECIES_SEVIPER          }, // Field
-    { SPECIES_SEVIPER         , SPECIES_RHYHORN         , SPECIES_SEVIPER          }, // Field
+    { SPECIES_SEVIPER         , SPECIES_RHYHORN         , SPECIES_SANDILE          }, // Field
     { SPECIES_SEVIPER         , SPECIES_SPHEAL          , SPECIES_SEVIPER          }, // Field
-    { SPECIES_SEVIPER         , SPECIES_HORSEA          , SPECIES_SEVIPER          }, // Dragon
+    { SPECIES_SEVIPER         , SPECIES_HORSEA          , SPECIES_DRATINI          }, // Dragon
     { SPECIES_SEVIPER         , SPECIES_BAGON           , SPECIES_SEVIPER          }, // Dragon
 
     // --- #128 BARBOACH (Water2) as Mother ---
-    { SPECIES_BARBOACH        , SPECIES_GOLDEEN         , SPECIES_BARBOACH         }, // Water2
+    { SPECIES_BARBOACH        , SPECIES_GOLDEEN         , SPECIES_TYMPOLE         }, // Water2
     { SPECIES_BARBOACH        , SPECIES_MAGIKARP        , SPECIES_BARBOACH         }, // Water2
-    { SPECIES_BARBOACH        , SPECIES_CARVANHA        , SPECIES_BARBOACH         }, // Water2
+    { SPECIES_BARBOACH        , SPECIES_CARVANHA        , SPECIES_ARROKUDA         }, // Water2
     { SPECIES_BARBOACH        , SPECIES_WAILMER         , SPECIES_BARBOACH         }, // Water2
     { SPECIES_BARBOACH        , SPECIES_RELICANTH       , SPECIES_BARBOACH         }, // Water2
-    { SPECIES_BARBOACH        , SPECIES_CHINCHOU        , SPECIES_BARBOACH         }, // Water2
+    { SPECIES_BARBOACH        , SPECIES_CHINCHOU        , SPECIES_TYNAMO         }, // Water2
     { SPECIES_BARBOACH        , SPECIES_LUVDISC         , SPECIES_BARBOACH         }, // Water2
 
     // --- #130 CORPHISH (Water1/Water3) as Mother ---
     { SPECIES_CORPHISH        , SPECIES_MUDKIP          , SPECIES_CORPHISH         }, // Water1
     { SPECIES_CORPHISH        , SPECIES_LOTAD           , SPECIES_CORPHISH         }, // Water1
-    { SPECIES_CORPHISH        , SPECIES_WINGULL         , SPECIES_CORPHISH         }, // Water1
-    { SPECIES_CORPHISH        , SPECIES_SURSKIT         , SPECIES_CORPHISH         }, // Water1
-    { SPECIES_CORPHISH        , SPECIES_MARILL          , SPECIES_CORPHISH         }, // Water1
+    { SPECIES_CORPHISH        , SPECIES_WINGULL         , SPECIES_GLIGAR         }, // Water1
+    { SPECIES_CORPHISH        , SPECIES_SURSKIT         , SPECIES_DWEBBLE         }, // Water1
+    { SPECIES_CORPHISH        , SPECIES_MARILL          , SPECIES_CLAUNCHER         }, // Water1
     { SPECIES_CORPHISH        , SPECIES_TENTACOOL       , SPECIES_CORPHISH         }, // Water3
     { SPECIES_CORPHISH        , SPECIES_LILEEP          , SPECIES_CORPHISH         }, // Water3
-    { SPECIES_CORPHISH        , SPECIES_ANORITH         , SPECIES_CORPHISH         }, // Water3
+    { SPECIES_CORPHISH        , SPECIES_ANORITH         , SPECIES_KRABBY         }, // Water3
     { SPECIES_CORPHISH        , SPECIES_FEEBAS          , SPECIES_CORPHISH         }, // Water1
     { SPECIES_CORPHISH        , SPECIES_PSYDUCK         , SPECIES_CORPHISH         }, // Water1
-    { SPECIES_CORPHISH        , SPECIES_SPHEAL          , SPECIES_CORPHISH         }, // Water1
+    { SPECIES_CORPHISH        , SPECIES_SPHEAL          , SPECIES_CRABRAWLER         }, // Water1
     { SPECIES_CORPHISH        , SPECIES_CLAMPERL        , SPECIES_CORPHISH         }, // Water1
-    { SPECIES_CORPHISH        , SPECIES_RELICANTH       , SPECIES_CORPHISH         }, // Water1
+    { SPECIES_CORPHISH        , SPECIES_RELICANTH       , SPECIES_KLAWF         }, // Water1
     { SPECIES_CORPHISH        , SPECIES_CORSOLA         , SPECIES_CORPHISH         }, // Water1/Water3
     { SPECIES_CORPHISH        , SPECIES_HORSEA          , SPECIES_CORPHISH         }, // Water1
 
@@ -1994,12 +1994,12 @@ static const struct {
     { SPECIES_LILEEP          , SPECIES_TENTACOOL       , SPECIES_LILEEP           }, // Water3
     { SPECIES_LILEEP          , SPECIES_CORPHISH        , SPECIES_LILEEP           }, // Water3
     { SPECIES_LILEEP          , SPECIES_ANORITH         , SPECIES_LILEEP           }, // Water3
-    { SPECIES_LILEEP          , SPECIES_CORSOLA         , SPECIES_LILEEP           }, // Water3
+    { SPECIES_LILEEP          , SPECIES_CORSOLA         , SPECIES_BINACLE           }, // Water3
 
     // --- #136 ANORITH (Water3/Bug) as Mother ---
     { SPECIES_ANORITH         , SPECIES_WURMPLE         , SPECIES_ANORITH          }, // Bug
-    { SPECIES_ANORITH         , SPECIES_SURSKIT         , SPECIES_ANORITH          }, // Bug
-    { SPECIES_ANORITH         , SPECIES_NINCADA         , SPECIES_ANORITH          }, // Bug
+    { SPECIES_ANORITH         , SPECIES_SURSKIT         , SPECIES_SIZZLIPEDE          }, // Bug
+    { SPECIES_ANORITH         , SPECIES_NINCADA         , SPECIES_FOMANTIS          }, // Bug
     { SPECIES_ANORITH         , SPECIES_TENTACOOL       , SPECIES_ANORITH          }, // Water3
     { SPECIES_ANORITH         , SPECIES_VOLBEAT         , SPECIES_ANORITH          }, // Bug
     { SPECIES_ANORITH         , SPECIES_ILLUMISE        , SPECIES_ANORITH          }, // Bug
@@ -2014,12 +2014,12 @@ static const struct {
     { SPECIES_JIGGLYPUFF      , SPECIES_SHROOMISH       , SPECIES_JIGGLYPUFF       }, // Fairy
     { SPECIES_JIGGLYPUFF      , SPECIES_MARILL          , SPECIES_JIGGLYPUFF       }, // Fairy
     { SPECIES_JIGGLYPUFF      , SPECIES_SKITTY          , SPECIES_JIGGLYPUFF       }, // Fairy
-    { SPECIES_JIGGLYPUFF      , SPECIES_MAWILE          , SPECIES_JIGGLYPUFF       }, // Fairy
+    { SPECIES_JIGGLYPUFF      , SPECIES_MAWILE          , SPECIES_HATENNA       }, // Fairy
     { SPECIES_JIGGLYPUFF      , SPECIES_PLUSLE          , SPECIES_JIGGLYPUFF       }, // Fairy
-    { SPECIES_JIGGLYPUFF      , SPECIES_MINUN           , SPECIES_JIGGLYPUFF       }, // Fairy
+    { SPECIES_JIGGLYPUFF      , SPECIES_MINUN           , SPECIES_TOGEPI       }, // Fairy
     { SPECIES_JIGGLYPUFF      , SPECIES_ROSELIA         , SPECIES_JIGGLYPUFF       }, // Fairy
-    { SPECIES_JIGGLYPUFF      , SPECIES_CASTFORM        , SPECIES_JIGGLYPUFF       }, // Fairy
-    { SPECIES_JIGGLYPUFF      , SPECIES_PIKACHU         , SPECIES_JIGGLYPUFF       }, // Fairy
+    { SPECIES_JIGGLYPUFF      , SPECIES_CASTFORM        , SPECIES_CLEFAIRY       }, // Fairy
+    { SPECIES_JIGGLYPUFF      , SPECIES_PIKACHU         , SPECIES_DEDENNE       }, // Fairy
     { SPECIES_JIGGLYPUFF      , SPECIES_SNORUNT         , SPECIES_JIGGLYPUFF       }, // Fairy
 
     // --- #141 FEEBAS (Water1/Dragon) as Mother ---
@@ -2028,7 +2028,7 @@ static const struct {
     { SPECIES_FEEBAS          , SPECIES_LOTAD           , SPECIES_FEEBAS           }, // Water1
     { SPECIES_FEEBAS          , SPECIES_WINGULL         , SPECIES_FEEBAS           }, // Water1
     { SPECIES_FEEBAS          , SPECIES_SURSKIT         , SPECIES_FEEBAS           }, // Water1
-    { SPECIES_FEEBAS          , SPECIES_MAGIKARP        , SPECIES_FEEBAS           }, // Dragon
+    { SPECIES_FEEBAS          , SPECIES_MAGIKARP        , SPECIES_WISHIWASHI           }, // Dragon
     { SPECIES_FEEBAS          , SPECIES_MARILL          , SPECIES_FEEBAS           }, // Water1
     { SPECIES_FEEBAS          , SPECIES_TRAPINCH        , SPECIES_FEEBAS           }, // Dragon
     { SPECIES_FEEBAS          , SPECIES_SWABLU          , SPECIES_FEEBAS           }, // Dragon
@@ -2043,25 +2043,25 @@ static const struct {
     { SPECIES_FEEBAS          , SPECIES_BAGON           , SPECIES_FEEBAS           }, // Dragon
 
     // --- #143 CASTFORM (Fairy/Amorphous) as Mother ---
-    { SPECIES_CASTFORM        , SPECIES_RALTS           , SPECIES_CASTFORM         }, // Amorphous
+    { SPECIES_CASTFORM        , SPECIES_RALTS           , SPECIES_ELGYEM         }, // Amorphous
     { SPECIES_CASTFORM        , SPECIES_SHROOMISH       , SPECIES_CASTFORM         }, // Fairy
     { SPECIES_CASTFORM        , SPECIES_MARILL          , SPECIES_CASTFORM         }, // Fairy
-    { SPECIES_CASTFORM        , SPECIES_SKITTY          , SPECIES_CASTFORM         }, // Fairy
-    { SPECIES_CASTFORM        , SPECIES_MAWILE          , SPECIES_CASTFORM         }, // Fairy
-    { SPECIES_CASTFORM        , SPECIES_PLUSLE          , SPECIES_CASTFORM         }, // Fairy
-    { SPECIES_CASTFORM        , SPECIES_MINUN           , SPECIES_CASTFORM         }, // Fairy
+    { SPECIES_CASTFORM        , SPECIES_SKITTY          , SPECIES_TYPE_NULL         }, // Fairy
+    { SPECIES_CASTFORM        , SPECIES_MAWILE          , SPECIES_KLINK         }, // Fairy
+    { SPECIES_CASTFORM        , SPECIES_PLUSLE          , SPECIES_ROTOM         }, // Fairy
+    { SPECIES_CASTFORM        , SPECIES_MINUN           , SPECIES_ROTOM         }, // Fairy
     { SPECIES_CASTFORM        , SPECIES_ROSELIA         , SPECIES_CASTFORM         }, // Fairy
     { SPECIES_CASTFORM        , SPECIES_GULPIN          , SPECIES_CASTFORM         }, // Amorphous
     { SPECIES_CASTFORM        , SPECIES_SLUGMA          , SPECIES_CASTFORM         }, // Amorphous
-    { SPECIES_CASTFORM        , SPECIES_GRIMER          , SPECIES_CASTFORM         }, // Amorphous
+    { SPECIES_CASTFORM        , SPECIES_GRIMER          , SPECIES_SINISTEA         }, // Amorphous
     { SPECIES_CASTFORM        , SPECIES_KOFFING         , SPECIES_CASTFORM         }, // Amorphous
-    { SPECIES_CASTFORM        , SPECIES_JIGGLYPUFF      , SPECIES_CASTFORM         }, // Fairy
-    { SPECIES_CASTFORM        , SPECIES_SHUPPET         , SPECIES_CASTFORM         }, // Amorphous
-    { SPECIES_CASTFORM        , SPECIES_DUSKULL         , SPECIES_CASTFORM         }, // Amorphous
-    { SPECIES_CASTFORM        , SPECIES_CHIMECHO        , SPECIES_CASTFORM         }, // Amorphous
+    { SPECIES_CASTFORM        , SPECIES_JIGGLYPUFF      , SPECIES_MILCERY         }, // Fairy
+    { SPECIES_CASTFORM        , SPECIES_SHUPPET         , SPECIES_SOLOSIS         }, // Amorphous
+    { SPECIES_CASTFORM        , SPECIES_DUSKULL         , SPECIES_SPIRITOMB         }, // Amorphous
+    { SPECIES_CASTFORM        , SPECIES_CHIMECHO        , SPECIES_PORYGON         }, // Amorphous
     { SPECIES_CASTFORM        , SPECIES_PIKACHU         , SPECIES_CASTFORM         }, // Fairy
     { SPECIES_CASTFORM        , SPECIES_WOBBUFFET       , SPECIES_CASTFORM         }, // Amorphous
-    { SPECIES_CASTFORM        , SPECIES_SNORUNT         , SPECIES_CASTFORM         }, // Fairy
+    { SPECIES_CASTFORM        , SPECIES_SNORUNT         , SPECIES_CARBINK         }, // Fairy
 
     // --- #146 KECLEON (Field) as Mother ---
     { SPECIES_KECLEON         , SPECIES_TORCHIC         , SPECIES_KECLEON          }, // Field
@@ -2072,10 +2072,10 @@ static const struct {
     { SPECIES_KECLEON         , SPECIES_WHISMUR         , SPECIES_KECLEON          }, // Field
     { SPECIES_KECLEON         , SPECIES_SKITTY          , SPECIES_KECLEON          }, // Field
     { SPECIES_KECLEON         , SPECIES_MAWILE          , SPECIES_KECLEON          }, // Field
-    { SPECIES_KECLEON         , SPECIES_ELECTRIKE       , SPECIES_KECLEON          }, // Field
+    { SPECIES_KECLEON         , SPECIES_ELECTRIKE       , SPECIES_HELIOPTILE          }, // Field
     { SPECIES_KECLEON         , SPECIES_WAILMER         , SPECIES_KECLEON          }, // Field
     { SPECIES_KECLEON         , SPECIES_NUMEL           , SPECIES_KECLEON          }, // Field
-    { SPECIES_KECLEON         , SPECIES_TORKOAL         , SPECIES_KECLEON          }, // Field
+    { SPECIES_KECLEON         , SPECIES_TORKOAL         , SPECIES_SALANDIT          }, // Field
     { SPECIES_KECLEON         , SPECIES_SPOINK          , SPECIES_KECLEON          }, // Field
     { SPECIES_KECLEON         , SPECIES_SANDSHREW       , SPECIES_KECLEON          }, // Field
     { SPECIES_KECLEON         , SPECIES_SPINDA          , SPECIES_KECLEON          }, // Field
@@ -2083,47 +2083,47 @@ static const struct {
     { SPECIES_KECLEON         , SPECIES_SEVIPER         , SPECIES_KECLEON          }, // Field
     { SPECIES_KECLEON         , SPECIES_ABSOL           , SPECIES_KECLEON          }, // Field
     { SPECIES_KECLEON         , SPECIES_VULPIX          , SPECIES_KECLEON          }, // Field
-    { SPECIES_KECLEON         , SPECIES_PIKACHU         , SPECIES_KECLEON          }, // Field
+    { SPECIES_KECLEON         , SPECIES_PIKACHU         , SPECIES_TOXEL          }, // Field
     { SPECIES_KECLEON         , SPECIES_PSYDUCK         , SPECIES_KECLEON          }, // Field
     { SPECIES_KECLEON         , SPECIES_GIRAFARIG       , SPECIES_KECLEON          }, // Field
     { SPECIES_KECLEON         , SPECIES_PHANPY          , SPECIES_KECLEON          }, // Field
-    { SPECIES_KECLEON         , SPECIES_RHYHORN         , SPECIES_KECLEON          }, // Field
+    { SPECIES_KECLEON         , SPECIES_RHYHORN         , SPECIES_TYRUNT          }, // Field
     { SPECIES_KECLEON         , SPECIES_SPHEAL          , SPECIES_KECLEON          }, // Field
 
     // --- #147 SHUPPET (Amorphous) as Mother ---
-    { SPECIES_SHUPPET         , SPECIES_RALTS           , SPECIES_SHUPPET          }, // Amorphous
+    { SPECIES_SHUPPET         , SPECIES_RALTS           , SPECIES_MIMIKYU          }, // Amorphous
     { SPECIES_SHUPPET         , SPECIES_GULPIN          , SPECIES_SHUPPET          }, // Amorphous
     { SPECIES_SHUPPET         , SPECIES_SLUGMA          , SPECIES_SHUPPET          }, // Amorphous
     { SPECIES_SHUPPET         , SPECIES_GRIMER          , SPECIES_SHUPPET          }, // Amorphous
     { SPECIES_SHUPPET         , SPECIES_KOFFING         , SPECIES_SHUPPET          }, // Amorphous
-    { SPECIES_SHUPPET         , SPECIES_CASTFORM        , SPECIES_SHUPPET          }, // Amorphous
-    { SPECIES_SHUPPET         , SPECIES_DUSKULL         , SPECIES_SHUPPET          }, // Amorphous
-    { SPECIES_SHUPPET         , SPECIES_CHIMECHO        , SPECIES_SHUPPET          }, // Amorphous
-    { SPECIES_SHUPPET         , SPECIES_WOBBUFFET       , SPECIES_SHUPPET          }, // Amorphous
+    { SPECIES_SHUPPET         , SPECIES_CASTFORM        , SPECIES_UNOWN          }, // Amorphous
+    { SPECIES_SHUPPET         , SPECIES_DUSKULL         , SPECIES_YAMASK          }, // Amorphous
+    { SPECIES_SHUPPET         , SPECIES_CHIMECHO        , SPECIES_MISDREAVUS          }, // Amorphous
+    { SPECIES_SHUPPET         , SPECIES_WOBBUFFET       , SPECIES_PHANTUMP          }, // Amorphous
 
     // --- #149 DUSKULL (Amorphous) as Mother ---
     { SPECIES_DUSKULL         , SPECIES_RALTS           , SPECIES_DUSKULL          }, // Amorphous
-    { SPECIES_DUSKULL         , SPECIES_GULPIN          , SPECIES_DUSKULL          }, // Amorphous
-    { SPECIES_DUSKULL         , SPECIES_SLUGMA          , SPECIES_DUSKULL          }, // Amorphous
-    { SPECIES_DUSKULL         , SPECIES_GRIMER          , SPECIES_DUSKULL          }, // Amorphous
+    { SPECIES_DUSKULL         , SPECIES_GULPIN          , SPECIES_GIMMIGHOUL          }, // Amorphous
+    { SPECIES_DUSKULL         , SPECIES_SLUGMA          , SPECIES_LITWICK          }, // Amorphous
+    { SPECIES_DUSKULL         , SPECIES_GRIMER          , SPECIES_GASTLY          }, // Amorphous
     { SPECIES_DUSKULL         , SPECIES_KOFFING         , SPECIES_DUSKULL          }, // Amorphous
-    { SPECIES_DUSKULL         , SPECIES_CASTFORM        , SPECIES_DUSKULL          }, // Amorphous
-    { SPECIES_DUSKULL         , SPECIES_SHUPPET         , SPECIES_DUSKULL          }, // Amorphous
+    { SPECIES_DUSKULL         , SPECIES_CASTFORM        , SPECIES_GOLETT          }, // Amorphous
+    { SPECIES_DUSKULL         , SPECIES_SHUPPET         , SPECIES_YAMASK          }, // Amorphous
     { SPECIES_DUSKULL         , SPECIES_CHIMECHO        , SPECIES_DUSKULL          }, // Amorphous
     { SPECIES_DUSKULL         , SPECIES_WOBBUFFET       , SPECIES_DUSKULL          }, // Amorphous
 
     // --- #152 TROPIUS (Monster/Grass) as Mother ---
-    { SPECIES_TROPIUS         , SPECIES_TREECKO         , SPECIES_TROPIUS          }, // Monster
-    { SPECIES_TROPIUS         , SPECIES_MUDKIP          , SPECIES_TROPIUS          }, // Monster
+    { SPECIES_TROPIUS         , SPECIES_TREECKO         , SPECIES_CHIKORITA          }, // Monster
+    { SPECIES_TROPIUS         , SPECIES_MUDKIP          , SPECIES_AMAURA          }, // Monster
     { SPECIES_TROPIUS         , SPECIES_LOTAD           , SPECIES_TROPIUS          }, // Grass
-    { SPECIES_TROPIUS         , SPECIES_SEEDOT          , SPECIES_TROPIUS          }, // Grass
+    { SPECIES_TROPIUS         , SPECIES_SEEDOT          , SPECIES_DEINO          }, // Grass
     { SPECIES_TROPIUS         , SPECIES_SHROOMISH       , SPECIES_TROPIUS          }, // Grass
     { SPECIES_TROPIUS         , SPECIES_WHISMUR         , SPECIES_TROPIUS          }, // Monster
     { SPECIES_TROPIUS         , SPECIES_ARON            , SPECIES_TROPIUS          }, // Monster
     { SPECIES_TROPIUS         , SPECIES_ODDISH          , SPECIES_TROPIUS          }, // Grass
     { SPECIES_TROPIUS         , SPECIES_ROSELIA         , SPECIES_TROPIUS          }, // Grass
     { SPECIES_TROPIUS         , SPECIES_CACNEA          , SPECIES_TROPIUS          }, // Grass
-    { SPECIES_TROPIUS         , SPECIES_RHYHORN         , SPECIES_TROPIUS          }, // Monster
+    { SPECIES_TROPIUS         , SPECIES_RHYHORN         , SPECIES_ARCHEN          }, // Monster
 
     // --- #154 CHIMECHO (Amorphous) as Mother ---
     { SPECIES_CHIMECHO        , SPECIES_RALTS           , SPECIES_CHIMECHO         }, // Amorphous
@@ -2131,10 +2131,10 @@ static const struct {
     { SPECIES_CHIMECHO        , SPECIES_SLUGMA          , SPECIES_CHIMECHO         }, // Amorphous
     { SPECIES_CHIMECHO        , SPECIES_GRIMER          , SPECIES_CHIMECHO         }, // Amorphous
     { SPECIES_CHIMECHO        , SPECIES_KOFFING         , SPECIES_CHIMECHO         }, // Amorphous
-    { SPECIES_CHIMECHO        , SPECIES_CASTFORM        , SPECIES_CHIMECHO         }, // Amorphous
-    { SPECIES_CHIMECHO        , SPECIES_SHUPPET         , SPECIES_CHIMECHO         }, // Amorphous
+    { SPECIES_CHIMECHO        , SPECIES_CASTFORM        , SPECIES_FLITTLE         }, // Amorphous
+    { SPECIES_CHIMECHO        , SPECIES_SHUPPET         , SPECIES_DRIFLOON         }, // Amorphous
     { SPECIES_CHIMECHO        , SPECIES_DUSKULL         , SPECIES_CHIMECHO         }, // Amorphous
-    { SPECIES_CHIMECHO        , SPECIES_WOBBUFFET       , SPECIES_CHIMECHO         }, // Amorphous
+    { SPECIES_CHIMECHO        , SPECIES_WOBBUFFET       , SPECIES_BRONZOR         }, // Amorphous
 
     // --- #155 ABSOL (Field) as Mother ---
     { SPECIES_ABSOL           , SPECIES_TORCHIC         , SPECIES_ABSOL            }, // Field
@@ -2165,7 +2165,7 @@ static const struct {
 
     // --- #156 VULPIX (Field) as Mother ---
     { SPECIES_VULPIX          , SPECIES_TORCHIC         , SPECIES_VULPIX           }, // Field
-    { SPECIES_VULPIX          , SPECIES_POOCHYENA       , SPECIES_VULPIX           }, // Field
+    { SPECIES_VULPIX          , SPECIES_POOCHYENA       , SPECIES_NICKIT           }, // Field
     { SPECIES_VULPIX          , SPECIES_ZIGZAGOON       , SPECIES_VULPIX           }, // Field
     { SPECIES_VULPIX          , SPECIES_SEEDOT          , SPECIES_VULPIX           }, // Field
     { SPECIES_VULPIX          , SPECIES_SLAKOTH         , SPECIES_VULPIX           }, // Field
@@ -2178,7 +2178,7 @@ static const struct {
     { SPECIES_VULPIX          , SPECIES_TORKOAL         , SPECIES_VULPIX           }, // Field
     { SPECIES_VULPIX          , SPECIES_SPOINK          , SPECIES_VULPIX           }, // Field
     { SPECIES_VULPIX          , SPECIES_SANDSHREW       , SPECIES_VULPIX           }, // Field
-    { SPECIES_VULPIX          , SPECIES_SPINDA          , SPECIES_VULPIX           }, // Field
+    { SPECIES_VULPIX          , SPECIES_SPINDA          , SPECIES_FENNEKIN           }, // Field
     { SPECIES_VULPIX          , SPECIES_ZANGOOSE        , SPECIES_VULPIX           }, // Field
     { SPECIES_VULPIX          , SPECIES_SEVIPER         , SPECIES_VULPIX           }, // Field
     { SPECIES_VULPIX          , SPECIES_KECLEON         , SPECIES_VULPIX           }, // Field
@@ -2191,7 +2191,7 @@ static const struct {
     { SPECIES_VULPIX          , SPECIES_SPHEAL          , SPECIES_VULPIX           }, // Field
 
     // --- #158 PIKACHU (Field/Fairy) as Mother ---
-    { SPECIES_PIKACHU         , SPECIES_TORCHIC         , SPECIES_PIKACHU          }, // Field
+    { SPECIES_PIKACHU         , SPECIES_TORCHIC         , SPECIES_CYNDAQUIL          }, // Field
     { SPECIES_PIKACHU         , SPECIES_POOCHYENA       , SPECIES_PIKACHU          }, // Field
     { SPECIES_PIKACHU         , SPECIES_ZIGZAGOON       , SPECIES_PIKACHU          }, // Field
     { SPECIES_PIKACHU         , SPECIES_SEEDOT          , SPECIES_PIKACHU          }, // Field
@@ -2202,8 +2202,8 @@ static const struct {
     { SPECIES_PIKACHU         , SPECIES_SKITTY          , SPECIES_PIKACHU          }, // Field/Fairy
     { SPECIES_PIKACHU         , SPECIES_MAWILE          , SPECIES_PIKACHU          }, // Field/Fairy
     { SPECIES_PIKACHU         , SPECIES_ELECTRIKE       , SPECIES_PIKACHU          }, // Field
-    { SPECIES_PIKACHU         , SPECIES_PLUSLE          , SPECIES_PIKACHU          }, // Fairy
-    { SPECIES_PIKACHU         , SPECIES_MINUN           , SPECIES_PIKACHU          }, // Fairy
+    { SPECIES_PIKACHU         , SPECIES_PLUSLE          , SPECIES_DEDENNE          }, // Fairy
+    { SPECIES_PIKACHU         , SPECIES_MINUN           , SPECIES_DEDENNE          }, // Fairy
     { SPECIES_PIKACHU         , SPECIES_ROSELIA         , SPECIES_PIKACHU          }, // Fairy
     { SPECIES_PIKACHU         , SPECIES_WAILMER         , SPECIES_PIKACHU          }, // Field
     { SPECIES_PIKACHU         , SPECIES_NUMEL           , SPECIES_PIKACHU          }, // Field
@@ -2211,14 +2211,14 @@ static const struct {
     { SPECIES_PIKACHU         , SPECIES_SPOINK          , SPECIES_PIKACHU          }, // Field
     { SPECIES_PIKACHU         , SPECIES_SANDSHREW       , SPECIES_PIKACHU          }, // Field
     { SPECIES_PIKACHU         , SPECIES_SPINDA          , SPECIES_PIKACHU          }, // Field
-    { SPECIES_PIKACHU         , SPECIES_ZANGOOSE        , SPECIES_PIKACHU          }, // Field
+    { SPECIES_PIKACHU         , SPECIES_ZANGOOSE        , SPECIES_PAWMI          }, // Field
     { SPECIES_PIKACHU         , SPECIES_SEVIPER         , SPECIES_PIKACHU          }, // Field
-    { SPECIES_PIKACHU         , SPECIES_JIGGLYPUFF      , SPECIES_PIKACHU          }, // Fairy
+    { SPECIES_PIKACHU         , SPECIES_JIGGLYPUFF      , SPECIES_TOGEDEMARU          }, // Fairy
     { SPECIES_PIKACHU         , SPECIES_CASTFORM        , SPECIES_PIKACHU          }, // Fairy
     { SPECIES_PIKACHU         , SPECIES_KECLEON         , SPECIES_PIKACHU          }, // Field
-    { SPECIES_PIKACHU         , SPECIES_ABSOL           , SPECIES_PIKACHU          }, // Field
+    { SPECIES_PIKACHU         , SPECIES_ABSOL           , SPECIES_MORPEKO          }, // Field
     { SPECIES_PIKACHU         , SPECIES_VULPIX          , SPECIES_PIKACHU          }, // Field
-    { SPECIES_PIKACHU         , SPECIES_PSYDUCK         , SPECIES_PIKACHU          }, // Field
+    { SPECIES_PIKACHU         , SPECIES_PSYDUCK         , SPECIES_EMOLGA          }, // Field
     { SPECIES_PIKACHU         , SPECIES_GIRAFARIG       , SPECIES_PIKACHU          }, // Field
     { SPECIES_PIKACHU         , SPECIES_PHANPY          , SPECIES_PIKACHU          }, // Field
     { SPECIES_PIKACHU         , SPECIES_RHYHORN         , SPECIES_PIKACHU          }, // Field
@@ -2232,10 +2232,10 @@ static const struct {
     { SPECIES_PSYDUCK         , SPECIES_ZIGZAGOON       , SPECIES_PSYDUCK          }, // Field
     { SPECIES_PSYDUCK         , SPECIES_LOTAD           , SPECIES_PSYDUCK          }, // Water1
     { SPECIES_PSYDUCK         , SPECIES_SEEDOT          , SPECIES_PSYDUCK          }, // Field
-    { SPECIES_PSYDUCK         , SPECIES_WINGULL         , SPECIES_PSYDUCK          }, // Water1
+    { SPECIES_PSYDUCK         , SPECIES_WINGULL         , SPECIES_DUCKLETT          }, // Water1
     { SPECIES_PSYDUCK         , SPECIES_SURSKIT         , SPECIES_PSYDUCK          }, // Water1
     { SPECIES_PSYDUCK         , SPECIES_SLAKOTH         , SPECIES_PSYDUCK          }, // Field
-    { SPECIES_PSYDUCK         , SPECIES_WHISMUR         , SPECIES_PSYDUCK          }, // Field
+    { SPECIES_PSYDUCK         , SPECIES_WHISMUR         , SPECIES_CRAMORANT          }, // Field
     { SPECIES_PSYDUCK         , SPECIES_MARILL          , SPECIES_PSYDUCK          }, // Water1
     { SPECIES_PSYDUCK         , SPECIES_SKITTY          , SPECIES_PSYDUCK          }, // Field
     { SPECIES_PSYDUCK         , SPECIES_MAWILE          , SPECIES_PSYDUCK          }, // Field
@@ -2245,8 +2245,8 @@ static const struct {
     { SPECIES_PSYDUCK         , SPECIES_TORKOAL         , SPECIES_PSYDUCK          }, // Field
     { SPECIES_PSYDUCK         , SPECIES_SPOINK          , SPECIES_PSYDUCK          }, // Field
     { SPECIES_PSYDUCK         , SPECIES_SANDSHREW       , SPECIES_PSYDUCK          }, // Field
-    { SPECIES_PSYDUCK         , SPECIES_SPINDA          , SPECIES_PSYDUCK          }, // Field
-    { SPECIES_PSYDUCK         , SPECIES_ZANGOOSE        , SPECIES_PSYDUCK          }, // Field
+    { SPECIES_PSYDUCK         , SPECIES_SPINDA          , SPECIES_DELIBIRD          }, // Field
+    { SPECIES_PSYDUCK         , SPECIES_ZANGOOSE        , SPECIES_QUAXLY          }, // Field
     { SPECIES_PSYDUCK         , SPECIES_SEVIPER         , SPECIES_PSYDUCK          }, // Field
     { SPECIES_PSYDUCK         , SPECIES_CORPHISH        , SPECIES_PSYDUCK          }, // Water1
     { SPECIES_PSYDUCK         , SPECIES_FEEBAS          , SPECIES_PSYDUCK          }, // Water1
@@ -2266,7 +2266,7 @@ static const struct {
     // --- #163 WOBBUFFET (Amorphous) as Mother ---
     { SPECIES_WOBBUFFET       , SPECIES_RALTS           , SPECIES_WOBBUFFET        }, // Amorphous
     { SPECIES_WOBBUFFET       , SPECIES_GULPIN          , SPECIES_WOBBUFFET        }, // Amorphous
-    { SPECIES_WOBBUFFET       , SPECIES_SLUGMA          , SPECIES_WOBBUFFET        }, // Amorphous
+    { SPECIES_WOBBUFFET       , SPECIES_SLUGMA          , SPECIES_ORTHWORM        }, // Amorphous
     { SPECIES_WOBBUFFET       , SPECIES_GRIMER          , SPECIES_WOBBUFFET        }, // Amorphous
     { SPECIES_WOBBUFFET       , SPECIES_KOFFING         , SPECIES_WOBBUFFET        }, // Amorphous
     { SPECIES_WOBBUFFET       , SPECIES_CASTFORM        , SPECIES_WOBBUFFET        }, // Amorphous
@@ -2275,12 +2275,12 @@ static const struct {
     { SPECIES_WOBBUFFET       , SPECIES_CHIMECHO        , SPECIES_WOBBUFFET        }, // Amorphous
 
     // --- #165 NATU (Flying) as Mother ---
-    { SPECIES_NATU            , SPECIES_TAILLOW         , SPECIES_NATU             }, // Flying
+    { SPECIES_NATU            , SPECIES_TAILLOW         , SPECIES_PIDOVE             }, // Flying
     { SPECIES_NATU            , SPECIES_WINGULL         , SPECIES_NATU             }, // Flying
-    { SPECIES_NATU            , SPECIES_ZUBAT           , SPECIES_NATU             }, // Flying
-    { SPECIES_NATU            , SPECIES_DODUO           , SPECIES_NATU             }, // Flying
+    { SPECIES_NATU            , SPECIES_ZUBAT           , SPECIES_ORICORIO             }, // Flying
+    { SPECIES_NATU            , SPECIES_DODUO           , SPECIES_HOOTHOOT             }, // Flying
     { SPECIES_NATU            , SPECIES_SKARMORY        , SPECIES_NATU             }, // Flying
-    { SPECIES_NATU            , SPECIES_SWABLU          , SPECIES_NATU             }, // Flying
+    { SPECIES_NATU            , SPECIES_SWABLU          , SPECIES_SIGILYPH             }, // Flying
 
     // --- #167 GIRAFARIG (Field) as Mother ---
     { SPECIES_GIRAFARIG       , SPECIES_TORCHIC         , SPECIES_GIRAFARIG        }, // Field
@@ -2291,22 +2291,22 @@ static const struct {
     { SPECIES_GIRAFARIG       , SPECIES_WHISMUR         , SPECIES_GIRAFARIG        }, // Field
     { SPECIES_GIRAFARIG       , SPECIES_SKITTY          , SPECIES_GIRAFARIG        }, // Field
     { SPECIES_GIRAFARIG       , SPECIES_MAWILE          , SPECIES_GIRAFARIG        }, // Field
-    { SPECIES_GIRAFARIG       , SPECIES_ELECTRIKE       , SPECIES_GIRAFARIG        }, // Field
+    { SPECIES_GIRAFARIG       , SPECIES_ELECTRIKE       , SPECIES_BLITZLE        }, // Field
     { SPECIES_GIRAFARIG       , SPECIES_WAILMER         , SPECIES_GIRAFARIG        }, // Field
-    { SPECIES_GIRAFARIG       , SPECIES_NUMEL           , SPECIES_GIRAFARIG        }, // Field
+    { SPECIES_GIRAFARIG       , SPECIES_NUMEL           , SPECIES_PONYTA        }, // Field
     { SPECIES_GIRAFARIG       , SPECIES_TORKOAL         , SPECIES_GIRAFARIG        }, // Field
     { SPECIES_GIRAFARIG       , SPECIES_SPOINK          , SPECIES_GIRAFARIG        }, // Field
-    { SPECIES_GIRAFARIG       , SPECIES_SANDSHREW       , SPECIES_GIRAFARIG        }, // Field
+    { SPECIES_GIRAFARIG       , SPECIES_SANDSHREW       , SPECIES_MUDBRAY        }, // Field
     { SPECIES_GIRAFARIG       , SPECIES_SPINDA          , SPECIES_GIRAFARIG        }, // Field
     { SPECIES_GIRAFARIG       , SPECIES_ZANGOOSE        , SPECIES_GIRAFARIG        }, // Field
     { SPECIES_GIRAFARIG       , SPECIES_SEVIPER         , SPECIES_GIRAFARIG        }, // Field
     { SPECIES_GIRAFARIG       , SPECIES_KECLEON         , SPECIES_GIRAFARIG        }, // Field
-    { SPECIES_GIRAFARIG       , SPECIES_ABSOL           , SPECIES_GIRAFARIG        }, // Field
-    { SPECIES_GIRAFARIG       , SPECIES_VULPIX          , SPECIES_GIRAFARIG        }, // Field
+    { SPECIES_GIRAFARIG       , SPECIES_ABSOL           , SPECIES_STANTLER        }, // Field
+    { SPECIES_GIRAFARIG       , SPECIES_VULPIX          , SPECIES_DEERLING        }, // Field
     { SPECIES_GIRAFARIG       , SPECIES_PIKACHU         , SPECIES_GIRAFARIG        }, // Field
     { SPECIES_GIRAFARIG       , SPECIES_PSYDUCK         , SPECIES_GIRAFARIG        }, // Field
     { SPECIES_GIRAFARIG       , SPECIES_PHANPY          , SPECIES_GIRAFARIG        }, // Field
-    { SPECIES_GIRAFARIG       , SPECIES_RHYHORN         , SPECIES_GIRAFARIG        }, // Field
+    { SPECIES_GIRAFARIG       , SPECIES_RHYHORN         , SPECIES_BOUFFALANT        }, // Field
     { SPECIES_GIRAFARIG       , SPECIES_SPHEAL          , SPECIES_GIRAFARIG        }, // Field
 
     // --- #169 PHANPY (Field) as Mother ---
@@ -2320,11 +2320,11 @@ static const struct {
     { SPECIES_PHANPY          , SPECIES_MAWILE          , SPECIES_PHANPY           }, // Field
     { SPECIES_PHANPY          , SPECIES_ELECTRIKE       , SPECIES_PHANPY           }, // Field
     { SPECIES_PHANPY          , SPECIES_WAILMER         , SPECIES_PHANPY           }, // Field
-    { SPECIES_PHANPY          , SPECIES_NUMEL           , SPECIES_PHANPY           }, // Field
+    { SPECIES_PHANPY          , SPECIES_NUMEL           , SPECIES_HIPPOPOTAS           }, // Field
     { SPECIES_PHANPY          , SPECIES_TORKOAL         , SPECIES_PHANPY           }, // Field
-    { SPECIES_PHANPY          , SPECIES_SPOINK          , SPECIES_PHANPY           }, // Field
-    { SPECIES_PHANPY          , SPECIES_SANDSHREW       , SPECIES_PHANPY           }, // Field
-    { SPECIES_PHANPY          , SPECIES_SPINDA          , SPECIES_PHANPY           }, // Field
+    { SPECIES_PHANPY          , SPECIES_SPOINK          , SPECIES_SWINUB           }, // Field
+    { SPECIES_PHANPY          , SPECIES_SANDSHREW       , SPECIES_DRILBUR           }, // Field
+    { SPECIES_PHANPY          , SPECIES_SPINDA          , SPECIES_MUNNA           }, // Field
     { SPECIES_PHANPY          , SPECIES_ZANGOOSE        , SPECIES_PHANPY           }, // Field
     { SPECIES_PHANPY          , SPECIES_SEVIPER         , SPECIES_PHANPY           }, // Field
     { SPECIES_PHANPY          , SPECIES_KECLEON         , SPECIES_PHANPY           }, // Field
@@ -2339,22 +2339,22 @@ static const struct {
     // --- #171 PINSIR (Bug) as Mother ---
     { SPECIES_PINSIR          , SPECIES_WURMPLE         , SPECIES_PINSIR           }, // Bug
     { SPECIES_PINSIR          , SPECIES_SURSKIT         , SPECIES_PINSIR           }, // Bug
-    { SPECIES_PINSIR          , SPECIES_NINCADA         , SPECIES_PINSIR           }, // Bug
+    { SPECIES_PINSIR          , SPECIES_NINCADA         , SPECIES_VENIPEDE           }, // Bug
     { SPECIES_PINSIR          , SPECIES_VOLBEAT         , SPECIES_PINSIR           }, // Bug
     { SPECIES_PINSIR          , SPECIES_ILLUMISE        , SPECIES_PINSIR           }, // Bug
-    { SPECIES_PINSIR          , SPECIES_TRAPINCH        , SPECIES_PINSIR           }, // Bug
+    { SPECIES_PINSIR          , SPECIES_TRAPINCH        , SPECIES_DURANT           }, // Bug
     { SPECIES_PINSIR          , SPECIES_ANORITH         , SPECIES_PINSIR           }, // Bug
-    { SPECIES_PINSIR          , SPECIES_HERACROSS       , SPECIES_PINSIR           }, // Bug
+    { SPECIES_PINSIR          , SPECIES_HERACROSS       , SPECIES_SCYTHER           }, // Bug
 
     // --- #172 HERACROSS (Bug) as Mother ---
-    { SPECIES_HERACROSS       , SPECIES_WURMPLE         , SPECIES_HERACROSS        }, // Bug
+    { SPECIES_HERACROSS       , SPECIES_WURMPLE         , SPECIES_FALINKS        }, // Bug
     { SPECIES_HERACROSS       , SPECIES_SURSKIT         , SPECIES_HERACROSS        }, // Bug
-    { SPECIES_HERACROSS       , SPECIES_NINCADA         , SPECIES_HERACROSS        }, // Bug
+    { SPECIES_HERACROSS       , SPECIES_NINCADA         , SPECIES_SHELMET        }, // Bug
     { SPECIES_HERACROSS       , SPECIES_VOLBEAT         , SPECIES_HERACROSS        }, // Bug
     { SPECIES_HERACROSS       , SPECIES_ILLUMISE        , SPECIES_HERACROSS        }, // Bug
-    { SPECIES_HERACROSS       , SPECIES_TRAPINCH        , SPECIES_HERACROSS        }, // Bug
+    { SPECIES_HERACROSS       , SPECIES_TRAPINCH        , SPECIES_YANMA        }, // Bug
     { SPECIES_HERACROSS       , SPECIES_ANORITH         , SPECIES_HERACROSS        }, // Bug
-    { SPECIES_HERACROSS       , SPECIES_PINSIR          , SPECIES_HERACROSS        }, // Bug
+    { SPECIES_HERACROSS       , SPECIES_PINSIR          , SPECIES_SCYTHER        }, // Bug
 
     // --- #173 RHYHORN (Monster/Field) as Mother ---
     { SPECIES_RHYHORN         , SPECIES_TREECKO         , SPECIES_RHYHORN          }, // Monster
@@ -2362,53 +2362,53 @@ static const struct {
     { SPECIES_RHYHORN         , SPECIES_MUDKIP          , SPECIES_RHYHORN          }, // Monster
     { SPECIES_RHYHORN         , SPECIES_POOCHYENA       , SPECIES_RHYHORN          }, // Field
     { SPECIES_RHYHORN         , SPECIES_ZIGZAGOON       , SPECIES_RHYHORN          }, // Field
-    { SPECIES_RHYHORN         , SPECIES_SEEDOT          , SPECIES_RHYHORN          }, // Field
+    { SPECIES_RHYHORN         , SPECIES_SEEDOT          , SPECIES_SUDOWOODO          }, // Field
     { SPECIES_RHYHORN         , SPECIES_SLAKOTH         , SPECIES_RHYHORN          }, // Field
     { SPECIES_RHYHORN         , SPECIES_WHISMUR         , SPECIES_RHYHORN          }, // Monster/Field
-    { SPECIES_RHYHORN         , SPECIES_SKITTY          , SPECIES_RHYHORN          }, // Field
-    { SPECIES_RHYHORN         , SPECIES_MAWILE          , SPECIES_RHYHORN          }, // Field
+    { SPECIES_RHYHORN         , SPECIES_SKITTY          , SPECIES_NACLI          }, // Field
+    { SPECIES_RHYHORN         , SPECIES_MAWILE          , SPECIES_DURALUDON          }, // Field
     { SPECIES_RHYHORN         , SPECIES_ARON            , SPECIES_RHYHORN          }, // Monster
     { SPECIES_RHYHORN         , SPECIES_ELECTRIKE       , SPECIES_RHYHORN          }, // Field
     { SPECIES_RHYHORN         , SPECIES_WAILMER         , SPECIES_RHYHORN          }, // Field
-    { SPECIES_RHYHORN         , SPECIES_NUMEL           , SPECIES_RHYHORN          }, // Field
-    { SPECIES_RHYHORN         , SPECIES_TORKOAL         , SPECIES_RHYHORN          }, // Field
+    { SPECIES_RHYHORN         , SPECIES_NUMEL           , SPECIES_SANDYGAST          }, // Field
+    { SPECIES_RHYHORN         , SPECIES_TORKOAL         , SPECIES_ROLYCOLY          }, // Field
     { SPECIES_RHYHORN         , SPECIES_SPOINK          , SPECIES_RHYHORN          }, // Field
     { SPECIES_RHYHORN         , SPECIES_SANDSHREW       , SPECIES_RHYHORN          }, // Field
-    { SPECIES_RHYHORN         , SPECIES_SPINDA          , SPECIES_RHYHORN          }, // Field
+    { SPECIES_RHYHORN         , SPECIES_SPINDA          , SPECIES_STONJOURNER          }, // Field
     { SPECIES_RHYHORN         , SPECIES_ZANGOOSE        , SPECIES_RHYHORN          }, // Field
-    { SPECIES_RHYHORN         , SPECIES_SEVIPER         , SPECIES_RHYHORN          }, // Field
+    { SPECIES_RHYHORN         , SPECIES_SEVIPER         , SPECIES_ONIX          }, // Field
     { SPECIES_RHYHORN         , SPECIES_KECLEON         , SPECIES_RHYHORN          }, // Field
-    { SPECIES_RHYHORN         , SPECIES_TROPIUS         , SPECIES_RHYHORN          }, // Monster
+    { SPECIES_RHYHORN         , SPECIES_TROPIUS         , SPECIES_AERODACTYL          }, // Monster
     { SPECIES_RHYHORN         , SPECIES_ABSOL           , SPECIES_RHYHORN          }, // Field
     { SPECIES_RHYHORN         , SPECIES_VULPIX          , SPECIES_RHYHORN          }, // Field
     { SPECIES_RHYHORN         , SPECIES_PIKACHU         , SPECIES_RHYHORN          }, // Field
     { SPECIES_RHYHORN         , SPECIES_PSYDUCK         , SPECIES_RHYHORN          }, // Field
-    { SPECIES_RHYHORN         , SPECIES_GIRAFARIG       , SPECIES_RHYHORN          }, // Field
-    { SPECIES_RHYHORN         , SPECIES_PHANPY          , SPECIES_RHYHORN          }, // Field
+    { SPECIES_RHYHORN         , SPECIES_GIRAFARIG       , SPECIES_TAUROS          }, // Field
+    { SPECIES_RHYHORN         , SPECIES_PHANPY          , SPECIES_CUFANT          }, // Field
     { SPECIES_RHYHORN         , SPECIES_SPHEAL          , SPECIES_RHYHORN          }, // Field
 
     // --- #175 SNORUNT (Fairy/Mineral) as Mother ---
     { SPECIES_SNORUNT         , SPECIES_SHROOMISH       , SPECIES_SNORUNT          }, // Fairy
     { SPECIES_SNORUNT         , SPECIES_MARILL          , SPECIES_SNORUNT          }, // Fairy
-    { SPECIES_SNORUNT         , SPECIES_GEODUDE         , SPECIES_SNORUNT          }, // Mineral
-    { SPECIES_SNORUNT         , SPECIES_NOSEPASS        , SPECIES_SNORUNT          }, // Mineral
+    { SPECIES_SNORUNT         , SPECIES_GEODUDE         , SPECIES_CRYOGONAL          }, // Mineral
+    { SPECIES_SNORUNT         , SPECIES_NOSEPASS        , SPECIES_BERGMITE          }, // Mineral
     { SPECIES_SNORUNT         , SPECIES_SKITTY          , SPECIES_SNORUNT          }, // Fairy
     { SPECIES_SNORUNT         , SPECIES_MAWILE          , SPECIES_SNORUNT          }, // Fairy
     { SPECIES_SNORUNT         , SPECIES_PLUSLE          , SPECIES_SNORUNT          }, // Fairy
     { SPECIES_SNORUNT         , SPECIES_MINUN           , SPECIES_SNORUNT          }, // Fairy
-    { SPECIES_SNORUNT         , SPECIES_ROSELIA         , SPECIES_SNORUNT          }, // Fairy
+    { SPECIES_SNORUNT         , SPECIES_ROSELIA         , SPECIES_SNOVER          }, // Fairy
     { SPECIES_SNORUNT         , SPECIES_JIGGLYPUFF      , SPECIES_SNORUNT          }, // Fairy
-    { SPECIES_SNORUNT         , SPECIES_CASTFORM        , SPECIES_SNORUNT          }, // Fairy
+    { SPECIES_SNORUNT         , SPECIES_CASTFORM        , SPECIES_VANILLITE          }, // Fairy
     { SPECIES_SNORUNT         , SPECIES_PIKACHU         , SPECIES_SNORUNT          }, // Fairy
 
     // --- #178 SPHEAL (Water1/Field) as Mother ---
     { SPECIES_SPHEAL          , SPECIES_TORCHIC         , SPECIES_SPHEAL           }, // Field
-    { SPECIES_SPHEAL          , SPECIES_MUDKIP          , SPECIES_SPHEAL           }, // Water1
+    { SPECIES_SPHEAL          , SPECIES_MUDKIP          , SPECIES_POPPLIO           }, // Water1
     { SPECIES_SPHEAL          , SPECIES_POOCHYENA       , SPECIES_SPHEAL           }, // Field
     { SPECIES_SPHEAL          , SPECIES_ZIGZAGOON       , SPECIES_SPHEAL           }, // Field
     { SPECIES_SPHEAL          , SPECIES_LOTAD           , SPECIES_SPHEAL           }, // Water1
     { SPECIES_SPHEAL          , SPECIES_SEEDOT          , SPECIES_SPHEAL           }, // Field
-    { SPECIES_SPHEAL          , SPECIES_WINGULL         , SPECIES_SPHEAL           }, // Water1
+    { SPECIES_SPHEAL          , SPECIES_WINGULL         , SPECIES_MANTINE           }, // Water1
     { SPECIES_SPHEAL          , SPECIES_SURSKIT         , SPECIES_SPHEAL           }, // Water1
     { SPECIES_SPHEAL          , SPECIES_SLAKOTH         , SPECIES_SPHEAL           }, // Field
     { SPECIES_SPHEAL          , SPECIES_WHISMUR         , SPECIES_SPHEAL           }, // Field
@@ -2416,13 +2416,13 @@ static const struct {
     { SPECIES_SPHEAL          , SPECIES_SKITTY          , SPECIES_SPHEAL           }, // Field
     { SPECIES_SPHEAL          , SPECIES_MAWILE          , SPECIES_SPHEAL           }, // Field
     { SPECIES_SPHEAL          , SPECIES_ELECTRIKE       , SPECIES_SPHEAL           }, // Field
-    { SPECIES_SPHEAL          , SPECIES_WAILMER         , SPECIES_SPHEAL           }, // Field
+    { SPECIES_SPHEAL          , SPECIES_WAILMER         , SPECIES_CETODDLE           }, // Field
     { SPECIES_SPHEAL          , SPECIES_NUMEL           , SPECIES_SPHEAL           }, // Field
-    { SPECIES_SPHEAL          , SPECIES_TORKOAL         , SPECIES_SPHEAL           }, // Field
+    { SPECIES_SPHEAL          , SPECIES_TORKOAL         , SPECIES_TIRTOUGA           }, // Field
     { SPECIES_SPHEAL          , SPECIES_SPOINK          , SPECIES_SPHEAL           }, // Field
     { SPECIES_SPHEAL          , SPECIES_SANDSHREW       , SPECIES_SPHEAL           }, // Field
     { SPECIES_SPHEAL          , SPECIES_SPINDA          , SPECIES_SPHEAL           }, // Field
-    { SPECIES_SPHEAL          , SPECIES_ZANGOOSE        , SPECIES_SPHEAL           }, // Field
+    { SPECIES_SPHEAL          , SPECIES_ZANGOOSE        , SPECIES_SEEL           }, // Field
     { SPECIES_SPHEAL          , SPECIES_SEVIPER         , SPECIES_SPHEAL           }, // Field
     { SPECIES_SPHEAL          , SPECIES_CORPHISH        , SPECIES_SPHEAL           }, // Water1
     { SPECIES_SPHEAL          , SPECIES_FEEBAS          , SPECIES_SPHEAL           }, // Water1
@@ -2443,15 +2443,15 @@ static const struct {
     { SPECIES_CLAMPERL        , SPECIES_MUDKIP          , SPECIES_CLAMPERL         }, // Water1
     { SPECIES_CLAMPERL        , SPECIES_LOTAD           , SPECIES_CLAMPERL         }, // Water1
     { SPECIES_CLAMPERL        , SPECIES_WINGULL         , SPECIES_CLAMPERL         }, // Water1
-    { SPECIES_CLAMPERL        , SPECIES_SURSKIT         , SPECIES_CLAMPERL         }, // Water1
+    { SPECIES_CLAMPERL        , SPECIES_SURSKIT         , SPECIES_SHUCKLE         }, // Water1
     { SPECIES_CLAMPERL        , SPECIES_MARILL          , SPECIES_CLAMPERL         }, // Water1
     { SPECIES_CLAMPERL        , SPECIES_CORPHISH        , SPECIES_CLAMPERL         }, // Water1
     { SPECIES_CLAMPERL        , SPECIES_FEEBAS          , SPECIES_CLAMPERL         }, // Water1
     { SPECIES_CLAMPERL        , SPECIES_PSYDUCK         , SPECIES_CLAMPERL         }, // Water1
     { SPECIES_CLAMPERL        , SPECIES_SPHEAL          , SPECIES_CLAMPERL         }, // Water1
-    { SPECIES_CLAMPERL        , SPECIES_RELICANTH       , SPECIES_CLAMPERL         }, // Water1
-    { SPECIES_CLAMPERL        , SPECIES_CORSOLA         , SPECIES_CLAMPERL         }, // Water1
-    { SPECIES_CLAMPERL        , SPECIES_HORSEA          , SPECIES_CLAMPERL         }, // Water1
+    { SPECIES_CLAMPERL        , SPECIES_RELICANTH       , SPECIES_KABUTO         }, // Water1
+    { SPECIES_CLAMPERL        , SPECIES_CORSOLA         , SPECIES_SHELLDER         }, // Water1
+    { SPECIES_CLAMPERL        , SPECIES_HORSEA          , SPECIES_OMANYTE         }, // Water1
 
     // --- #184 RELICANTH (Water1/Water2) as Mother ---
     { SPECIES_RELICANTH       , SPECIES_MUDKIP          , SPECIES_RELICANTH        }, // Water1
@@ -2480,9 +2480,9 @@ static const struct {
     { SPECIES_CORSOLA         , SPECIES_WINGULL         , SPECIES_CORSOLA          }, // Water1
     { SPECIES_CORSOLA         , SPECIES_SURSKIT         , SPECIES_CORSOLA          }, // Water1
     { SPECIES_CORSOLA         , SPECIES_MARILL          , SPECIES_CORSOLA          }, // Water1
-    { SPECIES_CORSOLA         , SPECIES_TENTACOOL       , SPECIES_CORSOLA          }, // Water3
+    { SPECIES_CORSOLA         , SPECIES_TENTACOOL       , SPECIES_MAREANIE          }, // Water3
     { SPECIES_CORSOLA         , SPECIES_CORPHISH        , SPECIES_CORSOLA          }, // Water1/Water3
-    { SPECIES_CORSOLA         , SPECIES_LILEEP          , SPECIES_CORSOLA          }, // Water3
+    { SPECIES_CORSOLA         , SPECIES_LILEEP          , SPECIES_CORSOLA_GALAR          }, // Water3
     { SPECIES_CORSOLA         , SPECIES_ANORITH         , SPECIES_CORSOLA          }, // Water3
     { SPECIES_CORSOLA         , SPECIES_FEEBAS          , SPECIES_CORSOLA          }, // Water1
     { SPECIES_CORSOLA         , SPECIES_PSYDUCK         , SPECIES_CORSOLA          }, // Water1
@@ -2492,25 +2492,25 @@ static const struct {
     { SPECIES_CORSOLA         , SPECIES_HORSEA          , SPECIES_CORSOLA          }, // Water1
 
     // --- #187 CHINCHOU (Water2) as Mother ---
-    { SPECIES_CHINCHOU        , SPECIES_GOLDEEN         , SPECIES_CHINCHOU         }, // Water2
+    { SPECIES_CHINCHOU        , SPECIES_GOLDEEN         , SPECIES_FINIZEN         }, // Water2
     { SPECIES_CHINCHOU        , SPECIES_MAGIKARP        , SPECIES_CHINCHOU         }, // Water2
     { SPECIES_CHINCHOU        , SPECIES_CARVANHA        , SPECIES_CHINCHOU         }, // Water2
-    { SPECIES_CHINCHOU        , SPECIES_WAILMER         , SPECIES_CHINCHOU         }, // Water2
+    { SPECIES_CHINCHOU        , SPECIES_WAILMER         , SPECIES_FRILLISH         }, // Water2
     { SPECIES_CHINCHOU        , SPECIES_BARBOACH        , SPECIES_CHINCHOU         }, // Water2
     { SPECIES_CHINCHOU        , SPECIES_RELICANTH       , SPECIES_CHINCHOU         }, // Water2
-    { SPECIES_CHINCHOU        , SPECIES_LUVDISC         , SPECIES_CHINCHOU         }, // Water2
+    { SPECIES_CHINCHOU        , SPECIES_LUVDISC         , SPECIES_FINNEON         }, // Water2
 
     // --- #189 LUVDISC (Water2) as Mother ---
-    { SPECIES_LUVDISC         , SPECIES_GOLDEEN         , SPECIES_LUVDISC          }, // Water2
-    { SPECIES_LUVDISC         , SPECIES_MAGIKARP        , SPECIES_LUVDISC          }, // Water2
-    { SPECIES_LUVDISC         , SPECIES_CARVANHA        , SPECIES_LUVDISC          }, // Water2
+    { SPECIES_LUVDISC         , SPECIES_GOLDEEN         , SPECIES_ALOMOMOLA          }, // Water2
+    { SPECIES_LUVDISC         , SPECIES_MAGIKARP        , SPECIES_FINNEON          }, // Water2
+    { SPECIES_LUVDISC         , SPECIES_CARVANHA        , SPECIES_BRUXISH          }, // Water2
     { SPECIES_LUVDISC         , SPECIES_WAILMER         , SPECIES_LUVDISC          }, // Water2
     { SPECIES_LUVDISC         , SPECIES_BARBOACH        , SPECIES_LUVDISC          }, // Water2
     { SPECIES_LUVDISC         , SPECIES_RELICANTH       , SPECIES_LUVDISC          }, // Water2
     { SPECIES_LUVDISC         , SPECIES_CHINCHOU        , SPECIES_LUVDISC          }, // Water2
 
     // --- #190 HORSEA (Water1/Dragon) as Mother ---
-    { SPECIES_HORSEA          , SPECIES_TREECKO         , SPECIES_HORSEA           }, // Dragon
+    { SPECIES_HORSEA          , SPECIES_TREECKO         , SPECIES_SOBBLE           }, // Dragon
     { SPECIES_HORSEA          , SPECIES_MUDKIP          , SPECIES_HORSEA           }, // Water1
     { SPECIES_HORSEA          , SPECIES_LOTAD           , SPECIES_HORSEA           }, // Water1
     { SPECIES_HORSEA          , SPECIES_WINGULL         , SPECIES_HORSEA           }, // Water1
@@ -2518,8 +2518,8 @@ static const struct {
     { SPECIES_HORSEA          , SPECIES_MAGIKARP        , SPECIES_HORSEA           }, // Dragon
     { SPECIES_HORSEA          , SPECIES_MARILL          , SPECIES_HORSEA           }, // Water1
     { SPECIES_HORSEA          , SPECIES_TRAPINCH        , SPECIES_HORSEA           }, // Dragon
-    { SPECIES_HORSEA          , SPECIES_SWABLU          , SPECIES_HORSEA           }, // Dragon
-    { SPECIES_HORSEA          , SPECIES_SEVIPER         , SPECIES_HORSEA           }, // Dragon
+    { SPECIES_HORSEA          , SPECIES_SWABLU          , SPECIES_DRAGALGE           }, // Dragon
+    { SPECIES_HORSEA          , SPECIES_SEVIPER         , SPECIES_DREEPY           }, // Dragon
     { SPECIES_HORSEA          , SPECIES_CORPHISH        , SPECIES_HORSEA           }, // Water1
     { SPECIES_HORSEA          , SPECIES_FEEBAS          , SPECIES_HORSEA           }, // Water1/Dragon
     { SPECIES_HORSEA          , SPECIES_PSYDUCK         , SPECIES_HORSEA           }, // Water1
@@ -2534,11 +2534,11 @@ static const struct {
 
 // Total entries: 1417
     { SPECIES_BAGON           , SPECIES_MAGIKARP        , SPECIES_BAGON            }, // Dragon
-    { SPECIES_BAGON           , SPECIES_TRAPINCH        , SPECIES_BAGON            }, // Dragon
-    { SPECIES_BAGON           , SPECIES_SWABLU          , SPECIES_BAGON            }, // Dragon
+    { SPECIES_BAGON           , SPECIES_TRAPINCH        , SPECIES_GIBLE            }, // Dragon
+    { SPECIES_BAGON           , SPECIES_SWABLU          , SPECIES_DRUDDIGON            }, // Dragon
     { SPECIES_BAGON           , SPECIES_SEVIPER         , SPECIES_BAGON            }, // Dragon
-    { SPECIES_BAGON           , SPECIES_FEEBAS          , SPECIES_BAGON            }, // Dragon
-    { SPECIES_BAGON           , SPECIES_HORSEA          , SPECIES_BAGON            }, // Dragon
+    { SPECIES_BAGON           , SPECIES_FEEBAS          , SPECIES_JANGMO_O            }, // Dragon
+    { SPECIES_BAGON           , SPECIES_HORSEA          , SPECIES_FRIGIBAX            }, // Dragon
 
     // === Genderless Species Pairs (order doesn't matter) ===
     { SPECIES_MAGNEMITE       , SPECIES_VOLTORB         , SPECIES_MAGNEMITE        }, // Mineral
@@ -2550,10 +2550,10 @@ static const struct {
     { SPECIES_VOLTORB         , SPECIES_SOLROCK         , SPECIES_VOLTORB          }, // Mineral
     { SPECIES_VOLTORB         , SPECIES_BALTOY          , SPECIES_VOLTORB          }, // Mineral
     { SPECIES_VOLTORB         , SPECIES_BELDUM          , SPECIES_VOLTORB          }, // Mineral
-    { SPECIES_LUNATONE        , SPECIES_SOLROCK         , SPECIES_LUNATONE         }, // Mineral
+    { SPECIES_LUNATONE        , SPECIES_SOLROCK         , SPECIES_MINIOR         }, // Mineral
     { SPECIES_LUNATONE        , SPECIES_BALTOY          , SPECIES_LUNATONE         }, // Mineral
-    { SPECIES_LUNATONE        , SPECIES_BELDUM          , SPECIES_LUNATONE         }, // Mineral
-    { SPECIES_SOLROCK         , SPECIES_BALTOY          , SPECIES_SOLROCK          }, // Mineral
+    { SPECIES_LUNATONE        , SPECIES_BELDUM          , SPECIES_GLIMMET         }, // Mineral
+    { SPECIES_SOLROCK         , SPECIES_BALTOY          , SPECIES_STARYU          }, // Mineral
     { SPECIES_SOLROCK         , SPECIES_BELDUM          , SPECIES_SOLROCK          }, // Mineral
     { SPECIES_BALTOY          , SPECIES_BELDUM          , SPECIES_BALTOY           }, // Mineral
 };
