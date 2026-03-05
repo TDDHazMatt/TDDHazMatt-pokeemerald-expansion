@@ -40,6 +40,7 @@ EWRAM_DATA u8 gRanchActiveSlot = 0;
 static void DaycarePrintMonInfo(u8 windowId, u32 daycareSlotId, u8 y);
 static u8 ModifyBreedingScoreForOvalCharm(u8 score);
 static u16 GetEggSpecies(u16 species);
+static void ShowEggNotification(u8 penSlot);
 
 // RAM buffers used to assist with BuildEggMoveset()
 EWRAM_DATA static u16 sHatchedEggLevelUpMoves[EGG_LVL_UP_MOVES_ARRAY_COUNT] = {0};
@@ -47,6 +48,98 @@ EWRAM_DATA static u16 sHatchedEggFatherMoves[MAX_MON_MOVES] = {0};
 EWRAM_DATA static u16 sHatchedEggFinalMoves[MAX_MON_MOVES] = {0};
 EWRAM_DATA static u16 sHatchedEggEggMoves[EGG_MOVES_ARRAY_COUNT] = {0};
 EWRAM_DATA static u16 sHatchedEggMotherMoves[MAX_MON_MOVES] = {0};
+
+// Egg notification popup
+static EWRAM_INIT u8 sEggNotifWindowId = WINDOW_NONE;
+static const u8 sText_EggPen[] = _("EGG: PEN ");
+
+#define EGG_NOTIF_DURATION 120 // frames (~2 seconds at 60fps)
+#define tTimer data[0]
+#define tWindowId data[1]
+
+static void Task_EggNotificationPopup(u8 taskId)
+{
+    struct Task *task = &gTasks[taskId];
+
+    switch (task->data[15]) // state
+    {
+    case 0:
+        {
+            // Create a small window at top-right: 10 tiles wide, 2 tiles tall
+            // Frame border adds 1 tile on each side, so leave room:
+            // tilemapLeft 19 + width 10 + 1 border = 30 (screen width)
+            struct WindowTemplate template = {
+                .bg = 0,
+                .tilemapLeft = 19,
+                .tilemapTop = 1,    // leave 1 tile for top frame border
+                .width = 10,
+                .height = 2,
+                .paletteNum = DLG_WINDOW_PALETTE_NUM,
+                .baseBlock = 0x16C,
+            };
+
+            u8 windowId = AddWindow(&template);
+            task->tWindowId = windowId;
+            sEggNotifWindowId = windowId;
+
+            // Fill window background and draw border
+            FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
+            LoadMessageBoxAndBorderGfx();
+            DrawStdWindowFrame(windowId, TRUE);
+
+            // Build the text: "EGG: PEN x"
+            u8 text[16];
+            u8 *ptr = StringCopy(text, sText_EggPen);
+            ConvertIntToDecimalStringN(ptr, task->data[2] + 1, STR_CONV_MODE_LEFT_ALIGN, 1);
+
+            // Print text centered vertically
+            u8 colors[3] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY};
+            AddTextPrinterParameterized3(windowId, FONT_SMALL, 2, 2, colors, TEXT_SKIP_DRAW, text);
+
+            PutWindowTilemap(windowId);
+            CopyWindowToVram(windowId, COPYWIN_FULL);
+
+            task->tTimer = EGG_NOTIF_DURATION;
+            task->data[15] = 1;
+        }
+        break;
+    case 1:
+        if (--task->tTimer <= 0)
+        {
+            // Clean up window AND its frame border
+            u8 windowId = task->tWindowId;
+            ClearStdWindowAndFrameToTransparent(windowId, TRUE);
+            RemoveWindow(windowId);
+            sEggNotifWindowId = WINDOW_NONE;
+            DestroyTask(taskId);
+        }
+        break;
+    }
+}
+
+static void ShowEggNotification(u8 penSlot)
+{
+    // If a previous notification is still showing, destroy it first
+    u8 existingTask = FindTaskIdByFunc(Task_EggNotificationPopup);
+    if (existingTask != TASK_NONE)
+    {
+        if (sEggNotifWindowId != WINDOW_NONE)
+        {
+            ClearStdWindowAndFrameToTransparent(sEggNotifWindowId, TRUE);
+            RemoveWindow(sEggNotifWindowId);
+            sEggNotifWindowId = WINDOW_NONE;
+        }
+        DestroyTask(existingTask);
+    }
+
+    u8 taskId = CreateTask(Task_EggNotificationPopup, 90);
+    gTasks[taskId].data[2] = penSlot; // pen index to display
+    gTasks[taskId].data[15] = 0;      // initial state
+}
+
+#undef tTimer
+#undef tWindowId
+#undef EGG_NOTIF_DURATION
 
 static const struct WindowTemplate sDaycareLevelMenuWindowTemplate =
 {
@@ -561,6 +654,7 @@ static void _TriggerPendingDaycareEgg(struct DayCare *daycare)
     }
 
     FlagSet(FLAG_PENDING_RANCH_EGG_START + gRanchActiveSlot);
+    ShowEggNotification(gRanchActiveSlot);
 }
 
 // Functionally unused
@@ -2564,8 +2658,10 @@ static u16 TryApplyBreedingMutation(u16 species, struct DayCare *daycare, u8 *pa
     u16 motherSpecies, fatherSpecies;
     u16 motherBaseSpecies, fatherBaseSpecies;
 
-    // 1 in P_BREEDING_MUTATION_CHANCE chance to attempt a mutation
-    if ((Random() % P_BREEDING_MUTATION_CHANCE) != 0)
+    // If mutative incense is installed in the pen's diffuser, guarantee the mutation attempt.
+    // Otherwise, 1 in P_BREEDING_MUTATION_CHANCE chance to attempt a mutation.
+    if (daycare->incenseItem != ITEM_MUTATIVE_INCENSE
+        && (Random() % P_BREEDING_MUTATION_CHANCE) != 0)
         return species;
 
     // Get the base egg species of each parent (so evolved forms match too)
@@ -2769,6 +2865,7 @@ static void SetInitialEggData(struct Pokemon *mon, u16 species, struct DayCare *
 void GiveEggFromDaycare(void)
 {
     _GiveEggFromDaycare(&gSaveBlock1Ptr->ranchSlots[gRanchActiveSlot]);
+    FlagClear(FLAG_PENDING_RANCH_EGG_START + gRanchActiveSlot);
 }
 
 static bool8 TryProduceOrHatchEgg(struct DayCare *daycare)
