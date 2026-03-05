@@ -38,177 +38,58 @@ LittlerootRanch_ManagementCenter_EventScript_PenSelect:
 	end
 
 @ ──────────────────────────────────────────────
-@ Per-Pen Sub-Menu
+@ Per-Pen Sub-Menu (unified dynamic builder)
+@ Constants: NO_MONS=0, EGG_WAITING=1, ONE_MON=2, TWO_MONS=3
 @ ──────────────────────────────────────────────
 LittlerootRanch_ManagementCenter_EventScript_PenMenu:
 	special RanchGetPenState
-	switch VAR_RESULT
-	case DAYCARE_NO_MONS, LittlerootRanch_ManagementCenter_EventScript_PenEmpty
-	case DAYCARE_ONE_MON, LittlerootRanch_ManagementCenter_EventScript_PenOneMon
-	case DAYCARE_TWO_MONS, LittlerootRanch_ManagementCenter_EventScript_PenTwoMons
-	case DAYCARE_EGG_WAITING, LittlerootRanch_ManagementCenter_EventScript_PenEggWaiting
-	end
-
-@ --- Pen is empty ---
-LittlerootRanch_ManagementCenter_EventScript_PenEmpty:
+	copyvar VAR_0x8008, VAR_RESULT
 	closemessage
-	special RanchHasDiffuser
-	goto_if_eq VAR_RESULT, 1, LittlerootRanch_ManagementCenter_EventScript_PenEmpty_Diffuser
+	@ --- Deposit: available when NO_MONS(0) or ONE_MON(2) ---
+	goto_if_eq VAR_0x8008, DAYCARE_EGG_WAITING, LittlerootRanch_ManagementCenter_EventScript_PenMenu_SkipDeposit
+	goto_if_eq VAR_0x8008, DAYCARE_TWO_MONS, LittlerootRanch_ManagementCenter_EventScript_PenMenu_SkipDeposit
 	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuDeposit, 0
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuBack, 1
-	dynmultistack 0, 0, FALSE, 3, FALSE, 0, DYN_MULTICHOICE_CB_NONE
-	switch VAR_RESULT
-	case 0, LittlerootRanch_ManagementCenter_EventScript_DepositMon
-	case 1, LittlerootRanch_ManagementCenter_EventScript_PenSelect
-	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_PenSelect
-	end
-
-LittlerootRanch_ManagementCenter_EventScript_PenEmpty_Diffuser:
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuDeposit, 0
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuIncense, 1
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuBack, 2
-	dynmultistack 0, 0, FALSE, 4, FALSE, 0, DYN_MULTICHOICE_CB_NONE
-	switch VAR_RESULT
-	case 0, LittlerootRanch_ManagementCenter_EventScript_DepositMon
-	case 1, LittlerootRanch_ManagementCenter_EventScript_ManageIncense
-	case 2, LittlerootRanch_ManagementCenter_EventScript_PenSelect
-	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_PenSelect
-	end
-
-@ --- One mon in pen ---
-LittlerootRanch_ManagementCenter_EventScript_PenOneMon:
-	closemessage
+LittlerootRanch_ManagementCenter_EventScript_PenMenu_SkipDeposit:
+	@ --- Take Egg: available when EGG_WAITING(1) ---
+	goto_if_ne VAR_0x8008, DAYCARE_EGG_WAITING, LittlerootRanch_ManagementCenter_EventScript_PenMenu_SkipTakeEgg
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuTakeEgg, 1
+LittlerootRanch_ManagementCenter_EventScript_PenMenu_SkipTakeEgg:
+	@ --- Withdraw: available when not NO_MONS(0) ---
+	goto_if_eq VAR_0x8008, DAYCARE_NO_MONS, LittlerootRanch_ManagementCenter_EventScript_PenMenu_SkipWithdraw
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuWithdraw, 2
+LittlerootRanch_ManagementCenter_EventScript_PenMenu_SkipWithdraw:
+	@ --- Compatibility: available when TWO_MONS(3) ---
+	goto_if_ne VAR_0x8008, DAYCARE_TWO_MONS, LittlerootRanch_ManagementCenter_EventScript_PenMenu_SkipCompat
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuCompatibility, 3
+LittlerootRanch_ManagementCenter_EventScript_PenMenu_SkipCompat:
+	@ --- Train: available when not NO_MONS AND trainer hired ---
+	goto_if_eq VAR_0x8008, DAYCARE_NO_MONS, LittlerootRanch_ManagementCenter_EventScript_PenMenu_SkipTrain
 	special RanchHasTrainer
-	copyvar VAR_0x8006, VAR_RESULT
+	goto_if_eq VAR_RESULT, 0, LittlerootRanch_ManagementCenter_EventScript_PenMenu_SkipTrain
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuTrain, 4
+LittlerootRanch_ManagementCenter_EventScript_PenMenu_SkipTrain:
+	@ --- Incense: available when diffuser purchased ---
 	special RanchHasDiffuser
-	copyvar VAR_0x8007, VAR_RESULT
-	goto_if_eq VAR_0x8006, 0, LittlerootRanch_ManagementCenter_EventScript_PenOneMon_NoTrain
-	goto_if_eq VAR_0x8007, 1, LittlerootRanch_ManagementCenter_EventScript_PenOneMon_TrainDiffuser
-	goto LittlerootRanch_ManagementCenter_EventScript_PenOneMon_Train
-
-LittlerootRanch_ManagementCenter_EventScript_PenOneMon_NoTrain:
-	goto_if_eq VAR_0x8007, 1, LittlerootRanch_ManagementCenter_EventScript_PenOneMon_Diffuser
-	@ No trainer, no diffuser — Deposit / Withdraw / Back
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuDeposit, 0
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuWithdraw, 1
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuBack, 2
-	dynmultistack 0, 0, FALSE, 4, FALSE, 0, DYN_MULTICHOICE_CB_NONE
-	switch VAR_RESULT
-	case 0, LittlerootRanch_ManagementCenter_EventScript_DepositMon
-	case 1, LittlerootRanch_ManagementCenter_EventScript_WithdrawMon
-	case 2, LittlerootRanch_ManagementCenter_EventScript_PenSelect
-	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_PenSelect
-	end
-
-LittlerootRanch_ManagementCenter_EventScript_PenOneMon_Train:
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuDeposit, 0
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuWithdraw, 1
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuTrain, 2
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuBack, 3
-	dynmultistack 0, 0, FALSE, 5, FALSE, 0, DYN_MULTICHOICE_CB_NONE
-	switch VAR_RESULT
-	case 0, LittlerootRanch_ManagementCenter_EventScript_DepositMon
-	case 1, LittlerootRanch_ManagementCenter_EventScript_WithdrawMon
-	case 2, LittlerootRanch_ManagementCenter_EventScript_TrainToggle
-	case 3, LittlerootRanch_ManagementCenter_EventScript_PenSelect
-	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_PenSelect
-	end
-
-LittlerootRanch_ManagementCenter_EventScript_PenOneMon_Diffuser:
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuDeposit, 0
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuWithdraw, 1
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuIncense, 2
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuBack, 3
-	dynmultistack 0, 0, FALSE, 5, FALSE, 0, DYN_MULTICHOICE_CB_NONE
-	switch VAR_RESULT
-	case 0, LittlerootRanch_ManagementCenter_EventScript_DepositMon
-	case 1, LittlerootRanch_ManagementCenter_EventScript_WithdrawMon
-	case 2, LittlerootRanch_ManagementCenter_EventScript_ManageIncense
-	case 3, LittlerootRanch_ManagementCenter_EventScript_PenSelect
-	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_PenSelect
-	end
-
-LittlerootRanch_ManagementCenter_EventScript_PenOneMon_TrainDiffuser:
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuDeposit, 0
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuWithdraw, 1
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuTrain, 2
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuIncense, 3
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuBack, 4
-	dynmultistack 0, 0, FALSE, 6, FALSE, 0, DYN_MULTICHOICE_CB_NONE
-	switch VAR_RESULT
-	case 0, LittlerootRanch_ManagementCenter_EventScript_DepositMon
-	case 1, LittlerootRanch_ManagementCenter_EventScript_WithdrawMon
-	case 2, LittlerootRanch_ManagementCenter_EventScript_TrainToggle
-	case 3, LittlerootRanch_ManagementCenter_EventScript_ManageIncense
-	case 4, LittlerootRanch_ManagementCenter_EventScript_PenSelect
-	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_PenSelect
-	end
-
-@ --- Two mons, no egg yet ---
-LittlerootRanch_ManagementCenter_EventScript_PenTwoMons:
-	closemessage
-	@ Always push Withdraw and Compatibility
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuWithdraw, 0
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuCompatibility, 1
-	@ Conditionally push Train
-	special RanchHasTrainer
-	goto_if_eq VAR_RESULT, 0, LittlerootRanch_ManagementCenter_EventScript_PenTwoMons_SkipTrain
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuTrain, 2
-LittlerootRanch_ManagementCenter_EventScript_PenTwoMons_SkipTrain:
-	@ Conditionally push Incense
-	special RanchHasDiffuser
-	goto_if_eq VAR_RESULT, 0, LittlerootRanch_ManagementCenter_EventScript_PenTwoMons_SkipIncense
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuIncense, 3
-LittlerootRanch_ManagementCenter_EventScript_PenTwoMons_SkipIncense:
-	@ Conditionally push Assistant
+	goto_if_eq VAR_RESULT, 0, LittlerootRanch_ManagementCenter_EventScript_PenMenu_SkipIncense
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuIncense, 5
+LittlerootRanch_ManagementCenter_EventScript_PenMenu_SkipIncense:
+	@ --- Assistant: available when slot purchased ---
 	special RanchGetAssistantInfo
-	goto_if_eq VAR_RESULT, 0, LittlerootRanch_ManagementCenter_EventScript_PenTwoMons_SkipAssistant
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuAssistant, 4
-LittlerootRanch_ManagementCenter_EventScript_PenTwoMons_SkipAssistant:
-	@ Always push Back
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuBack, 5
-	dynmultistack 0, 0, FALSE, 7, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	goto_if_eq VAR_RESULT, 0, LittlerootRanch_ManagementCenter_EventScript_PenMenu_SkipAssistant
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuAssistant, 6
+LittlerootRanch_ManagementCenter_EventScript_PenMenu_SkipAssistant:
+	@ --- Back: always ---
+	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuBack, 7
+	dynmultistack 0, 0, FALSE, 9, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	switch VAR_RESULT
-	case 0, LittlerootRanch_ManagementCenter_EventScript_WithdrawMon
-	case 1, LittlerootRanch_ManagementCenter_EventScript_CheckCompat
-	case 2, LittlerootRanch_ManagementCenter_EventScript_TrainToggle
-	case 3, LittlerootRanch_ManagementCenter_EventScript_ManageIncense
-	case 4, LittlerootRanch_ManagementCenter_EventScript_AssistantMenu
-	case 5, LittlerootRanch_ManagementCenter_EventScript_PenSelect
-	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_PenSelect
-	end
-
-@ --- Egg waiting ---
-LittlerootRanch_ManagementCenter_EventScript_PenEggWaiting:
-	closemessage
-	@ Always push TakeEgg and Withdraw
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuTakeEgg, 0
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuWithdraw, 1
-	@ Conditionally push Train
-	special RanchHasTrainer
-	goto_if_eq VAR_RESULT, 0, LittlerootRanch_ManagementCenter_EventScript_PenEgg_SkipTrain
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuTrain, 2
-LittlerootRanch_ManagementCenter_EventScript_PenEgg_SkipTrain:
-	@ Conditionally push Incense
-	special RanchHasDiffuser
-	goto_if_eq VAR_RESULT, 0, LittlerootRanch_ManagementCenter_EventScript_PenEgg_SkipIncense
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuIncense, 3
-LittlerootRanch_ManagementCenter_EventScript_PenEgg_SkipIncense:
-	@ Conditionally push Assistant
-	special RanchGetAssistantInfo
-	goto_if_eq VAR_RESULT, 0, LittlerootRanch_ManagementCenter_EventScript_PenEgg_SkipAssistant
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuAssistant, 4
-LittlerootRanch_ManagementCenter_EventScript_PenEgg_SkipAssistant:
-	@ Always push Back
-	dynmultipush LittlerootRanch_ManagementCenter_Text_MenuBack, 5
-	dynmultistack 0, 0, FALSE, 7, FALSE, 0, DYN_MULTICHOICE_CB_NONE
-	switch VAR_RESULT
-	case 0, LittlerootRanch_ManagementCenter_EventScript_TakeEgg
-	case 1, LittlerootRanch_ManagementCenter_EventScript_WithdrawMon
-	case 2, LittlerootRanch_ManagementCenter_EventScript_TrainToggle
-	case 3, LittlerootRanch_ManagementCenter_EventScript_ManageIncense
-	case 4, LittlerootRanch_ManagementCenter_EventScript_AssistantMenu
-	case 5, LittlerootRanch_ManagementCenter_EventScript_PenSelect
+	case 0, LittlerootRanch_ManagementCenter_EventScript_DepositMon
+	case 1, LittlerootRanch_ManagementCenter_EventScript_TakeEgg
+	case 2, LittlerootRanch_ManagementCenter_EventScript_WithdrawMon
+	case 3, LittlerootRanch_ManagementCenter_EventScript_CheckCompat
+	case 4, LittlerootRanch_ManagementCenter_EventScript_TrainToggle
+	case 5, LittlerootRanch_ManagementCenter_EventScript_ManageIncense
+	case 6, LittlerootRanch_ManagementCenter_EventScript_AssistantMenu
+	case 7, LittlerootRanch_ManagementCenter_EventScript_PenSelect
 	case MULTI_B_PRESSED, LittlerootRanch_ManagementCenter_EventScript_PenSelect
 	end
 

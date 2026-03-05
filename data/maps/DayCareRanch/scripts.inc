@@ -47,48 +47,34 @@ DayCareRanch_EventScript_PenSelect:
 
 @ ──────────────────────────────────────────────
 @ Per-Pen Sub-Menu
+@ Constants: NO_MONS=0, EGG_WAITING=1, ONE_MON=2, TWO_MONS=3
 @ ──────────────────────────────────────────────
 DayCareRanch_EventScript_PenMenu:
-	@ Get the pen state → VAR_RESULT
+	@ Get the pen state → VAR_RESULT, save for menu builder
 	specialvar VAR_RESULT, RanchGetPenState
-	switch VAR_RESULT
-	case DAYCARE_NO_MONS, DayCareRanch_EventScript_PenEmpty
-	case DAYCARE_ONE_MON, DayCareRanch_EventScript_PenOneMon
-	case DAYCARE_TWO_MONS, DayCareRanch_EventScript_PenTwoMons
-	case DAYCARE_EGG_WAITING, DayCareRanch_EventScript_PenEggWaiting
+	copyvar VAR_0x8008, VAR_RESULT
+	@ Show state-specific info before the menu
+	switch VAR_0x8008
+	case DAYCARE_NO_MONS, DayCareRanch_EventScript_PenInfo_Empty
+	case DAYCARE_ONE_MON, DayCareRanch_EventScript_PenInfo_OneMon
+	case DAYCARE_TWO_MONS, DayCareRanch_EventScript_PenInfo_TwoMons
+	case DAYCARE_EGG_WAITING, DayCareRanch_EventScript_PenInfo_EggWaiting
 	end
 
-@ ─── Pen is empty ─────────────────────────────
-DayCareRanch_EventScript_PenEmpty:
+DayCareRanch_EventScript_PenInfo_Empty:
 	msgbox DayCareRanch_Text_PenIsEmpty, MSGBOX_DEFAULT
-	dynmultichoice 0, 0, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, \
-		DayCareRanch_Text_MenuDeposit, \
-		DayCareRanch_Text_MenuBack
-	switch VAR_RESULT
-	case 0, DayCareRanch_EventScript_DepositMon
-	case 1, DayCareRanch_EventScript_PenSelect
-	case MULTI_B_PRESSED, DayCareRanch_EventScript_PenSelect
+	goto DayCareRanch_EventScript_PenMenuBuild
 	end
 
-@ ─── One mon in pen ───────────────────────────
-DayCareRanch_EventScript_PenOneMon:
+DayCareRanch_EventScript_PenInfo_OneMon:
 	special GetDaycareMonNicknames
 	msgbox DayCareRanch_Text_PenHasOneMon, MSGBOX_DEFAULT
 	setvar VAR_0x8004, 0
 	call DayCareRanch_EventScript_DisplayLevelsGained
-	dynmultichoice 0, 0, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, \
-		DayCareRanch_Text_MenuDeposit, \
-		DayCareRanch_Text_MenuWithdraw, \
-		DayCareRanch_Text_MenuBack
-	switch VAR_RESULT
-	case 0, DayCareRanch_EventScript_DepositMon
-	case 1, DayCareRanch_EventScript_WithdrawMon
-	case 2, DayCareRanch_EventScript_PenSelect
-	case MULTI_B_PRESSED, DayCareRanch_EventScript_PenSelect
+	goto DayCareRanch_EventScript_PenMenuBuild
 	end
 
-@ ─── Two mons, no egg yet ─────────────────────
-DayCareRanch_EventScript_PenTwoMons:
+DayCareRanch_EventScript_PenInfo_TwoMons:
 	special GetDaycareMonNicknames
 	msgbox DayCareRanch_Text_PenHasTwoMons, MSGBOX_DEFAULT
 	setvar VAR_0x8004, 0
@@ -99,65 +85,49 @@ DayCareRanch_EventScript_PenTwoMons:
 	special ShowFieldMessageStringVar4
 	waitmessage
 	waitbuttonpress
-	@ Check if this pen supports an assistant slot
-	special RanchGetAssistantInfo
-	goto_if_eq VAR_RESULT, 0, DayCareRanch_EventScript_PenTwoMonsNoAssist
-	@ Pen supports assistant – show menu with assistant option
-	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, \
-		DayCareRanch_Text_MenuWithdraw, \
-		DayCareRanch_Text_MenuCompatibility, \
-		DayCareRanch_Text_MenuAssistant, \
-		DayCareRanch_Text_MenuBack
-	switch VAR_RESULT
-	case 0, DayCareRanch_EventScript_WithdrawMon
-	case 1, DayCareRanch_EventScript_CheckCompat
-	case 2, DayCareRanch_EventScript_AssistantMenu
-	case 3, DayCareRanch_EventScript_PenSelect
-	case MULTI_B_PRESSED, DayCareRanch_EventScript_PenSelect
+	goto DayCareRanch_EventScript_PenMenuBuild
 	end
 
-DayCareRanch_EventScript_PenTwoMonsNoAssist:
-	dynmultichoice 0, 0, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, \
-		DayCareRanch_Text_MenuWithdraw, \
-		DayCareRanch_Text_MenuCompatibility, \
-		DayCareRanch_Text_MenuBack
-	switch VAR_RESULT
-	case 0, DayCareRanch_EventScript_WithdrawMon
-	case 1, DayCareRanch_EventScript_CheckCompat
-	case 2, DayCareRanch_EventScript_PenSelect
-	case MULTI_B_PRESSED, DayCareRanch_EventScript_PenSelect
-	end
-
-@ ─── Egg waiting ──────────────────────────────
-DayCareRanch_EventScript_PenEggWaiting:
+DayCareRanch_EventScript_PenInfo_EggWaiting:
 	special GetDaycareMonNicknames
 	msgbox DayCareRanch_Text_EggWaiting, MSGBOX_DEFAULT
-	@ Check if this pen supports an assistant slot
-	special RanchGetAssistantInfo
-	goto_if_eq VAR_RESULT, 0, DayCareRanch_EventScript_PenEggNoAssist
-	@ Pen supports assistant
-	dynmultichoice 0, 0, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, \
-		DayCareRanch_Text_MenuTakeEgg, \
-		DayCareRanch_Text_MenuWithdraw, \
-		DayCareRanch_Text_MenuAssistant, \
-		DayCareRanch_Text_MenuBack
-	switch VAR_RESULT
-	case 0, DayCareRanch_EventScript_TakeEgg
-	case 1, DayCareRanch_EventScript_WithdrawMon
-	case 2, DayCareRanch_EventScript_AssistantMenu
-	case 3, DayCareRanch_EventScript_PenSelect
-	case MULTI_B_PRESSED, DayCareRanch_EventScript_PenSelect
+	goto DayCareRanch_EventScript_PenMenuBuild
 	end
 
-DayCareRanch_EventScript_PenEggNoAssist:
-	dynmultichoice 0, 0, FALSE, 4, 0, DYN_MULTICHOICE_CB_NONE, \
-		DayCareRanch_Text_MenuTakeEgg, \
-		DayCareRanch_Text_MenuWithdraw, \
-		DayCareRanch_Text_MenuBack
+@ ─── Shared dynamic menu builder ──────────────
+DayCareRanch_EventScript_PenMenuBuild:
+	@ --- Deposit: available when NO_MONS(0) or ONE_MON(2) ---
+	goto_if_eq VAR_0x8008, DAYCARE_EGG_WAITING, DayCareRanch_EventScript_PenMenu_SkipDeposit
+	goto_if_eq VAR_0x8008, DAYCARE_TWO_MONS, DayCareRanch_EventScript_PenMenu_SkipDeposit
+	dynmultipush DayCareRanch_Text_MenuDeposit, 0
+DayCareRanch_EventScript_PenMenu_SkipDeposit:
+	@ --- Take Egg: available when EGG_WAITING(1) ---
+	goto_if_ne VAR_0x8008, DAYCARE_EGG_WAITING, DayCareRanch_EventScript_PenMenu_SkipTakeEgg
+	dynmultipush DayCareRanch_Text_MenuTakeEgg, 1
+DayCareRanch_EventScript_PenMenu_SkipTakeEgg:
+	@ --- Withdraw: available when not NO_MONS(0) ---
+	goto_if_eq VAR_0x8008, DAYCARE_NO_MONS, DayCareRanch_EventScript_PenMenu_SkipWithdraw
+	dynmultipush DayCareRanch_Text_MenuWithdraw, 2
+DayCareRanch_EventScript_PenMenu_SkipWithdraw:
+	@ --- Compatibility: available when TWO_MONS(3) ---
+	goto_if_ne VAR_0x8008, DAYCARE_TWO_MONS, DayCareRanch_EventScript_PenMenu_SkipCompat
+	dynmultipush DayCareRanch_Text_MenuCompatibility, 3
+DayCareRanch_EventScript_PenMenu_SkipCompat:
+	@ --- Assistant: available when slot purchased ---
+	special RanchGetAssistantInfo
+	goto_if_eq VAR_RESULT, 0, DayCareRanch_EventScript_PenMenu_SkipAssistant
+	dynmultipush DayCareRanch_Text_MenuAssistant, 4
+DayCareRanch_EventScript_PenMenu_SkipAssistant:
+	@ --- Back: always ---
+	dynmultipush DayCareRanch_Text_MenuBack, 5
+	dynmultistack 0, 0, FALSE, 7, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	switch VAR_RESULT
-	case 0, DayCareRanch_EventScript_TakeEgg
-	case 1, DayCareRanch_EventScript_WithdrawMon
-	case 2, DayCareRanch_EventScript_PenSelect
+	case 0, DayCareRanch_EventScript_DepositMon
+	case 1, DayCareRanch_EventScript_TakeEgg
+	case 2, DayCareRanch_EventScript_WithdrawMon
+	case 3, DayCareRanch_EventScript_CheckCompat
+	case 4, DayCareRanch_EventScript_AssistantMenu
+	case 5, DayCareRanch_EventScript_PenSelect
 	case MULTI_B_PRESSED, DayCareRanch_EventScript_PenSelect
 	end
 
