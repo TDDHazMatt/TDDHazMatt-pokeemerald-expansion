@@ -864,7 +864,8 @@ struct DayCare
 {
     struct DaycareMon mons[DAYCARE_MON_COUNT];
     u32 offspringPersonality;
-    u32 stepCounter;
+    u32 minuteAccumulator; // Accumulated fakeRTC minutes toward next egg cycle
+    u32 lastEggCheckMinute; // Last fakeRTC total-minutes when time was checked
     bool8 training; // If FALSE, mons do not gain XP from walking
     u16 incenseItem; // Installed incense diffuser item (ITEM_NONE = empty)
 };

@@ -23,6 +23,7 @@
 #include "script_menu.h"
 #include "overworld.h"
 #include "item.h"
+#include "fake_rtc.h"
 #include "constants/event_objects.h"
 #include "constants/vars.h"
 #include "regions.h"
@@ -342,6 +343,16 @@ static void TransferEggMoves(void)
     }
 }
 
+static u32 GetFakeRtcTotalMinutes(void)
+{
+    struct SiiRtcInfo *rtc = FakeRtc_GetCurrentTime();
+    if (rtc == NULL)
+        return 0;
+    // Convert fakeRTC to a flat minute count (ignoring year/month for simplicity;
+    // day is sufficient for relative deltas within reasonable play sessions)
+    return ((u32)rtc->day * 24 * 60) + ((u32)rtc->hour * 60) + (u32)rtc->minute;
+}
+
 void StorePokemonInDaycare(struct Pokemon *mon, struct DaycareMon *daycareMon)
 {
 
@@ -552,7 +563,8 @@ static void UNUSED ClearAllDaycareData(struct DayCare *daycare)
         ClearDaycareMon(&daycare->mons[i]);
 
     daycare->offspringPersonality = 0;
-    daycare->stepCounter = 0;
+    daycare->minuteAccumulator = 0;
+    daycare->lastEggCheckMinute = 0;
 }
 
 // Determines what the species of an Egg would be based on the given species.
@@ -1006,7 +1018,7 @@ static void BuildEggMoveset(struct Pokemon *egg, struct BoxPokemon *father, stru
 static void RemoveEggFromDayCare(struct DayCare *daycare)
 {
     daycare->offspringPersonality = 0;
-    daycare->stepCounter = 0;
+    daycare->minuteAccumulator = 0;
 }
 
 void RejectEggFromDayCare(void)
@@ -2906,61 +2918,67 @@ void GiveEggFromDaycare(void)
     FlagClear(FLAG_PENDING_RANCH_EGG_START + gRanchActiveSlot);
 }
 
-static bool8 TryProduceOrHatchEgg(struct DayCare *daycare)
+// Process egg production and hatching for a given number of elapsed fakeRTC minutes.
+// Returns TRUE if an egg in the party is ready to hatch.
+static bool8 TryProduceOrHatchEggTimed(struct DayCare *daycare, u32 elapsedMinutes)
 {
     u32 i, validEggs = 0;
+    u32 timeRatio = FakeRtc_GetSecondsRatio();
+    u32 stepsToAdd = elapsedMinutes * timeRatio;
 
     for (i = 0; i < DAYCARE_MON_COUNT; i++)
     {
         if (GetBoxMonData(&daycare->mons[i].mon, MON_DATA_SANITY_HAS_SPECIES))
         {
             if (daycare->training)
-                daycare->mons[i].steps++;
+                daycare->mons[i].steps += stepsToAdd;
             validEggs++;
         }
     }
 
-    // Check if an egg should be produced
-    if (daycare->offspringPersonality == 0 && validEggs == DAYCARE_MON_COUNT && (daycare->mons[1].steps & 0xFF) == 0xFF)
+    // Accumulate minutes toward egg cycle
+    daycare->minuteAccumulator += elapsedMinutes;
+
+    // Process full egg cycles
+    while (daycare->minuteAccumulator >= EGG_CYCLE_MINUTES)
     {
-        u8 compatibility = ModifyBreedingScoreForOvalCharm(GetDaycareCompatibilityScore(daycare));
-        if (compatibility > (Random() * 100u) / USHRT_MAX)
-            TriggerPendingDaycareEgg();
-    }
+        daycare->minuteAccumulator -= EGG_CYCLE_MINUTES;
 
-    // Try to hatch Egg
-    daycare->stepCounter++;
-    if (((P_EGG_CYCLE_LENGTH <= GEN_3 || P_EGG_CYCLE_LENGTH == GEN_7) && daycare->stepCounter >= 256)
-     || (P_EGG_CYCLE_LENGTH == GEN_4 && daycare->stepCounter >= 255)
-     || ((P_EGG_CYCLE_LENGTH == GEN_5 || P_EGG_CYCLE_LENGTH == GEN_6) && daycare->stepCounter >= 257)
-     || (P_EGG_CYCLE_LENGTH >= GEN_8 && daycare->stepCounter >= 128))
-    {
-        u32 eggCycles;
-        u8 toSub = GetEggCyclesToSubtract();
-
-        daycare->stepCounter = 0;
-
-        for (i = 0; i < gPlayerPartyCount; i++)
+        // Check if an egg should be produced
+        if (daycare->offspringPersonality == 0 && validEggs == DAYCARE_MON_COUNT)
         {
-            if (!GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
-                continue;
-            if (GetMonData(&gPlayerParty[i], MON_DATA_SANITY_IS_BAD_EGG))
-                continue;
+            u8 compatibility = ModifyBreedingScoreForOvalCharm(GetDaycareCompatibilityScore(daycare));
+            if (compatibility > (Random() * 100u) / USHRT_MAX)
+                TriggerPendingDaycareEgg();
+        }
 
-            eggCycles = GetMonData(&gPlayerParty[i], MON_DATA_FRIENDSHIP);
-            if (eggCycles != 0)
+        // Try to hatch Egg in party
+        {
+            u32 eggCycles;
+            u8 toSub = GetEggCyclesToSubtract();
+
+            for (i = 0; i < gPlayerPartyCount; i++)
             {
-                if (eggCycles >= toSub)
-                    eggCycles -= toSub;
+                if (!GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
+                    continue;
+                if (GetMonData(&gPlayerParty[i], MON_DATA_SANITY_IS_BAD_EGG))
+                    continue;
+
+                eggCycles = GetMonData(&gPlayerParty[i], MON_DATA_FRIENDSHIP);
+                if (eggCycles != 0)
+                {
+                    if (eggCycles >= toSub)
+                        eggCycles -= toSub;
+                    else
+                        eggCycles -= 1;
+
+                    SetMonData(&gPlayerParty[i], MON_DATA_FRIENDSHIP, &eggCycles);
+                }
                 else
-                    eggCycles -= 1;
-
-                SetMonData(&gPlayerParty[i], MON_DATA_FRIENDSHIP, &eggCycles);
-            }
-            else
-            {
-                gSpecialVar_0x8004 = i;
-                return TRUE;
+                {
+                    gSpecialVar_0x8004 = i;
+                    return TRUE;
+                }
             }
         }
     }
@@ -2970,12 +2988,35 @@ static bool8 TryProduceOrHatchEgg(struct DayCare *daycare)
 
 bool8 ShouldEggHatch(void)
 {
-    // Iterate all ranch slots for step counting and egg production
     u8 savedSlot = gRanchActiveSlot;
+
     for (u8 s = 0; s < RANCH_SLOT_COUNT; s++)
     {
+        struct DayCare *daycare = &gSaveBlock1Ptr->ranchSlots[s];
+        u32 currentMinute = GetFakeRtcTotalMinutes();
+        u32 elapsed = 0;
+
+        // Detect uninitialized or corrupted lastEggCheckMinute.
+        // This handles: new saves (0), legacy saves (struct layout shift),
+        // and any case where the stored value is wildly inconsistent.
+        if (daycare->lastEggCheckMinute == 0
+         || currentMinute < daycare->lastEggCheckMinute
+         || (currentMinute - daycare->lastEggCheckMinute) > 1440)
+        {
+            daycare->lastEggCheckMinute = currentMinute;
+            daycare->minuteAccumulator = 0; // Clear stale accumulator data
+            continue;
+        }
+
+        // Calculate elapsed minutes since last check
+        elapsed = currentMinute - daycare->lastEggCheckMinute;
+        daycare->lastEggCheckMinute = currentMinute;
+
+        if (elapsed == 0)
+            continue;
+
         gRanchActiveSlot = s;
-        if (TryProduceOrHatchEgg(&gSaveBlock1Ptr->ranchSlots[s]))
+        if (TryProduceOrHatchEggTimed(daycare, elapsed))
         {
             gRanchActiveSlot = savedSlot;
             return TRUE;
@@ -2983,6 +3024,25 @@ bool8 ShouldEggHatch(void)
     }
     gRanchActiveSlot = savedSlot;
     return FALSE;
+}
+
+// Called when sleeping to bulk-apply elapsed fakeRTC minutes toward egg production.
+// This should be called AFTER the fakeRTC has been advanced by the sleep.
+void Daycare_ApplyElapsedTime(u32 elapsedMinutes)
+{
+    u8 savedSlot = gRanchActiveSlot;
+
+    for (u8 s = 0; s < RANCH_SLOT_COUNT; s++)
+    {
+        struct DayCare *daycare = &gSaveBlock1Ptr->ranchSlots[s];
+        gRanchActiveSlot = s;
+
+        TryProduceOrHatchEggTimed(daycare, elapsedMinutes);
+
+        // Sync the last check time so ShouldEggHatch doesn't double-count
+        daycare->lastEggCheckMinute = GetFakeRtcTotalMinutes();
+    }
+    gRanchActiveSlot = savedSlot;
 }
 
 static bool8 IsEggPending(struct DayCare *daycare)

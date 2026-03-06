@@ -46,5 +46,6 @@ void RanchCollectAllEggs(void);
 void RanchGetAssistantInfo(void);
 void RanchStoreAssistant(void);
 void RanchRemoveAssistant(void);
+void Daycare_ApplyElapsedTime(u32 elapsedMinutes);
 
 #endif // GUARD_DAYCARE_H
