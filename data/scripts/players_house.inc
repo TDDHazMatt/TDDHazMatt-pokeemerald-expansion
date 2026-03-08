@@ -5,7 +5,7 @@ PlayersHouse_2F_EventScript_BlockStairsUntilClockIsSet::
 @ Auto-set the clock to 6:00 AM on first entry to 2F, skipping the manual clock UI
 PlayersHouse_2F_EventScript_AutoSetClock::
 	lockall
-	initclock 6, 0
+	initclock 0, 0
 	setflag FLAG_SYS_CLOCK_SET
 	delay 30
 	setvar VAR_LITTLEROOT_INTRO_STATE, 6
