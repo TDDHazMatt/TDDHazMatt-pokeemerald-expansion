@@ -906,15 +906,17 @@ LittlerootTown_EventScript_GiveRunningShoes::
 
 LittlerootTown_Text_OurNewHomeLetsGoInside:
 	.string "MOM: {PLAYER}, we're here, honey!\p"
-	.string "It must be tiring riding with our things\n"
-	.string "in the moving truck.\p"
-	.string "Well, this is LITTLEROOT TOWN.\p"
-	.string "How do you like it?\n"
-	.string "This is our new home!\p"
-	.string "It has a quaint feel, but it seems to be\n"
-	.string "an easy place to live, don't you think?\p"
+	.string "It must be tiring riding with our\n"
+	.string "things in the moving truck.\p"
+	.string "Well, this is LITTLEROOT TOWN…\n"
+	.string "and that's our new home!\p"
+	.string "We also purchased LITTLEROOT RANCH\n"
+	.string "just south of town.\p"
+	.string "It's been abandoned for years, but\n"
+	.string "I know that with your help we can\l"
+	.string "bring it back to life!\p"
 	.string "And, you get your own room, {PLAYER}!\n"
-	.string "Let's go inside.$"
+	.string "Let's go inside first.$"
 
 LittlerootTown_Text_WaitPlayer:
 	.string "MOM: Wait, {PLAYER}!$"

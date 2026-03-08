@@ -56,9 +56,9 @@
 #define FLAG_RANCH_BERRY_FIELDS_PURCHASED  0x28 // Set when Berry Fields upgrade is purchased
 #define FLAG_RANCH_CENTER_PURCHASED        0x29 // Set when Ranch Center upgrade is purchased
 #define FLAG_RANCH_EAST_PURCHASED          0x2A // Set when Ranch East upgrade is purchased
-#define FLAG_UNUSED_0x02B    0x2B // Unused Flag
-#define FLAG_UNUSED_0x02C    0x2C // Unused Flag
-#define FLAG_UNUSED_0x02D    0x2D // Unused Flag
+#define FLAG_RANCH_TOUR_COMPLETED          0x2B // Set when player completes the ranch tour
+#define FLAG_HIDE_RANCH_ENTRANCE_TOUR_GUIDE 0x2C // Hides tour guide in Ranch Entrance after overview
+#define FLAG_HIDE_MGMT_CENTER_TOUR_GUIDE 0x2D // Hides tour guide in Management Center before overview
 #define FLAG_UNUSED_0x02E    0x2E // Unused Flag
 #define FLAG_UNUSED_0x02F    0x2F // Unused Flag
 #define FLAG_UNUSED_0x030    0x30 // Unused Flag
