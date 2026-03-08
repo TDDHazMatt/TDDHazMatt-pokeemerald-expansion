@@ -1059,11 +1059,7 @@ static const struct {
 // When a mutation roll succeeds (1 in P_BREEDING_MUTATION_CHANCE), the egg species
 // is looked up here using both parents' base egg species.
 // If a match is found, the egg becomes 'mutatedSpecies' instead.
-static const struct {
-    u16 motherBaseSpecies;   // Base egg species of the mother
-    u16 fatherBaseSpecies;   // Base egg species of the father
-    u16 mutatedSpecies;      // The mutated offspring species
-} sBreedingMutationTable[] =
+static const struct BreedingMutationEntry sBreedingMutationTable[] =
 {
     // Mother,              Father,              Mutated Offspring
     // --- #1 TREECKO (Monster/Dragon) as Mother ---
@@ -2733,6 +2729,17 @@ static u16 TryApplyBreedingMutation(u16 species, struct DayCare *daycare, u8 *pa
     return species;
 }
 #endif // P_BREEDING_MUTATIONS
+
+const struct BreedingMutationEntry *GetBreedingMutationTable(u32 *count)
+{
+#if P_BREEDING_MUTATIONS == TRUE
+    *count = ARRAY_COUNT(sBreedingMutationTable);
+    return sBreedingMutationTable;
+#else
+    *count = 0;
+    return NULL;
+#endif
+}
 
 static void GiveMoveIfItem(struct Pokemon *mon, struct DayCare *daycare)
 {

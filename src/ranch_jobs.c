@@ -9,46 +9,128 @@
 #include "money.h"
 #include "rtc.h"
 #include "move.h"
+#include "pokedex.h"
+#include "daycare.h"
 #include "constants/species.h"
 #include "constants/moves.h"
 #include "constants/characters.h"
+#include "constants/pokedex.h"
 
 // ──────────────────────────────────────────────
-// Species pools & per-species move requirements
-// (Routes 101-103, moves are real level-up moves)
+// Fallback pools (route 101-103 species)
+// Used when player has seen fewer than 7 species
 // ──────────────────────────────────────────────
 
-struct SpeciesWithMoves {
-    u16 species;
-    u16 moves[4]; // learnable level-up moves (MOVE_NONE padded)
-};
-
-// Easy pool: common species, no move reqs used
-static const u16 sEasySpecies[] = {
+static const u16 sFallbackSpecies[] = {
     SPECIES_ZIGZAGOON,
     SPECIES_POOCHYENA,
     SPECIES_WURMPLE,
     SPECIES_MAGIKARP,
+    SPECIES_LOTAD,
+    SPECIES_SEEDOT,
+    SPECIES_WINGULL,
+    SPECIES_MARILL,
+    SPECIES_GOLDEEN,
+    SPECIES_RALTS,
+    SPECIES_CORPHISH,
 };
 
-// Medium pool: species + valid early moves
-static const struct SpeciesWithMoves sMediumSpecies[] = {
-    { SPECIES_LOTAD,   { MOVE_ABSORB,     MOVE_BUBBLE,     MOVE_GROWL,      MOVE_NONE } },
-    { SPECIES_SEEDOT,  { MOVE_HARDEN,     MOVE_GROWTH,     MOVE_BIDE,       MOVE_NONE } },
-    { SPECIES_WINGULL, { MOVE_WATER_GUN,  MOVE_GROWL,      MOVE_SUPERSONIC, MOVE_NONE } },
-    { SPECIES_MARILL,  { MOVE_WATER_GUN,  MOVE_ROLLOUT,    MOVE_TAIL_WHIP,  MOVE_NONE } },
-    { SPECIES_GOLDEEN, { MOVE_PECK,       MOVE_TAIL_WHIP,  MOVE_SUPERSONIC, MOVE_NONE } },
-};
+#define FALLBACK_SPECIES_COUNT ARRAY_COUNT(sFallbackSpecies)
+#define MIN_SEEN_FOR_DYNAMIC 7
+#define MAX_POOL_SIZE 1024
 
-// Hard pool: rarer species + valid moves
-static const struct SpeciesWithMoves sHardSpecies[] = {
-    { SPECIES_RALTS,    { MOVE_CONFUSION,  MOVE_DOUBLE_TEAM, MOVE_GROWL,     MOVE_NONE } },
-    { SPECIES_CORPHISH, { MOVE_BUBBLE,     MOVE_HARDEN,      MOVE_VICE_GRIP, MOVE_LEER } },
-};
+// ──────────────────────────────────────────────
+// Dynamic pool building
+// ──────────────────────────────────────────────
 
-#define EASY_SPECIES_COUNT   ARRAY_COUNT(sEasySpecies)
-#define MEDIUM_SPECIES_COUNT ARRAY_COUNT(sMediumSpecies)
-#define HARD_SPECIES_COUNT   ARRAY_COUNT(sHardSpecies)
+// Build the pool of all seen species. Returns count.
+static u32 BuildSeenSpeciesPool(u16 *buf, u32 maxCount)
+{
+    u32 count = 0;
+    u32 i;
+
+    for (i = 1; i <= NATIONAL_DEX_COUNT && count < maxCount; i++)
+    {
+        if (GetSetPokedexFlag(i, FLAG_GET_SEEN))
+        {
+            u16 species = NationalPokedexNumToSpecies(i);
+            if (species != SPECIES_NONE)
+            {
+                buf[count++] = species;
+            }
+        }
+    }
+    return count;
+}
+
+// Check if a species is already in a buffer
+static bool8 SpeciesInPool(const u16 *pool, u32 poolCount, u16 species)
+{
+    u32 i;
+    for (i = 0; i < poolCount; i++)
+    {
+        if (pool[i] == species)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// Build the pool of mutation-only species (species obtainable via mutation
+// of seen pokemon, but filtered to only include genuinely new species).
+// Returns count of mutation-only species added.
+static u32 BuildMutationPool(u16 *buf, u32 maxCount, const u16 *seenPool, u32 seenCount)
+{
+    u32 mutCount = 0;
+    u32 tableSize;
+    const struct BreedingMutationEntry *table = GetBreedingMutationTable(&tableSize);
+    u32 i;
+
+    if (table == NULL || tableSize == 0)
+        return 0;
+
+    // Build a shuffled index array (Fisher-Yates) to avoid bias
+    // Use a stack-local index array — tableSize can be large, but
+    // we'll iterate and only use random selection from the table.
+    // Since we can't stack-allocate tableSize entries (could be >1000),
+    // we use a randomized start offset and stride approach instead.
+    {
+        u32 startOffset = Random() % tableSize;
+        u32 stride = 1;
+
+        // Pick a coprime stride for pseudo-random iteration order
+        // Any odd stride is coprime with even tableSize (or close to it)
+        if (tableSize > 1)
+            stride = 1 + 2 * (Random() % (tableSize / 2));
+        if (stride == 0)
+            stride = 1;
+
+        for (i = 0; i < tableSize && mutCount < maxCount; i++)
+        {
+            u32 idx = (startOffset + i * stride) % tableSize;
+            const struct BreedingMutationEntry *entry = &table[idx];
+
+            // Skip if the mutated species IS the mother (not a real mutation)
+            if (entry->mutatedSpecies == entry->motherBaseSpecies)
+                continue;
+
+            // Both parents must be seen
+            if (!GetSetPokedexFlag(SpeciesToNationalPokedexNum(entry->motherBaseSpecies), FLAG_GET_SEEN))
+                continue;
+            if (!GetSetPokedexFlag(SpeciesToNationalPokedexNum(entry->fatherBaseSpecies), FLAG_GET_SEEN))
+                continue;
+
+            // Skip if already in the seen pool or already added to mutation pool
+            if (SpeciesInPool(seenPool, seenCount, entry->mutatedSpecies))
+                continue;
+            if (SpeciesInPool(buf, mutCount, entry->mutatedSpecies))
+                continue;
+
+            buf[mutCount++] = entry->mutatedSpecies;
+        }
+    }
+
+    return mutCount;
+}
 
 // ──────────────────────────────────────────────
 // Internal helpers
@@ -59,25 +141,54 @@ static struct RanchJobBoard *GetJobBoard(void)
     return &gSaveBlock1Ptr->ranchJobBoard;
 }
 
-// Pick a random valid move from a SpeciesWithMoves entry
-static u16 PickRandomMove(const struct SpeciesWithMoves *entry)
+// Pool buffers in EWRAM (IWRAM is at capacity)
+static EWRAM_DATA u16 sSeenPool[MAX_POOL_SIZE] = {0};
+static EWRAM_DATA u16 sMutationPool[MAX_POOL_SIZE] = {0};
+
+// Pick a random level-up move from a species' learnset
+static u16 PickRandomLevelUpMove(u16 species)
 {
-    u8 count = 0;
-    u8 i;
-    for (i = 0; i < 4; i++)
-    {
-        if (entry->moves[i] != MOVE_NONE)
-            count++;
-        else
-            break;
-    }
+    u16 moves[64]; // Generous buffer for level-up moves
+    u8 count;
+    u32 i;
+
+    count = GetLevelUpMovesBySpecies(species, moves);
     if (count == 0)
         return MOVE_NONE;
-    return entry->moves[Random() % count];
+
+    // Filter out MOVE_NONE entries and count valid moves
+    {
+        u8 validCount = 0;
+        for (i = 0; i < count; i++)
+        {
+            if (moves[i] != MOVE_NONE)
+                validCount++;
+        }
+        if (validCount == 0)
+            return MOVE_NONE;
+
+        // Pick a random valid move
+        {
+            u8 pick = Random() % validCount;
+            u8 seen = 0;
+            for (i = 0; i < count; i++)
+            {
+                if (moves[i] != MOVE_NONE)
+                {
+                    if (seen == pick)
+                        return moves[i];
+                    seen++;
+                }
+            }
+        }
+    }
+    return MOVE_NONE;
 }
 
 static void GenerateRequest(struct RanchRequest *req, u8 difficulty)
 {
+    u32 seenCount, mutCount;
+
     req->difficulty = difficulty;
     req->fulfilled = 0;
     req->declined = FALSE;
@@ -85,19 +196,63 @@ static void GenerateRequest(struct RanchRequest *req, u8 difficulty)
     req->minLevel = 0;
     req->moveRequired = MOVE_NONE;
 
+    // Build dynamic pools
+    seenCount = BuildSeenSpeciesPool(sSeenPool, MAX_POOL_SIZE);
+    mutCount = BuildMutationPool(sMutationPool, MAX_POOL_SIZE, sSeenPool, seenCount);
+
+    // Fallback: if player has seen fewer than MIN_SEEN_FOR_DYNAMIC species,
+    // use the hardcoded route 101-103 fallback pool for all slots
+    if (seenCount < MIN_SEEN_FOR_DYNAMIC)
+    {
+        u32 idx = Random() % FALLBACK_SPECIES_COUNT;
+        req->species = sFallbackSpecies[idx];
+
+        switch (difficulty)
+        {
+        case 1: // Easy
+        default:
+            req->quantity = 1;
+            req->reward = 500 + (Random() % 6) * 100; // ¥500-1000
+            break;
+        case 2: // Medium
+            req->quantity = 1 + (Random() % 2); // 1-2
+            req->reward = 1000 + (Random() % 11) * 100; // ¥1000-2000
+            if (Random() % 2)
+                req->gender = (Random() % 2) ? MON_MALE : MON_FEMALE;
+            if (Random() % 2)
+                req->minLevel = 5 + (Random() % 6);
+            break;
+        case 3: // Hard — still from fallback pool since not enough seen for mutations
+            req->quantity = 1 + (Random() % 2);
+            req->reward = 2000 + (Random() % 21) * 100; // ¥2000-4000
+            req->gender = (Random() % 2) ? MON_MALE : MON_FEMALE;
+            req->minLevel = 10 + (Random() % 6);
+            if (Random() % 2)
+                req->moveRequired = PickRandomLevelUpMove(req->species);
+            break;
+        }
+        return;
+    }
+
+    // Dynamic pool mode
     switch (difficulty)
     {
-    case 1: // Easy — common species, qty 1, no requirements
+    case 1: // Easy — open pool (seen + mutations), qty 1, no extra requirements
     default:
-        req->species = sEasySpecies[Random() % EASY_SPECIES_COUNT];
+    {
+        u32 totalPool = seenCount + mutCount;
+        u32 idx = Random() % totalPool;
+        req->species = (idx < seenCount) ? sSeenPool[idx] : sMutationPool[idx - seenCount];
         req->quantity = 1;
         req->reward = 500 + (Random() % 6) * 100; // ¥500-1000
         break;
+    }
 
-    case 2: // Medium — less common, qty 1-2, gender OR level 5-10
+    case 2: // Medium — open pool, qty 1-2, gender OR level requirement
     {
-        u32 idx = Random() % MEDIUM_SPECIES_COUNT;
-        req->species = sMediumSpecies[idx].species;
+        u32 totalPool = seenCount + mutCount;
+        u32 idx = Random() % totalPool;
+        req->species = (idx < seenCount) ? sSeenPool[idx] : sMutationPool[idx - seenCount];
         req->quantity = 1 + (Random() % 2); // 1-2
         req->reward = 1000 + (Random() % 11) * 100; // ¥1000-2000
 
@@ -110,10 +265,20 @@ static void GenerateRequest(struct RanchRequest *req, u8 difficulty)
         break;
     }
 
-    case 3: // Hard — rare, qty 1-2, gender + level 10-15 + maybe move
+    case 3: // Hard — mutation-only pool, gender + level + maybe move
     {
-        u32 idx = Random() % HARD_SPECIES_COUNT;
-        req->species = sHardSpecies[idx].species;
+        if (mutCount > 0)
+        {
+            // Pick from mutation-only pool
+            req->species = sMutationPool[Random() % mutCount];
+        }
+        else
+        {
+            // No mutations available, fall back to combined pool
+            u32 totalPool = seenCount + mutCount;
+            u32 idx = Random() % totalPool;
+            req->species = (idx < seenCount) ? sSeenPool[idx] : sMutationPool[idx - seenCount];
+        }
         req->quantity = 1 + (Random() % 2); // 1-2
         req->reward = 2000 + (Random() % 21) * 100; // ¥2000-4000
 
@@ -124,7 +289,7 @@ static void GenerateRequest(struct RanchRequest *req, u8 difficulty)
 
         // 50% chance move requirement (species-specific)
         if (Random() % 2)
-            req->moveRequired = PickRandomMove(&sHardSpecies[idx]);
+            req->moveRequired = PickRandomLevelUpMove(req->species);
         break;
     }
     }

@@ -3,6 +3,12 @@
 
 #include "constants/daycare.h"
 
+struct BreedingMutationEntry {
+    u16 motherBaseSpecies;
+    u16 fatherBaseSpecies;
+    u16 mutatedSpecies;
+};
+
 struct RecordMixingDaycareMail
 {
     struct DaycareMail mail[DAYCARE_MON_COUNT];
@@ -47,5 +53,8 @@ void RanchGetAssistantInfo(void);
 void RanchStoreAssistant(void);
 void RanchRemoveAssistant(void);
 void Daycare_ApplyElapsedTime(u32 elapsedMinutes);
+
+// Breeding mutation table accessor (used by ranch_jobs.c)
+const struct BreedingMutationEntry *GetBreedingMutationTable(u32 *count);
 
 #endif // GUARD_DAYCARE_H

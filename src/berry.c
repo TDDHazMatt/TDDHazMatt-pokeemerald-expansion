@@ -20,7 +20,7 @@ static u8 BerryTreeGetNumStagesWatered(struct BerryTree *tree);
 static u8 GetNumStagesWateredByBerryTreeId(u8 id);
 static u8 CalcBerryYieldInternal(u16 max, u16 min, u8 water);
 static u8 CalcBerryYield(struct BerryTree *tree);
-static u32 GetBerryTreeAge(u8 id, u8 stage);
+static u32 GetBerryTreeAge(u8 berry, u8 stage);
 static u8 GetBerryCountByBerryTreeId(u8 id);
 static u16 GetStageDurationByBerryType(u8);
 static u8 GetDrainRateByBerryType(u8);
@@ -1964,11 +1964,15 @@ void PlantBerryTree(u8 id, u8 berry, u8 stage, bool8 allowGrowth)
     if (OW_BERRY_ALWAYS_WATERABLE)
     {
         // We simulate a tree having grown without water
-        u32 berryTreeAge = GetBerryTreeAge(id, stage);
-        if (GetBerryInfo(berry)->maxYield - berryTreeAge * GetBerryInfo(berry)->maxYield / 5 < GetBerryInfo(berry)->minYield)
-            tree->berryYield = GetBerryInfo(berry)->minYield;
+        u32 berryTreeAge = GetBerryTreeAge(berry, stage);
+        u8 maxYield = GetBerryInfo(berry)->maxYield;
+        u8 minYield = GetBerryInfo(berry)->minYield;
+        u32 reduction = berryTreeAge * maxYield / 5;
+
+        if (reduction >= maxYield || maxYield - reduction < minYield)
+            tree->berryYield = minYield;
         else
-            tree->berryYield = GetBerryInfo(berry)->maxYield - berryTreeAge * GetBerryInfo(berry)->maxYield / 5;
+            tree->berryYield = maxYield - reduction;
     }
     else if (stage == BERRY_STAGE_BERRIES)
     {
@@ -2102,7 +2106,7 @@ static u8 CalcBerryYield(struct BerryTree *tree)
     return result;
 }
 
-static u32 GetBerryTreeAge(u8 id, u8 stage)
+static u32 GetBerryTreeAge(u8 berry, u8 stage)
 {
     if (stage == BERRY_STAGE_TRUNK)
         stage = 5;
@@ -2110,7 +2114,7 @@ static u32 GetBerryTreeAge(u8 id, u8 stage)
         stage = 6;
     else if (stage > 0)
         stage -= 1;
-    return GetBerryInfo(id)->growthDuration * stage / (OW_BERRY_SIX_STAGES ? 6 : 4);
+    return GetBerryInfo(berry)->growthDuration * stage / (OW_BERRY_SIX_STAGES ? 6 : 4);
 }
 
 static u8 GetBerryCountByBerryTreeId(u8 id)
