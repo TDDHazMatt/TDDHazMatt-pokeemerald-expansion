@@ -70,6 +70,7 @@ enum
     STATS_SCREEN,
     EVO_SCREEN,
     FORMS_SCREEN,
+    BREED_SCREEN,
     AREA_SCREEN,
     CRY_SCREEN,
     SIZE_SCREEN,
@@ -223,12 +224,20 @@ static const u8 sText_EVO_RECOIL_DAMAGE_FEMALE[] = _("{LV}{UP_ARROW} with {STR_V
 static const u8 sText_EVO_DEFEAT_THREE_WITH_ITEM[] = _("{LV}{UP_ARROW} defeating 3 {STR_VAR_3} holding {STR_VAR_2}");
 static const u8 sText_EVO_NONE[] = _("{STR_VAR_1} has no evolution.");
 
-static const u8 sText_FORMS_Buttons_PE[] = _("{A_BUTTON}FORM MODE  {START_BUTTON}EVOs");
-static const u8 sText_FORMS_Buttons_Decapped_PE[] = _("{START_BUTTON}Evos");
-static const u8 sText_FORMS_Buttons_Submenu_PE[] = _("{DPAD_NONE}FORMs {A_BUTTON}CHECK {START_BUTTON}EVOs");
-static const u8 sText_FORMS_Buttons_Submenu_Decapped_PE[] = _("{START_BUTTON}Evos");
+static const u8 sText_FORMS_Buttons_PE[] = _("{A_BUTTON}FORM MODE  {START_BUTTON}BREED");
+static const u8 sText_FORMS_Buttons_Decapped_PE[] = _("{START_BUTTON}Breed");
+static const u8 sText_FORMS_Buttons_Submenu_PE[] = _("{DPAD_NONE}FORMs {A_BUTTON}CHECK {START_BUTTON}BREED");
+static const u8 sText_FORMS_Buttons_Submenu_Decapped_PE[] = _("{START_BUTTON}Breed");
 static const u8 sText_FORMS_NONE[] = _("{STR_VAR_1} has no alternate forms.");
-static const u8 sText_PlusSymbol[] = _("+");
+static const u8 sText_PlusSymbol[] = _("+ ");
+
+// Breed screen strings
+static const u8 sText_BREED_Buttons_PE[] = _("{DPAD_UPDOWN}BREED  {A_BUTTON}CHECK  {START_BUTTON}EVOs");
+static const u8 sText_BREED_Buttons_Decapped_PE[] = _("{DPAD_UPDOWN}Breed  {A_BUTTON}Check  {START_BUTTON}Evos");
+static const u8 sText_BREED_NONE[] = _("{STR_VAR_1} has no mutations.");
+static const u8 sText_BREED_AS_MOTHER[] = _("As Mother:");
+static const u8 sText_BREED_AS_FATHER[] = _("As Father:");
+static const u8 sText_BREED_Arrow[] = _("{RIGHT_ARROW}");
 
 // static .rodata graphics
 
@@ -388,6 +397,22 @@ struct FromScreenData
     u8 arrowSpriteId;
 };
 
+#define MAX_BREED_ENTRIES 30
+struct BreedScreenData
+{
+    u8 numMotherEntries;
+    u8 numFatherEntries;
+    u8 totalEntries;
+    u16 partnerSpecies[MAX_BREED_ENTRIES];
+    u16 offspringSpecies[MAX_BREED_ENTRIES];
+    bool8 isMotherEntry[MAX_BREED_ENTRIES];
+    bool8 seen[MAX_BREED_ENTRIES];
+    u8 numSeen;
+    u8 menuPos;
+    u8 scrollOffset;
+    u8 arrowSpriteId;
+};
+
 struct PokedexView
 {
     struct PokedexListItem pokedexList[NATIONAL_DEX_COUNT + 1];
@@ -416,6 +441,7 @@ struct PokedexView
     struct PokemonStats sPokemonStats;
     struct EvoScreenData sEvoScreenData;
     struct FromScreenData sFormScreenData;
+    struct BreedScreenData sBreedScreenData;
     u16 formSpecies;
     u16 selectedMonSpriteId;
     u16 pokeBallRotationStep;
@@ -589,6 +615,12 @@ static void Task_HandleFormsScreenInput(u8 taskId);
 static void PrintForms(u8 taskId, u16 species);
 static void Task_SwitchScreensFromFormsScreen(u8 taskId);
 static void Task_ExitFormsScreen(u8 taskId);
+
+//Breed screen
+static void Task_LoadBreedScreen(u8 taskId);
+static void Task_HandleBreedScreenInput(u8 taskId);
+static void Task_SwitchScreensFromBreedScreen(u8 taskId);
+static void Task_ExitBreedScreen(u8 taskId);
 
 //Physical/Special/Status category icon
 static u8 ShowCategoryIcon(enum DamageCategory category);
@@ -4705,6 +4737,10 @@ static void LoadTilesetTilemapHGSS(u8 page)
         DecompressAndLoadBgGfxUsingHeap(3, sPokedexPlusHGSS_Menu_2_Gfx, 0x2000, 0, 0);
         CopyToBgTilemapBuffer(3, sPokedexPlusHGSS_ScreenForms_Tilemap, 0, 0);
         break;
+    case BREED_SCREEN:
+        DecompressAndLoadBgGfxUsingHeap(3, sPokedexPlusHGSS_Menu_2_Gfx, 0x2000, 0, 0);
+        CopyToBgTilemapBuffer(3, sPokedexPlusHGSS_ScreenEvolution_Tilemap_PE, 0, 0);
+        break;
     case CRY_SCREEN:
         DecompressAndLoadBgGfxUsingHeap(3, sPokedexPlusHGSS_Menu_3_Gfx, 0x2000, 0, 0);
         CopyToBgTilemapBuffer(3, sPokedexPlusHGSS_ScreenCry_Tilemap, 0, 0);
@@ -5991,6 +6027,13 @@ static void EvoFormsPage_PrintNavigationButtons(void)
                     AddTextPrinterParameterized3(WIN_NAVIGATION_BUTTONS, 0, x, y, sStatsPageNavigationTextColor, 0, sText_FORMS_Buttons_Decapped_PE);
             }
         }
+        else if (sPokedexView->selectedScreen == BREED_SCREEN)
+        {
+            if (!HGSS_DECAPPED)
+                AddTextPrinterParameterized3(WIN_NAVIGATION_BUTTONS, 0, x+9, y, sStatsPageNavigationTextColor, 0, sText_BREED_Buttons_PE);
+            else
+                AddTextPrinterParameterized3(WIN_NAVIGATION_BUTTONS, 0, x+9, y, sStatsPageNavigationTextColor, 0, sText_BREED_Buttons_Decapped_PE);
+        }
 
     PutWindowTilemap(WIN_NAVIGATION_BUTTONS);
     CopyWindowToVram(WIN_NAVIGATION_BUTTONS, COPYWIN_FULL);
@@ -7062,9 +7105,9 @@ static void Task_HandleFormsScreenInput(u8 taskId)
 
         if (JOY_NEW(START_BUTTON))
         {
-            sPokedexView->selectedScreen = EVO_SCREEN;
+            sPokedexView->selectedScreen = BREED_SCREEN;
             BeginNormalPaletteFade(0xFFFFFFEB, 0, 0, 0x10, RGB_BLACK);
-            sPokedexView->screenSwitchState = 1;
+            sPokedexView->screenSwitchState = 2;
             gTasks[taskId].func = Task_SwitchScreensFromFormsScreen;
             PlaySE(SE_PIN);
         }
@@ -7210,6 +7253,9 @@ static void Task_SwitchScreensFromFormsScreen(u8 taskId)
         case 1:
             gTasks[taskId].func = Task_LoadEvolutionScreen;
             break;
+        case 2:
+            gTasks[taskId].func = Task_LoadBreedScreen;
+            break;
         default:
             gTasks[taskId].func = Task_LoadInfoScreen;
             break;
@@ -7229,6 +7275,567 @@ static void Task_ExitFormsScreen(u8 taskId)
             FreeAndDestroyMonIconSprite(&gSprites[gTasks[taskId].data[4+i]]); //Destroy pokemon icon sprite
         }
         FreeAndDestroyMonPicSprite(gTasks[taskId].tMonSpriteId);
+
+        FreeInfoScreenWindowAndBgBuffers();
+        DestroyTask(taskId);
+    }
+}
+
+#undef tMonSpriteId
+
+//************************************
+//*                                  *
+//*        Breed screen              *
+//*                                  *
+//************************************
+#define tMonSpriteId data[4]
+
+static void ResetBreedScreenDataStruct(void)
+{
+    u8 i;
+    sPokedexView->sBreedScreenData.numMotherEntries = 0;
+    sPokedexView->sBreedScreenData.numFatherEntries = 0;
+    sPokedexView->sBreedScreenData.totalEntries = 0;
+    sPokedexView->sBreedScreenData.numSeen = 0;
+    sPokedexView->sBreedScreenData.menuPos = 0;
+    sPokedexView->sBreedScreenData.scrollOffset = 0;
+    for (i = 0; i < MAX_BREED_ENTRIES; i++)
+    {
+        sPokedexView->sBreedScreenData.partnerSpecies[i] = SPECIES_NONE;
+        sPokedexView->sBreedScreenData.offspringSpecies[i] = SPECIES_NONE;
+        sPokedexView->sBreedScreenData.isMotherEntry[i] = FALSE;
+        sPokedexView->sBreedScreenData.seen[i] = FALSE;
+    }
+}
+
+static void PopulateBreedScreenData(u16 species)
+{
+    u32 tableSize;
+    u32 i;
+    u16 baseSpecies = GET_BASE_SPECIES_ID(species);
+    const struct BreedingMutationEntry *table = GetBreedingMutationTable(&tableSize);
+    u8 motherIdx = 0;
+    u8 fatherIdx = 0;
+
+    // First pass: mother entries (current species is mother, partner is father)
+    // Filter out identity entries (where mutated == current species base)
+    for (i = 0; i < tableSize && motherIdx < MAX_BREED_ENTRIES / 2; i++)
+    {
+        if (table[i].motherBaseSpecies == baseSpecies
+         && GET_BASE_SPECIES_ID(table[i].mutatedSpecies) != baseSpecies
+         && GET_BASE_SPECIES_ID(table[i].mutatedSpecies) != GET_BASE_SPECIES_ID(table[i].fatherBaseSpecies))
+        {
+            u8 idx = sPokedexView->sBreedScreenData.totalEntries;
+            sPokedexView->sBreedScreenData.partnerSpecies[idx] = table[i].fatherBaseSpecies;
+            sPokedexView->sBreedScreenData.offspringSpecies[idx] = table[i].mutatedSpecies;
+            sPokedexView->sBreedScreenData.isMotherEntry[idx] = TRUE;
+
+            if (GetSetPokedexFlag(SpeciesToNationalPokedexNum(table[i].fatherBaseSpecies), FLAG_GET_SEEN))
+            {
+                sPokedexView->sBreedScreenData.seen[idx] = TRUE;
+                sPokedexView->sBreedScreenData.numSeen++;
+            }
+
+            sPokedexView->sBreedScreenData.totalEntries++;
+            motherIdx++;
+        }
+    }
+    sPokedexView->sBreedScreenData.numMotherEntries = motherIdx;
+
+    // Second pass: father entries (current species is father, partner is mother)
+    for (i = 0; i < tableSize && fatherIdx < MAX_BREED_ENTRIES / 2; i++)
+    {
+        if (table[i].fatherBaseSpecies == baseSpecies
+         && GET_BASE_SPECIES_ID(table[i].mutatedSpecies) != baseSpecies
+         && GET_BASE_SPECIES_ID(table[i].mutatedSpecies) != GET_BASE_SPECIES_ID(table[i].motherBaseSpecies))
+        {
+            u8 idx = sPokedexView->sBreedScreenData.totalEntries;
+            sPokedexView->sBreedScreenData.partnerSpecies[idx] = table[i].motherBaseSpecies;
+            sPokedexView->sBreedScreenData.offspringSpecies[idx] = table[i].mutatedSpecies;
+            sPokedexView->sBreedScreenData.isMotherEntry[idx] = FALSE;
+
+            if (GetSetPokedexFlag(SpeciesToNationalPokedexNum(table[i].motherBaseSpecies), FLAG_GET_SEEN))
+            {
+                sPokedexView->sBreedScreenData.seen[idx] = TRUE;
+                sPokedexView->sBreedScreenData.numSeen++;
+            }
+
+            sPokedexView->sBreedScreenData.totalEntries++;
+            fatherIdx++;
+        }
+    }
+    sPokedexView->sBreedScreenData.numFatherEntries = fatherIdx;
+}
+
+static void CreateBreedScreenIcons(u8 taskId, u8 startIdx)
+{
+    u8 i;
+    u8 total = sPokedexView->sBreedScreenData.totalEntries;
+    u8 maxIcons = 6; // 6 partners + 1 parent = 7 total in upper box
+    u8 iconCount = 0;
+    bool8 needSilhouette = FALSE;
+
+    if (total == 0)
+        return;
+
+    // Create partner icons starting from startIdx
+    for (i = 0; i < maxIcons && i < total; i++)
+    {
+        u8 idx = (startIdx + i) % total; // Wrap around
+        u16 partner = sPokedexView->sBreedScreenData.partnerSpecies[idx];
+        u32 personality = GetPokedexMonPersonality(partner);
+        bool8 seen = GetSetPokedexFlag(SpeciesToNationalPokedexNum(partner), FLAG_GET_SEEN);
+
+        LoadMonIconPalettePersonality(partner, personality);
+        gTasks[taskId].data[5 + iconCount] = CreateMonIcon(partner, SpriteCB_MonIcon, 50 + 32 * iconCount, 31, 4, personality);
+        gSprites[gTasks[taskId].data[5 + iconCount]].oam.priority = 0;
+
+        if (!seen)
+            needSilhouette = TRUE;
+
+        iconCount++;
+    }
+    gTasks[taskId].data[3] = iconCount;
+
+    // Apply silhouettes: use a dedicated OBJ palette slot filled with black
+    if (needSilhouette)
+    {
+        u8 silhouettePalSlot = 15;
+        u8 j;
+
+        for (j = 0; j < 16; j++)
+            gPlttBufferUnfaded[OBJ_PLTT_OFFSET + silhouettePalSlot * 16 + j] = RGB_BLACK;
+
+        for (i = 0; i < iconCount; i++)
+        {
+            u8 idx = (startIdx + i) % total;
+            u16 partner = sPokedexView->sBreedScreenData.partnerSpecies[idx];
+            bool8 seen = GetSetPokedexFlag(SpeciesToNationalPokedexNum(partner), FLAG_GET_SEEN);
+            if (!seen)
+                gSprites[gTasks[taskId].data[5 + i]].oam.paletteNum = silhouettePalSlot;
+        }
+    }
+}
+
+// Destroy old partner icons and recreate starting from menuPos
+static void UpdateBreedScreenIcons(u8 taskId)
+{
+    u8 i;
+    u8 oldCount = gTasks[taskId].data[3];
+    u16 mainSpecies = NationalPokedexNumToSpeciesHGSS(sPokedexListItem->dexNum);
+    u32 mainPersonality = GetPokedexMonPersonality(mainSpecies);
+
+    // Destroy existing partner icon sprites
+    for (i = 0; i < oldCount; i++)
+        FreeAndDestroyMonIconSprite(&gSprites[gTasks[taskId].data[5 + i]]);
+
+    // Free all icon palettes and reload main species palette
+    FreeMonIconPalettes();
+    LoadMonIconPalettePersonality(mainSpecies, mainPersonality);
+
+    // Recreate partner icons starting from current menuPos
+    CreateBreedScreenIcons(taskId, sPokedexView->sBreedScreenData.menuPos);
+}
+
+static void PrintBreedScreenList(u8 taskId)
+{
+    u8 i;
+    u8 base_x = 21;       // Indented to leave room for arrow sprite on left
+    u8 base_y = 51;       // Lower box area (same as EVO screen text)
+    u8 base_y_offset = 9; // Line spacing (same as EVO screen)
+    u8 maxVisible = 8;
+    u8 scrollOffset = sPokedexView->sBreedScreenData.scrollOffset;
+    u8 motherCount = sPokedexView->sBreedScreenData.numMotherEntries;
+
+    FillWindowPixelBuffer(WIN_INFO, PIXEL_FILL(0));
+
+    if (sPokedexView->sBreedScreenData.totalEntries == 0)
+    {
+        StringCopy(gStringVar1, GetSpeciesName(NationalPokedexNumToSpeciesHGSS(sPokedexListItem->dexNum)));
+        StringExpandPlaceholders(gStringVar4, sText_BREED_NONE);
+        PrintInfoScreenTextSmall(gStringVar4, FONT_SMALL, base_x - 7, base_y + base_y_offset);
+        PutWindowTilemap(WIN_INFO);
+        CopyWindowToVram(WIN_INFO, COPYWIN_FULL);
+        return;
+    }
+
+    {
+        u8 virtualLine = 0;
+        u8 drawnLines = 0;
+        u8 entryIdx;
+
+        // Mother header + entries
+        if (motherCount > 0)
+        {
+            if (virtualLine >= scrollOffset && drawnLines < maxVisible)
+            {
+                PrintInfoScreenTextSmall(sText_BREED_AS_MOTHER, FONT_SMALL, base_x - 7, base_y + base_y_offset * drawnLines);
+                drawnLines++;
+            }
+            virtualLine++;
+
+            for (i = 0; i < motherCount && drawnLines < maxVisible; i++)
+            {
+                if (virtualLine >= scrollOffset)
+                {
+                    u16 partner = sPokedexView->sBreedScreenData.partnerSpecies[i];
+                    u16 offspring = sPokedexView->sBreedScreenData.offspringSpecies[i];
+                    bool8 partnerSeen = GetSetPokedexFlag(SpeciesToNationalPokedexNum(partner), FLAG_GET_SEEN);
+                    bool8 offspringSeen = GetSetPokedexFlag(SpeciesToNationalPokedexNum(offspring), FLAG_GET_SEEN);
+
+                    CreateCaughtBallEvolutionScreen(partner, base_x - 9, base_y + base_y_offset * drawnLines, 0);
+
+                    if (partnerSeen)
+                        StringCopy(gStringVar3, GetSpeciesName(partner));
+                    else
+                        StringCopy(gStringVar3, gText_ThreeQuestionMarks);
+                    PrintInfoScreenTextSmall(gStringVar3, FONT_SMALL, base_x, base_y + base_y_offset * drawnLines);
+
+                    PrintInfoScreenTextSmall(sText_BREED_Arrow, FONT_SMALL, base_x + 60, base_y + base_y_offset * drawnLines);
+
+                    if (offspringSeen)
+                        StringCopy(gStringVar3, GetSpeciesName(offspring));
+                    else
+                        StringCopy(gStringVar3, gText_ThreeQuestionMarks);
+                    PrintInfoScreenTextSmall(gStringVar3, FONT_SMALL, base_x + 70, base_y + base_y_offset * drawnLines);
+
+                    drawnLines++;
+                }
+                virtualLine++;
+            }
+        }
+
+        // Father header + entries
+        entryIdx = motherCount;
+        if (sPokedexView->sBreedScreenData.numFatherEntries > 0)
+        {
+            if (virtualLine >= scrollOffset && drawnLines < maxVisible)
+            {
+                PrintInfoScreenTextSmall(sText_BREED_AS_FATHER, FONT_SMALL, base_x - 7, base_y + base_y_offset * drawnLines);
+                drawnLines++;
+            }
+            virtualLine++;
+
+            for (i = 0; i < sPokedexView->sBreedScreenData.numFatherEntries && drawnLines < maxVisible; i++)
+            {
+                if (virtualLine >= scrollOffset)
+                {
+                    u8 idx = entryIdx + i;
+                    u16 partner = sPokedexView->sBreedScreenData.partnerSpecies[idx];
+                    u16 offspring = sPokedexView->sBreedScreenData.offspringSpecies[idx];
+                    bool8 partnerSeen = GetSetPokedexFlag(SpeciesToNationalPokedexNum(partner), FLAG_GET_SEEN);
+                    bool8 offspringSeen = GetSetPokedexFlag(SpeciesToNationalPokedexNum(offspring), FLAG_GET_SEEN);
+
+                    CreateCaughtBallEvolutionScreen(partner, base_x - 9, base_y + base_y_offset * drawnLines, 0);
+
+                    if (partnerSeen)
+                        StringCopy(gStringVar3, GetSpeciesName(partner));
+                    else
+                        StringCopy(gStringVar3, gText_ThreeQuestionMarks);
+                    PrintInfoScreenTextSmall(gStringVar3, FONT_SMALL, base_x, base_y + base_y_offset * drawnLines);
+
+                    PrintInfoScreenTextSmall(sText_BREED_Arrow, FONT_SMALL, base_x + 60, base_y + base_y_offset * drawnLines);
+
+                    if (offspringSeen)
+                        StringCopy(gStringVar3, GetSpeciesName(offspring));
+                    else
+                        StringCopy(gStringVar3, gText_ThreeQuestionMarks);
+                    PrintInfoScreenTextSmall(gStringVar3, FONT_SMALL, base_x + 70, base_y + base_y_offset * drawnLines);
+
+                    drawnLines++;
+                }
+                virtualLine++;
+            }
+        }
+    }
+
+    PutWindowTilemap(WIN_INFO);
+    CopyWindowToVram(WIN_INFO, COPYWIN_FULL);
+}
+
+static void Task_LoadBreedScreen(u8 taskId)
+{
+    switch (gMain.state)
+    {
+    case 0:
+    default:
+        if (!gPaletteFade.active)
+        {
+            u16 r2;
+
+            sPokedexView->currentPage = BREED_SCREEN;
+            gPokedexVBlankCB = gMain.vblankCallback;
+            SetVBlankCallback(NULL);
+            r2 = 0;
+            if (gTasks[taskId].data[1] != 0)
+                r2 += DISPCNT_OBJ_ON;
+            if (gTasks[taskId].data[2] != 0)
+                r2 |= DISPCNT_BG1_ON;
+            ResetOtherVideoRegisters(r2);
+            gMain.state = 1;
+        }
+        break;
+    case 1:
+        LoadTilesetTilemapHGSS(BREED_SCREEN);
+        FillWindowPixelBuffer(WIN_INFO, PIXEL_FILL(0));
+        PutWindowTilemap(WIN_INFO);
+        CopyWindowToVram(WIN_INFO, COPYWIN_FULL);
+        FillWindowPixelBuffer(WIN_NAVIGATION_BUTTONS, PIXEL_FILL(0));
+        PutWindowTilemap(WIN_NAVIGATION_BUTTONS);
+        CopyWindowToVram(WIN_NAVIGATION_BUTTONS, COPYWIN_FULL);
+        CopyBgTilemapBufferToVram(1);
+        CopyBgTilemapBufferToVram(2);
+        CopyBgTilemapBufferToVram(3);
+        gMain.state++;
+        break;
+    case 2:
+        LoadScreenSelectBarMain(0xD);
+        LoadPokedexBgPalette(sPokedexView->isSearchResults);
+        gMain.state++;
+        break;
+    case 3:
+        if (gTasks[taskId].data[1] == 0)
+        {
+            //Icon
+            u32 species = NationalPokedexNumToSpeciesHGSS(sPokedexListItem->dexNum);
+            u32 personality = GetPokedexMonPersonality(species);
+            FreeMonIconPalettes(); //Free space for new pallete
+            LoadMonIconPalettePersonality(species, personality); //Loads pallete for current mon
+            gTasks[taskId].data[4] = CreateMonIcon(species, SpriteCB_MonIcon, 18, 31, 4, personality); //Create pokemon sprite
+            gSprites[gTasks[taskId].data[4]].oam.priority = 0;
+            ResetBreedScreenDataStruct();
+            PopulateBreedScreenData(species);
+            gTasks[taskId].data[3] = 0; // icon count
+        }
+        sPokedexView->selectedScreen = BREED_SCREEN;
+        gMain.state++;
+        break;
+    case 4:
+        CreateBreedScreenIcons(taskId, 0);
+        PrintBreedScreenList(taskId);
+        // Nav buttons MUST be drawn AFTER PrintBreedScreenList because WIN_INFO (32x20)
+        // overlaps WIN_NAVIGATION_BUTTONS (rows 18-19). Drawing nav buttons last ensures
+        // their tilemap entries overwrite WIN_INFO's in the overlapping area.
+        EvoFormsPage_PrintNavigationButtons();
+        LoadSpritePalette(&gSpritePalette_Arrow);
+        if (sPokedexView->sBreedScreenData.totalEntries > 0)
+        {
+            u8 base_y_arrow = 58;  // Lower box Y (51) + 7px alignment offset
+            u8 arrow_offset = 9;   // Same as text line spacing
+            u8 motherCount = sPokedexView->sBreedScreenData.numMotherEntries;
+            u8 visualRow;
+
+            sPokedexView->sBreedScreenData.menuPos = 0;
+
+            if (0 < motherCount)
+                visualRow = 1; // first mother entry, +1 for header
+            else
+                visualRow = (motherCount > 0 ? 2 : 1); // +headers
+
+            sPokedexView->sBreedScreenData.arrowSpriteId = CreateSprite(&gSpriteTemplate_Arrow, 7, base_y_arrow + arrow_offset * visualRow, 0);
+            gSprites[sPokedexView->sBreedScreenData.arrowSpriteId].animNum = 2;
+        }
+        gMain.state++;
+        break;
+    case 5:
+    {
+        u32 preservedPalettes = 0;
+
+        if (gTasks[taskId].data[2] != 0)
+            preservedPalettes = 0x14;
+        BeginNormalPaletteFade(~preservedPalettes, 0, 16, 0, RGB_BLACK);
+        SetVBlankCallback(gPokedexVBlankCB);
+        gMain.state++;
+        break;
+    }
+    case 6:
+        SetGpuReg(REG_OFFSET_BLDCNT, 0);
+        SetGpuReg(REG_OFFSET_BLDALPHA, 0);
+        SetGpuReg(REG_OFFSET_BLDY, 0);
+        SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON);
+        HideBg(0);
+        ShowBg(1);
+        ShowBg(2);
+        ShowBg(3);
+        gMain.state++;
+        break;
+    case 7:
+        if (!gPaletteFade.active)
+            gMain.state++;
+        break;
+    case 8:
+        gMain.state++;
+        break;
+    case 9:
+        sPokedexView->screenSwitchState = 0;
+        gTasks[taskId].data[0] = 0;
+        gTasks[taskId].data[1] = 0;
+        gTasks[taskId].data[2] = 1;
+        gTasks[taskId].func = Task_HandleBreedScreenInput;
+        gMain.state = 0;
+        break;
+    }
+}
+
+static void Task_HandleBreedScreenInput(u8 taskId)
+{
+    u8 total = sPokedexView->sBreedScreenData.totalEntries;
+    u8 base_y_offset = 9;  // Same as text line spacing
+    u8 base_y = 58;        // Lower box Y (51) + 7px alignment offset
+
+    // Switch to EVO screen via START
+    if (JOY_NEW(START_BUTTON))
+    {
+        sPokedexView->selectedScreen = EVO_SCREEN;
+        BeginNormalPaletteFade(0xFFFFFFEB, 0, 0, 0x10, RGB_BLACK);
+        sPokedexView->screenSwitchState = 1;
+        gTasks[taskId].func = Task_SwitchScreensFromBreedScreen;
+        PlaySE(SE_PIN);
+        return;
+    }
+
+    // Exit to overview
+    if (JOY_NEW(B_BUTTON))
+    {
+        BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB_BLACK);
+        gTasks[taskId].func = Task_ExitBreedScreen;
+        PlaySE(SE_PC_OFF);
+        return;
+    }
+
+    if (total > 0)
+    {
+        u8 pos = sPokedexView->sBreedScreenData.menuPos;
+        u8 motherCount = sPokedexView->sBreedScreenData.numMotherEntries;
+        u8 maxVisible = 8;
+        bool8 moved = FALSE;
+
+        if (JOY_NEW(DPAD_DOWN))
+        {
+            if (pos < total - 1)
+                pos++;
+            else
+                pos = 0;
+
+            sPokedexView->sBreedScreenData.menuPos = pos;
+            moved = TRUE;
+        }
+        else if (JOY_NEW(DPAD_UP))
+        {
+            if (pos > 0)
+                pos--;
+            else
+                pos = total - 1;
+
+            sPokedexView->sBreedScreenData.menuPos = pos;
+            moved = TRUE;
+        }
+
+        if (moved)
+        {
+            // Compute absolute visual row (including header lines)
+            u8 visualRow;
+            u8 oldScroll = sPokedexView->sBreedScreenData.scrollOffset;
+
+            if (pos < motherCount)
+                visualRow = pos + 1; // +1 for mother header
+            else
+                visualRow = pos + (motherCount > 0 ? 2 : 1); // +mother header + father header
+
+            // Scroll if needed
+            if (visualRow < sPokedexView->sBreedScreenData.scrollOffset)
+            {
+                sPokedexView->sBreedScreenData.scrollOffset = visualRow;
+                // If first entry in a section, show the header too
+                if ((pos == 0 && motherCount > 0) ||
+                    (pos == motherCount && sPokedexView->sBreedScreenData.numFatherEntries > 0))
+                {
+                    if (sPokedexView->sBreedScreenData.scrollOffset > 0)
+                        sPokedexView->sBreedScreenData.scrollOffset--;
+                }
+            }
+            else if (visualRow >= sPokedexView->sBreedScreenData.scrollOffset + maxVisible)
+                sPokedexView->sBreedScreenData.scrollOffset = visualRow - maxVisible + 1;
+
+            if (sPokedexView->sBreedScreenData.scrollOffset != oldScroll)
+            {
+                PrintBreedScreenList(taskId);
+                EvoFormsPage_PrintNavigationButtons();
+            }
+
+            // Update partner icon sprites to match new selection
+            UpdateBreedScreenIcons(taskId);
+
+            // Position arrow at visible row
+            {
+                u8 visibleRow = visualRow - sPokedexView->sBreedScreenData.scrollOffset;
+                gSprites[sPokedexView->sBreedScreenData.arrowSpriteId].y = base_y + base_y_offset * visibleRow;
+            }
+        }
+
+        // A button: jump to selected partner's info screen
+        if (JOY_NEW(A_BUTTON))
+        {
+            u16 partner = sPokedexView->sBreedScreenData.partnerSpecies[pos];
+            u16 dexNum = SpeciesToNationalPokedexNum(partner);
+
+            if (sPokedexView->isSearchResults && sPokedexView->originalSearchSelectionNum == 0)
+                sPokedexView->originalSearchSelectionNum = sPokedexListItem->dexNum;
+
+            sPokedexListItem->dexNum = dexNum;
+            sPokedexListItem->seen = GetSetPokedexFlag(dexNum, FLAG_GET_SEEN);
+            sPokedexListItem->owned = GetSetPokedexFlag(dexNum, FLAG_GET_CAUGHT);
+
+            if (GetSpeciesFormTable(partner) != NULL)
+                sPokedexView->formSpecies = partner;
+            else
+                sPokedexView->formSpecies = 0;
+
+            sPokedexView->sEvoScreenData.fromEvoPage = TRUE;
+            PlaySE(SE_PIN);
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+            gTasks[taskId].func = Task_LoadInfoScreenWaitForFade;
+        }
+    }
+}
+
+static void Task_SwitchScreensFromBreedScreen(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        u8 i;
+
+        if (sPokedexView->sBreedScreenData.totalEntries > 0)
+            DestroySprite(&gSprites[sPokedexView->sBreedScreenData.arrowSpriteId]);
+
+        FreeMonIconPalettes();
+        FreeAndDestroyMonIconSprite(&gSprites[gTasks[taskId].data[4]]); // main species icon
+        for (i = 0; i < gTasks[taskId].data[3]; i++)
+            FreeAndDestroyMonIconSprite(&gSprites[gTasks[taskId].data[5 + i]]); // offspring icons
+
+        switch (sPokedexView->screenSwitchState)
+        {
+        case 1:
+        default:
+            gTasks[taskId].func = Task_LoadEvolutionScreen;
+            break;
+        }
+    }
+}
+
+static void Task_ExitBreedScreen(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        u8 i;
+
+        if (sPokedexView->sBreedScreenData.totalEntries > 0)
+            DestroySprite(&gSprites[sPokedexView->sBreedScreenData.arrowSpriteId]);
+
+        FreeMonIconPalettes();
+        FreeAndDestroyMonIconSprite(&gSprites[gTasks[taskId].data[4]]); // main species icon
+        for (i = 0; i < gTasks[taskId].data[3]; i++)
+            FreeAndDestroyMonIconSprite(&gSprites[gTasks[taskId].data[5 + i]]); // offspring icons
 
         FreeInfoScreenWindowAndBgBuffers();
         DestroyTask(taskId);
