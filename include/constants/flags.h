@@ -59,7 +59,7 @@
 #define FLAG_RANCH_TOUR_COMPLETED          0x2B // Set when player completes the ranch tour
 #define FLAG_HIDE_RANCH_ENTRANCE_TOUR_GUIDE 0x2C // Hides tour guide in Ranch Entrance after overview
 #define FLAG_HIDE_MGMT_CENTER_TOUR_GUIDE 0x2D // Hides tour guide in Management Center before overview
-#define FLAG_UNUSED_0x02E    0x2E // Unused Flag
+#define FLAG_RANCH_FUNDING_ACTIVE 0x2E // Set after player starts contributing weekly ranch funds
 #define FLAG_UNUSED_0x02F    0x2F // Unused Flag
 #define FLAG_UNUSED_0x030    0x30 // Unused Flag
 #define FLAG_UNUSED_0x031    0x31 // Unused Flag

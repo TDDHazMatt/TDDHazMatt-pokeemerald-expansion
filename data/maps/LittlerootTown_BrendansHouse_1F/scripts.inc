@@ -443,3 +443,66 @@ PlayersHouse_1F_Text_WhatColorDidTheySay:
 PlayersHouse_1F_Text_StillUnknownPokemon:
 	.string "MOM: Well, isn't that something!\n"
 	.string "There are still unknown POKéMON.$"
+
+@ ──────────────────────────────────────────────
+@ Weekly Ranch Funding Text
+@ ──────────────────────────────────────────────
+
+PlayersHouse_1F_Text_FundingIntro:
+	.string "MOM: Oh, {PLAYER}!\n"
+	.string "Now that the RANCH is up and running,\l"
+	.string "we need to make weekly payments.\p"
+	.string "If you contribute some money each\n"
+	.string "week, I'll use part of it to buy\l"
+	.string "something special for you!\p"
+	.string "Would you like to start\n"
+	.string "contributing this week?$"
+
+PlayersHouse_1F_Text_FundingStarted:
+	.string "MOM: Wonderful!\p"
+	.string "This week's goal is ¥{STR_VAR_1}.\n"
+	.string "You can pay whenever you're ready!$"
+
+PlayersHouse_1F_Text_FundingDeclined:
+	.string "MOM: That's okay, honey.\n"
+	.string "Come back when you're ready!$"
+
+PlayersHouse_1F_Text_FundingStillNeeded:
+	.string "MOM: Welcome home, {PLAYER}!\p"
+	.string "We still need ¥{STR_VAR_1} for\n"
+	.string "this week's RANCH payment.\p"
+	.string "Would you like to contribute?$"
+
+PlayersHouse_1F_Text_FundingPartialPaid:
+	.string "MOM: Thank you, {PLAYER}!\n"
+	.string "I put in ¥{STR_VAR_1}.\p"
+	.string "We still need a little more\n"
+	.string "to meet this week's goal.$"
+
+PlayersHouse_1F_Text_FundingNotEnoughMoney:
+	.string "MOM: Oh, you don't have enough\n"
+	.string "right now.\p"
+	.string "You should save until you can meet\n"
+	.string "the payment goal.\p"
+	.string "Even next week is fine, honey!$"
+
+PlayersHouse_1F_Text_FundingFullyPaid:
+	.string "MOM: That's it! We've covered\n"
+	.string "this week's payment!\p"
+	.string "Thank you so much, {PLAYER}!\n"
+	.string "I got you a little something.$"
+
+PlayersHouse_1F_Text_FundingReward:
+	.string "MOM: Here you go!\n"
+	.string "I found a {STR_VAR_1} for you!\p"
+	.string "MOM put the {STR_VAR_1}\n"
+	.string "in {PLAYER}'s BAG.$"
+
+PlayersHouse_1F_Text_FundingBagFull:
+	.string "MOM: Oh, your BAG is full!\n"
+	.string "Make some room and come back.$"
+
+PlayersHouse_1F_Text_FundingAlreadyDone:
+	.string "MOM: You've already taken care of\n"
+	.string "this week's RANCH payment.\p"
+	.string "Check back next week, honey!$"

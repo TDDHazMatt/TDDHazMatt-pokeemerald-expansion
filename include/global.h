@@ -905,6 +905,15 @@ struct BerryJobBoard
     u16 lastRefreshDay;
 };
 
+struct RanchFunding
+{
+    u16 weekTarget;        // Current week's funding target (e.g. 5000)
+    u16 amountPaid;        // How much the player has paid this week
+    u8  completedWeeks;    // Number of successfully completed weeks (drives scaling)
+    bool8 rewardClaimed;   // TRUE if reward has been claimed this week
+    u16 lastResetDay;      // RTC day count when the week last reset
+};
+
 struct LilycoveLadyQuiz
 {
     /*0x000*/ u8 id;
@@ -1181,6 +1190,7 @@ struct SaveBlock1
     /*0x3030*/ struct BoxPokemon ranchThirdMon[RANCH_THIRD_SLOT_COUNT]; // 3rd mon slot for pens 0-1
     struct RanchJobBoard ranchJobBoard;
     struct BerryJobBoard berryJobBoard;
+    struct RanchFunding ranchFunding;
 #if FREE_LINK_BATTLE_RECORDS == FALSE
     /*0x3150*/ struct LinkBattleRecords linkBattleRecords;
 #endif //FREE_LINK_BATTLE_RECORDS

@@ -317,7 +317,7 @@ PlayersHouse_1F_EventScript_Mom::
 	goto_if_eq VAR_LITTLEROOT_HOUSES_STATE_MAY, 4, PlayersHouse_1F_EventScript_DontPushYourselfTooHard
 	goto_if_eq VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 4, PlayersHouse_1F_EventScript_DontPushYourselfTooHard
 	goto_if_set FLAG_HAS_MATCH_CALL, PlayersHouse_1F_EventScript_TryRegisterMom
-	goto_if_set FLAG_RESCUED_BIRCH, PlayersHouse_1F_EventScript_MomHealsParty
+	goto_if_set FLAG_RESCUED_BIRCH, PlayersHouse_1F_EventScript_CheckRanchFunding
 	goto_if_eq VAR_TEMP_1, 1, PlayersHouse_1F_EventScript_SeeYouHoney
 	goto_if_eq VAR_LITTLEROOT_INTRO_STATE, 7, PlayersHouse_1F_EventScript_DidYouMeetProfBirch
 	msgbox PlayersHouse_1F_Text_IsntItNiceInHere, MSGBOX_DEFAULT
@@ -345,10 +345,10 @@ PlayersHouse_1F_EventScript_TryRegisterMom::
 
 PlayersHouse_1F_EventScript_CheckGiveAmuletCoin::
 	goto_if_set FLAG_BADGE05_GET, PlayersHouse_1F_EventScript_TryGiveAmuletCoin
-	goto PlayersHouse_1F_EventScript_MomHealsParty
+	goto PlayersHouse_1F_EventScript_CheckRanchFunding
 
 PlayersHouse_1F_EventScript_TryGiveAmuletCoin::
-	goto_if_set FLAG_RECEIVED_AMULET_COIN, PlayersHouse_1F_EventScript_MomHealsParty
+	goto_if_set FLAG_RECEIVED_AMULET_COIN, PlayersHouse_1F_EventScript_CheckRanchFunding
 	msgbox PlayersHouse_1F_Text_GotDadsBadgeHeresSomethingFromMom, MSGBOX_DEFAULT
 	giveitem ITEM_AMULET_COIN
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
@@ -356,6 +356,75 @@ PlayersHouse_1F_EventScript_TryGiveAmuletCoin::
 	setflag FLAG_RECEIVED_AMULET_COIN
 	release
 	end
+
+@ ──────────────────────────────────────────────
+@ Weekly Ranch Funding
+@ ──────────────────────────────────────────────
+
+PlayersHouse_1F_EventScript_CheckRanchFunding::
+	goto_if_unset FLAG_RANCH_TOUR_COMPLETED, PlayersHouse_1F_EventScript_MomHealsParty
+	special RanchFunding_CheckWeekReset
+	@ VAR_RESULT: 0=not started, 1=accepting funds, 2=reward ready, 3=already claimed
+	goto_if_eq VAR_RESULT, 0, PlayersHouse_1F_EventScript_FundingIntro
+	goto_if_eq VAR_RESULT, 1, PlayersHouse_1F_EventScript_FundingAccepting
+	goto_if_eq VAR_RESULT, 2, PlayersHouse_1F_EventScript_FundingRewardReady
+	goto_if_eq VAR_RESULT, 3, PlayersHouse_1F_EventScript_FundingAlreadyDone
+	goto PlayersHouse_1F_EventScript_MomHealsParty
+
+@ First-time funding introduction
+PlayersHouse_1F_EventScript_FundingIntro::
+	msgbox PlayersHouse_1F_Text_FundingIntro, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PlayersHouse_1F_EventScript_FundingDeclined
+	special RanchFunding_InitFirstWeek
+	special RanchFunding_GetTarget
+	msgbox PlayersHouse_1F_Text_FundingStarted, MSGBOX_DEFAULT
+	goto PlayersHouse_1F_EventScript_FundingTryPay
+
+PlayersHouse_1F_EventScript_FundingDeclined::
+	msgbox PlayersHouse_1F_Text_FundingDeclined, MSGBOX_DEFAULT
+	goto PlayersHouse_1F_EventScript_MomHealsParty
+
+@ Accepting more funds this week
+PlayersHouse_1F_EventScript_FundingAccepting::
+	special RanchFunding_GetAmountRemaining
+	msgbox PlayersHouse_1F_Text_FundingStillNeeded, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PlayersHouse_1F_EventScript_MomHealsParty
+	goto PlayersHouse_1F_EventScript_FundingTryPay
+
+@ Common payment flow
+PlayersHouse_1F_EventScript_FundingTryPay::
+	special RanchFunding_PayFunds
+	@ VAR_RESULT: 0 = not enough money, 1 = fully paid
+	goto_if_eq VAR_RESULT, 0, PlayersHouse_1F_EventScript_FundingNotEnoughMoney
+	goto PlayersHouse_1F_EventScript_FundingFullyPaid
+
+PlayersHouse_1F_EventScript_FundingNotEnoughMoney::
+	msgbox PlayersHouse_1F_Text_FundingNotEnoughMoney, MSGBOX_DEFAULT
+	goto PlayersHouse_1F_EventScript_MomHealsParty
+
+PlayersHouse_1F_EventScript_FundingFullyPaid::
+	msgbox PlayersHouse_1F_Text_FundingFullyPaid, MSGBOX_DEFAULT
+	goto PlayersHouse_1F_EventScript_FundingRewardReady
+
+@ Reward is ready to claim
+PlayersHouse_1F_EventScript_FundingRewardReady::
+	special RanchFunding_ClaimReward
+	@ VAR_RESULT: 1 = success, 0 = bag full
+	goto_if_eq VAR_RESULT, 0, PlayersHouse_1F_EventScript_FundingBagFull
+	@ gStringVar1 has the item name
+	msgbox PlayersHouse_1F_Text_FundingReward, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	waitfanfare
+	goto PlayersHouse_1F_EventScript_MomHealsParty
+
+PlayersHouse_1F_EventScript_FundingBagFull::
+	msgbox PlayersHouse_1F_Text_FundingBagFull, MSGBOX_DEFAULT
+	goto PlayersHouse_1F_EventScript_MomHealsParty
+
+@ Already contributed this week
+PlayersHouse_1F_EventScript_FundingAlreadyDone::
+	msgbox PlayersHouse_1F_Text_FundingAlreadyDone, MSGBOX_DEFAULT
+	goto PlayersHouse_1F_EventScript_MomHealsParty
 
 PlayersHouse_1F_EventScript_MomHealsParty::
 	msgbox PlayersHouse_1F_Text_YouShouldRestABit, MSGBOX_DEFAULT
