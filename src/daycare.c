@@ -3736,7 +3736,9 @@ void RanchRemoveIncense(void)
 // If occupied, buffers the assistant's nickname into STR_VAR_1.
 void RanchGetAssistantInfo(void)
 {
-    if (gRanchActiveSlot >= RANCH_THIRD_SLOT_COUNT)
+    u16 extraMons = VarGet(VAR_RANCH_EXTRA_MONS);
+
+    if (gRanchActiveSlot >= RANCH_THIRD_SLOT_COUNT || gRanchActiveSlot >= extraMons)
     {
         gSpecialVar_Result = 0; // not available
         return;

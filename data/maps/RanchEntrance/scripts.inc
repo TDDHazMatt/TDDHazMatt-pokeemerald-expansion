@@ -251,8 +251,9 @@ RanchEntrance_EventScript_TourGuide::
 	dynmultipush RanchEntrance_Text_TourMenuBerryBoard, 3
 	dynmultipush RanchEntrance_Text_TourMenuBerryExpert, 4
 	dynmultipush RanchEntrance_Text_TourMenuAreas, 5
-	dynmultipush RanchEntrance_Text_TourMenuBye, 6
-	dynmultistack 0, 0, FALSE, 7, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	dynmultipush RanchEntrance_Text_TourMenuMutations, 6
+	dynmultipush RanchEntrance_Text_TourMenuBye, 7
+	dynmultistack 0, 0, FALSE, 8, FALSE, 0, DYN_MULTICHOICE_CB_NONE
 	switch VAR_RESULT
 	case 0, RanchEntrance_EventScript_TourTipRanchManager
 	case 1, RanchEntrance_EventScript_TourTipUpgradeSpec
@@ -260,7 +261,8 @@ RanchEntrance_EventScript_TourGuide::
 	case 3, RanchEntrance_EventScript_TourTipBerryBoard
 	case 4, RanchEntrance_EventScript_TourTipBerryExpert
 	case 5, RanchEntrance_EventScript_TourTipAreas
-	case 6, RanchEntrance_EventScript_TourGuideReturnBye
+	case 6, RanchEntrance_EventScript_TourTipMutations
+	case 7, RanchEntrance_EventScript_TourGuideReturnBye
 	case MULTI_B_PRESSED, RanchEntrance_EventScript_TourGuideReturnBye
 	end
 
@@ -291,6 +293,11 @@ RanchEntrance_EventScript_TourTipBerryExpert::
 
 RanchEntrance_EventScript_TourTipAreas::
 	msgbox RanchEntrance_Text_TourTipAreas, MSGBOX_DEFAULT
+	release
+	end
+
+RanchEntrance_EventScript_TourTipMutations::
+	msgbox RanchEntrance_Text_TourTipMutations, MSGBOX_DEFAULT
 	release
 	end
 
@@ -398,6 +405,9 @@ RanchEntrance_Text_TourMenuBerryExpert:
 RanchEntrance_Text_TourMenuAreas:
 	.string "Ranch Areas$"
 
+RanchEntrance_Text_TourMenuMutations:
+	.string "POKéMON Mutations$"
+
 RanchEntrance_Text_TourMenuBye:
 	.string "Bye$"
 
@@ -456,6 +466,27 @@ RanchEntrance_Text_TourTipAreas:
 	.string "UPGRADE SPECIALIST here to\l"
 	.string "clear them and unlock new\l"
 	.string "parts of the ranch!$"
+
+RanchEntrance_Text_TourTipMutations:
+	.string "When you breed two POKéMON, the\n"
+	.string "offspring is usually the same\l"
+	.string "species as the mother.\p"
+	.string "But certain combinations of a\n"
+	.string "male and female species can\l"
+	.string "produce a completely different\l"
+	.string "POKéMON! We call those mutations.\p"
+	.string "Which mutations are possible\n"
+	.string "depends on the specific species\l"
+	.string "of both the mother and father.\p"
+	.string "PROF. BIRCH added a handy tool\n"
+	.string "to your POKéDEX for this!\p"
+	.string "Look up a POKéMON, go to the\n"
+	.string "EVO tab, then press START\l"
+	.string "twice to reach the BREED\l"
+	.string "screen.\p"
+	.string "It'll show you all the possible\n"
+	.string "mutation partners and offspring\l"
+	.string "for that POKéMON!$"
 
 RanchEntrance_Text_TourGuideReturnBye:
 	.string "Keep up the great work!\n"
