@@ -327,6 +327,7 @@ static void WriteToStatsTilemapBuffer(u32 length, u32 block, u32 statsCoordX, u3
 void ExtractMonSkillStatsData(struct Pokemon *mon, struct PokeSummary *sum);
 void ExtractMonSkillIvData(struct Pokemon *mon, struct PokeSummary *sum);
 void ExtractMonSkillEvData(struct Pokemon *mon, struct PokeSummary *sum);
+void ExtractMonSkillBreedingScalerData(struct Pokemon *mon, struct PokeSummary *sum);
 static void PrintTextOnWindow(u8 windowId, const u8 *string, u8 x, u8 y, u8 lineSpacing, u8 colorId);
 static void PrintTextOnWindowWithFont(u8 windowId, const u8 *string, u8 x, u8 y, u8 lineSpacing, u8 colorId, u32 fontId);
 static const u8 *GetLetterGrade(u32 stat);
@@ -1546,7 +1547,7 @@ static bool8 ExtractMonDataToSummaryStruct(struct Pokemon *mon)
         break;
     case 3:
         GetMonData(mon, MON_DATA_OT_NAME, sum->OTName);
-        ConvertInternationalString(sum->OTName, GetMonData(mon, MON_DATA_LANGUAGE));
+        ConvertInternationalString(sum->OTName, LANGUAGE_ENGLISH);
         sum->ailment = GetMonAilment(mon);
         sum->OTGender = GetMonData(mon, MON_DATA_OT_GENDER);
         sum->OTID = GetMonData(mon, MON_DATA_OT_ID);
@@ -1682,6 +1683,10 @@ static void ChangeStatLabel(s16 mode)
         break;
     case SUMMARY_SKILLS_MODE_EVS:
         WriteToStatsTilemapBuffer(ivEvLength, evsBlock, statsCoordX, statsCoordY);
+        break;
+    case SUMMARY_SKILLS_MODE_BREEDING_SCALER:
+        // B from RIBBON (tile 156) and S from EVS (tile 220) are non-consecutive
+        WriteToStatsTilemapBuffer(ivEvLength, ivsBlock, statsCoordX, statsCoordY);
         break;
     }
     CopyBgTilemapBufferToVram(1);
@@ -1831,6 +1836,17 @@ static u8 IncrementSkillsStatsMode(u8 mode)
             return SUMMARY_SKILLS_MODE_EVS;
         }
     case SUMMARY_SKILLS_MODE_EVS:
+        if (P_SUMMARY_SCREEN_BREEDING_SCALER)
+        {
+            sMonSummaryScreen->skillsPageMode = SUMMARY_SKILLS_MODE_BREEDING_SCALER;
+            return SUMMARY_SKILLS_MODE_BREEDING_SCALER;
+        }
+        else
+        {
+            sMonSummaryScreen->skillsPageMode = SUMMARY_SKILLS_MODE_STATS;
+            return SUMMARY_SKILLS_MODE_STATS;
+        }
+    case SUMMARY_SKILLS_MODE_BREEDING_SCALER:
     default:
         sMonSummaryScreen->skillsPageMode = SUMMARY_SKILLS_MODE_STATS;
         return SUMMARY_SKILLS_MODE_STATS;
@@ -1865,6 +1881,11 @@ static void ShowMonSkillsInfo(u8 taskId, s16 mode)
     else if (mode == SUMMARY_SKILLS_MODE_EVS)
     {
         ExtractMonSkillEvData(mon, sum);
+        BufferLeftColumnIvEvStats();
+    }
+    else if (mode == SUMMARY_SKILLS_MODE_BREEDING_SCALER)
+    {
+        ExtractMonSkillBreedingScalerData(mon, sum);
         BufferLeftColumnIvEvStats();
     }
 
@@ -1920,6 +1941,17 @@ void ExtractMonSkillEvData(struct Pokemon *mon, struct PokeSummary *sum)
     sum->spatk = GetMonData(mon, MON_DATA_SPATK_EV);
     sum->spdef = GetMonData(mon, MON_DATA_SPDEF_EV);
     sum->speed = GetMonData(mon, MON_DATA_SPEED_EV);
+}
+
+void ExtractMonSkillBreedingScalerData(struct Pokemon *mon, struct PokeSummary *sum)
+{
+    u16 breedingScaler = GetMonData(mon, MON_DATA_BREEDING_SCALER);
+    sum->currentHP = breedingScaler;
+    sum->atk = breedingScaler;
+    sum->def = breedingScaler;
+    sum->spatk = breedingScaler;
+    sum->spdef = breedingScaler;
+    sum->speed = breedingScaler;
 }
 
 bool32 HasAnyRelearnableMoves(enum MoveRelearnerStates state)
@@ -4870,6 +4902,7 @@ static inline void ShowUtilityPrompt(s16 mode)
     const u8* gText_SkillPageIvs = COMPOUND_STRING("IVs");
     const u8* gText_SkillPageEvs = COMPOUND_STRING("EVs");
     const u8* gText_SkillPageStats = COMPOUND_STRING("STATS");
+    const u8* gText_SkillPageBS = COMPOUND_STRING("INH. IVs");
 
     if (sMonSummaryScreen->currPageIndex == PSS_PAGE_INFO)
     {
@@ -4897,6 +4930,13 @@ static inline void ShowUtilityPrompt(s16 mode)
                     promptText = gText_SkillPageEvs;
             }
             else if (mode == SUMMARY_SKILLS_MODE_EVS)
+            {
+                if (P_SUMMARY_SCREEN_BREEDING_SCALER)
+                    promptText = gText_SkillPageBS;
+                else
+                    promptText = gText_SkillPageStats;
+            }
+            else if (mode == SUMMARY_SKILLS_MODE_BREEDING_SCALER)
             {
                 promptText = gText_SkillPageStats;
             }

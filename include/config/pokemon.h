@@ -36,6 +36,13 @@
 #define P_BREEDING_MUTATIONS           TRUE                     // If TRUE, there is a chance that an egg will be a "mutated" species based on a parent-pair lookup table.
 #define P_BREEDING_MUTATION_CHANCE     4                         // 1 in N chance of mutation (4 = 25%). Only used if P_BREEDING_MUTATIONS is TRUE.
 
+// Breeding Scaler mode: how the breedingScaler field on a Pokémon affects stat calculation.
+//   BREEDING_SCALER_MODE_ADDITIVE    - breedingScaler is added to each IV during stat calculation (no cap, effective IV can exceed 31)
+//   BREEDING_SCALER_MODE_EXTENDED_IV - breedingScaler becomes the upper 5 bits of a 10-bit effective IV (effective IV = (breedingScaler << 5) | stored IV, range 0–1023)
+#define BREEDING_SCALER_MODE_ADDITIVE     0
+#define BREEDING_SCALER_MODE_EXTENDED_IV  1
+#define P_BREEDING_SCALER_MODE            BREEDING_SCALER_MODE_ADDITIVE
+
 // Species-specific settings
 #define P_SHEDINJA_BALL             GEN_LATEST  // Since Gen 4, Shedinja requires a Poké Ball for its evolution. In Gen 3, Shedinja inherits Nincada's Ball.
 #define P_KADABRA_EVERSTONE         GEN_LATEST  // Since Gen 4, Kadabra can evolve even when holding an Everstone.

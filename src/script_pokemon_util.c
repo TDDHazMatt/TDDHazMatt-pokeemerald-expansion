@@ -243,10 +243,13 @@ void CanHyperTrain(struct ScriptContext *ctx)
 
     Script_RequestEffects(SCREFF_V1);
 
-    if (stat < NUM_STATS
-     && partyIndex < PARTY_SIZE
+    if (stat < NUM_STATS && partyIndex < PARTY_SIZE
+    #if P_BREEDING_SCALER_MODE == BREEDING_SCALER_MODE_EXTENDED_IV
+     && GetMonData(&gPlayerParty[partyIndex], MON_DATA_HP_IV + stat) < 31)
+    #else
      && !GetMonData(&gPlayerParty[partyIndex], MON_DATA_HYPER_TRAINED_HP + stat)
      && GetMonData(&gPlayerParty[partyIndex], MON_DATA_HP_IV + stat) < MAX_PER_STAT_IVS)
+    #endif
     {
         gSpecialVar_Result = TRUE;
     }
@@ -265,8 +268,16 @@ void HyperTrain(struct ScriptContext *ctx)
 
     if (stat < NUM_STATS && partyIndex < PARTY_SIZE)
     {
+    #if P_BREEDING_SCALER_MODE == BREEDING_SCALER_MODE_EXTENDED_IV
+        // In extended mode, add 31 to the stored IV (no clamp, allows multiple hyper trainings)
+        u32 curIV = GetMonData(&gPlayerParty[partyIndex], MON_DATA_HP_IV + stat, NULL);
+        curIV += 31;
+        SetMonData(&gPlayerParty[partyIndex], MON_DATA_HP_IV + stat, &curIV);
+    #else
+        // Normal: set the hyper training flag
         bool32 data = TRUE;
         SetMonData(&gPlayerParty[partyIndex], MON_DATA_HYPER_TRAINED_HP + stat, &data);
+    #endif
         CalculateMonStats(&gPlayerParty[partyIndex]);
     }
 }

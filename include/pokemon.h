@@ -26,6 +26,7 @@ enum MonData {
     MON_DATA_STATUS,
     MON_DATA_OT_ID,
     MON_DATA_LANGUAGE,
+    MON_DATA_BREEDING_SCALER,
     MON_DATA_SANITY_IS_BAD_EGG,
     MON_DATA_SANITY_HAS_SPECIES,
     MON_DATA_SANITY_IS_EGG,
@@ -259,14 +260,12 @@ struct BoxPokemon
     u32 personality;
     u32 otId;
     u8 nickname[min(10, POKEMON_NAME_LENGTH)];
-    u8 language:3;
-    u8 hiddenNatureModifier:5; // 31 natures.
     u8 isBadEgg:1;
     u8 hasSpecies:1;
     u8 isEgg:1;
-    u8 blockBoxRS:1; // Unused, but Pokémon Box Ruby & Sapphire will refuse to deposit a Pokémon with this flag set.
+    u8 hiddenNatureModifier:5; // 31 natures.
+    u8 breedingScaler:5;
     u8 daysSinceFormChange:3; // 7 days.
-    u8 unused_13:1;
     u8 otName[PLAYER_NAME_LENGTH];
     u8 markings:4;
     u8 compressedStatus:4;
