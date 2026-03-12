@@ -25,14 +25,10 @@ static const u16 sFallbackSpecies[] = {
     SPECIES_ZIGZAGOON,
     SPECIES_POOCHYENA,
     SPECIES_WURMPLE,
-    SPECIES_MAGIKARP,
     SPECIES_LOTAD,
     SPECIES_SEEDOT,
     SPECIES_WINGULL,
-    SPECIES_MARILL,
-    SPECIES_GOLDEEN,
     SPECIES_RALTS,
-    SPECIES_CORPHISH,
 };
 
 #define FALLBACK_SPECIES_COUNT ARRAY_COUNT(sFallbackSpecies)
@@ -219,16 +215,11 @@ static void GenerateRequest(struct RanchRequest *req, u8 difficulty)
             req->reward = 1000 + (Random() % 11) * 100; // ¥1000-2000
             if (Random() % 2)
                 req->gender = (Random() % 2) ? MON_MALE : MON_FEMALE;
-            if (Random() % 2)
-                req->minLevel = 5 + (Random() % 6);
             break;
         case 3: // Hard — still from fallback pool since not enough seen for mutations
-            req->quantity = 1 + (Random() % 2);
+            req->quantity = 2 + (Random() % 2);
             req->reward = 2000 + (Random() % 21) * 100; // ¥2000-4000
             req->gender = (Random() % 2) ? MON_MALE : MON_FEMALE;
-            req->minLevel = 10 + (Random() % 6);
-            if (Random() % 2)
-                req->moveRequired = PickRandomLevelUpMove(req->species);
             break;
         }
         return;
@@ -284,13 +275,7 @@ static void GenerateRequest(struct RanchRequest *req, u8 difficulty)
 
         // Gender requirement
         req->gender = (Random() % 2) ? MON_MALE : MON_FEMALE;
-        // Level requirement (10-15)
-        req->minLevel = 10 + (Random() % 6);
 
-        // 50% chance move requirement (species-specific)
-        if (Random() % 2)
-            req->moveRequired = PickRandomLevelUpMove(req->species);
-        break;
     }
     }
 }
