@@ -8296,6 +8296,74 @@ const struct Item gItemsInfo[] =
         .iconPalette = gItemIconPalette_PureIncense,
     },
 
+    [ITEM_TROPICAL_INCENSE] =
+    {
+        .name = ITEM_NAME("Tropical Incns"),
+        .price = 5000,
+        .description = COMPOUND_STRING(
+            "An island incense\n"
+            "that brings out\n"
+            "Alolan traits."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_INCENSE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 10,
+        .iconPic = gItemIcon_PureIncense,
+        .iconPalette = gItemIconPalette_PureIncense,
+    },
+
+    [ITEM_REGAL_INCENSE] =
+    {
+        .name = ITEM_NAME("Regal Incense"),
+        .price = 5000,
+        .description = COMPOUND_STRING(
+            "A noble incense\n"
+            "that brings out\n"
+            "Galarian traits."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_INCENSE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 10,
+        .iconPic = gItemIcon_PureIncense,
+        .iconPalette = gItemIconPalette_PureIncense,
+    },
+
+    [ITEM_ANCIENT_INCENSE] =
+    {
+        .name = ITEM_NAME("Ancient Incense"),
+        .price = 5000,
+        .description = COMPOUND_STRING(
+            "A timeworn incense\n"
+            "that brings out\n"
+            "Hisuian traits."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_INCENSE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 10,
+        .iconPic = gItemIcon_PureIncense,
+        .iconPalette = gItemIconPalette_PureIncense,
+    },
+
+    [ITEM_EXOTIC_INCENSE] =
+    {
+        .name = ITEM_NAME("Exotic Incense"),
+        .price = 5000,
+        .description = COMPOUND_STRING(
+            "A vibrant incense\n"
+            "that brings out\n"
+            "Paldean traits."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_INCENSE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 10,
+        .iconPic = gItemIcon_PureIncense,
+        .iconPalette = gItemIconPalette_PureIncense,
+    },
+
 // Contest Scarves
 
     [ITEM_RED_SCARF] =

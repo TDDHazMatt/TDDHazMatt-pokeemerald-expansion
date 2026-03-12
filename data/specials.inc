@@ -603,4 +603,6 @@ gSpecials::
 	def_special RanchFunding_GetAmountRemaining
 	def_special RanchFunding_PayFunds
 	def_special RanchFunding_ClaimReward
+	def_special RanchFunding_GetRewardType
+	def_special RanchFunding_ClaimRewardMon
 	def_special RanchFunding_InitFirstWeek

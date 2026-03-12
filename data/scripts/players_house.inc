@@ -406,8 +406,12 @@ PlayersHouse_1F_EventScript_FundingFullyPaid::
 	msgbox PlayersHouse_1F_Text_FundingFullyPaid, MSGBOX_DEFAULT
 	goto PlayersHouse_1F_EventScript_FundingRewardReady
 
-@ Reward is ready to claim
+@ Reward is ready to claim — check type first
 PlayersHouse_1F_EventScript_FundingRewardReady::
+	special RanchFunding_GetRewardType
+	@ VAR_RESULT: 0 = item, 1 = Pokémon
+	goto_if_eq VAR_RESULT, 1, PlayersHouse_1F_EventScript_FundingRewardMon
+	@ Item reward
 	special RanchFunding_ClaimReward
 	@ VAR_RESULT: 1 = success, 0 = bag full
 	goto_if_eq VAR_RESULT, 0, PlayersHouse_1F_EventScript_FundingBagFull
@@ -419,6 +423,28 @@ PlayersHouse_1F_EventScript_FundingRewardReady::
 
 PlayersHouse_1F_EventScript_FundingBagFull::
 	msgbox PlayersHouse_1F_Text_FundingBagFull, MSGBOX_DEFAULT
+	goto PlayersHouse_1F_EventScript_MomHealsParty
+
+@ Pokémon reward
+PlayersHouse_1F_EventScript_FundingRewardMon::
+	special RanchFunding_ClaimRewardMon
+	@ VAR_RESULT: 0 = party, 1 = PC, 2 = can't give
+	goto_if_eq VAR_RESULT, 2, PlayersHouse_1F_EventScript_FundingPartyAndPCFull
+	goto_if_eq VAR_RESULT, 1, PlayersHouse_1F_EventScript_FundingRewardMonPC
+	@ Given to party
+	msgbox PlayersHouse_1F_Text_FundingRewardMon, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	waitfanfare
+	goto PlayersHouse_1F_EventScript_MomHealsParty
+
+PlayersHouse_1F_EventScript_FundingRewardMonPC::
+	msgbox PlayersHouse_1F_Text_FundingRewardMonPC, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	waitfanfare
+	goto PlayersHouse_1F_EventScript_MomHealsParty
+
+PlayersHouse_1F_EventScript_FundingPartyAndPCFull::
+	msgbox PlayersHouse_1F_Text_FundingPartyAndPCFull, MSGBOX_DEFAULT
 	goto PlayersHouse_1F_EventScript_MomHealsParty
 
 @ Already contributed this week

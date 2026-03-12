@@ -5,7 +5,12 @@
 #include "rtc.h"
 #include "string_util.h"
 #include "item.h"
+#include "pokemon.h"
+#include "pokedex.h"
+#include "random.h"
 #include "constants/items.h"
+#include "constants/pokemon.h"
+#include "constants/species.h"
 #include "constants/siirtc.h"
 
 // ──────────────────────────────────────────────
@@ -16,22 +21,31 @@
 #define FUNDING_INCREMENT      500
 #define FUNDING_MAX_TARGET   15000
 
+// Reward types
+#define REWARD_TYPE_ITEM 0
+#define REWARD_TYPE_MON  1
+
+struct WeeklyReward {
+    u8  type;          // REWARD_TYPE_ITEM or REWARD_TYPE_MON
+    u16 itemOrSpecies; // ITEM_xxx or SPECIES_xxx
+};
+
 // Reward table — indexed by completedWeeks tier.
 // Easy to extend or modify later.
-static const u16 sWeeklyRewards[] = {
-    [0]  = ITEM_SUPER_POTION,
-    [1]  = ITEM_SUPER_POTION,
-    [2]  = ITEM_SUPER_POTION,
-    [3]  = ITEM_HYPER_POTION,
-    [4]  = ITEM_HYPER_POTION,
-    [5]  = ITEM_HYPER_POTION,
-    [6]  = ITEM_FULL_RESTORE,
-    [7]  = ITEM_FULL_RESTORE,
-    [8]  = ITEM_FULL_RESTORE,
-    [9]  = ITEM_RARE_CANDY,
-    [10] = ITEM_RARE_CANDY,
-    [11] = ITEM_RARE_CANDY,
-    [12] = ITEM_PP_UP,
+static const struct WeeklyReward sWeeklyRewards[] = {
+    [0]  = { REWARD_TYPE_MON, SPECIES_TORCHIC  },
+    [1]  = { REWARD_TYPE_MON, SPECIES_MUDKIP  },
+    [2]  = { REWARD_TYPE_MON, SPECIES_TREECKO  },
+    [3]  = { REWARD_TYPE_ITEM, ITEM_MUTATIVE_INCENSE  },
+    [4]  = { REWARD_TYPE_ITEM, ITEM_DESTINY_KNOT  },
+    [5]  = { REWARD_TYPE_MON, SPECIES_DITTO  },
+    [6]  = { REWARD_TYPE_ITEM, ITEM_TROPICAL_INCENSE  },
+    [7]  = { REWARD_TYPE_ITEM, ITEM_REGAL_INCENSE  },
+    [8]  = { REWARD_TYPE_ITEM, ITEM_MUTATIVE_INCENSE  },
+    [9]  = { REWARD_TYPE_MON, SPECIES_DITTO    },
+    [10] = { REWARD_TYPE_ITEM, ITEM_ANCIENT_INCENSE    },
+    [11] = { REWARD_TYPE_ITEM, ITEM_EXOTIC_INCENSE    },
+    [12] = { REWARD_TYPE_ITEM, ITEM_MUTATIVE_INCENSE         },
 };
 
 #define REWARD_TABLE_SIZE ARRAY_COUNT(sWeeklyRewards)
@@ -53,11 +67,11 @@ static u16 CalcTarget(u8 completedWeeks)
     return (u16)target;
 }
 
-static u16 GetRewardItem(u8 completedWeeks)
+static const struct WeeklyReward *GetReward(u8 completedWeeks)
 {
     if (completedWeeks >= REWARD_TABLE_SIZE)
-        return sWeeklyRewards[REWARD_TABLE_SIZE - 1];
-    return sWeeklyRewards[completedWeeks];
+        return &sWeeklyRewards[REWARD_TABLE_SIZE - 1];
+    return &sWeeklyRewards[completedWeeks];
 }
 
 // ──────────────────────────────────────────────
@@ -162,12 +176,22 @@ void RanchFunding_PayFunds(void)
     gSpecialVar_Result = 1;
 }
 
+// Returns the current week's reward type to the script.
+// VAR_RESULT: 0 = item, 1 = Pokémon
+void RanchFunding_GetRewardType(void)
+{
+    struct RanchFunding *f = GetFunding();
+    const struct WeeklyReward *r = GetReward(f->completedWeeks);
+    gSpecialVar_Result = r->type;
+}
+
 // Gives the reward item for the current week.
 // VAR_RESULT: 1 = success, 0 = bag is full
 void RanchFunding_ClaimReward(void)
 {
     struct RanchFunding *f = GetFunding();
-    u16 item = GetRewardItem(f->completedWeeks);
+    const struct WeeklyReward *r = GetReward(f->completedWeeks);
+    u16 item = r->itemOrSpecies;
 
     if (!CheckBagHasSpace(item, 1))
     {
@@ -179,6 +203,56 @@ void RanchFunding_ClaimReward(void)
     CopyItemName(item, gStringVar1);
     f->rewardClaimed = TRUE;
     gSpecialVar_Result = 1;
+}
+
+// Gives a Pokémon reward for the current week.
+// Always level 1, female when possible.
+// VAR_RESULT: MON_GIVEN_TO_PARTY (0), MON_GIVEN_TO_PC (1), MON_CANT_GIVE (2)
+void RanchFunding_ClaimRewardMon(void)
+{
+    struct RanchFunding *f = GetFunding();
+    const struct WeeklyReward *r = GetReward(f->completedWeeks);
+    u16 species = r->itemOrSpecies;
+    u8 genderRatio = gSpeciesInfo[species].genderRatio;
+    u8 nature = Random() % NUM_NATURES;
+    struct Pokemon mon;
+    u8 result;
+
+    // Create the mon — female when possible
+    if (genderRatio != MON_MALE && genderRatio != MON_GENDERLESS)
+        CreateMonWithGenderNatureLetter(&mon, species, 1, USE_RANDOM_IVS, MON_FEMALE, nature, 0);
+    else
+        CreateMonWithNature(&mon, species, 1, USE_RANDOM_IVS, nature);
+
+    // Ditto gets all IVs set to 1
+    if (species == SPECIES_DITTO)
+    {
+        u8 iv = 1;
+        u32 i;
+        for (i = 0; i < NUM_STATS; i++)
+            SetMonData(&mon, MON_DATA_HP_IV + i, &iv);
+        CalculateMonStats(&mon);
+    }
+
+    // Set OT to the player
+    SetMonData(&mon, MON_DATA_OT_NAME, gSaveBlock2Ptr->playerName);
+    SetMonData(&mon, MON_DATA_OT_GENDER, &gSaveBlock2Ptr->playerGender);
+
+    result = GiveMonToPlayer(&mon);
+
+    if (result != MON_CANT_GIVE)
+    {
+        // Set pokédex flags
+        u16 nationalDexNum = SpeciesToNationalPokedexNum(species);
+        GetSetPokedexFlag(nationalDexNum, FLAG_SET_SEEN);
+        GetSetPokedexFlag(nationalDexNum, FLAG_SET_CAUGHT);
+
+        // Buffer species name for scripts
+        StringCopy(gStringVar1, GetSpeciesName(species));
+        f->rewardClaimed = TRUE;
+    }
+
+    gSpecialVar_Result = result;
 }
 
 // Called when player first opts in to the funding system.

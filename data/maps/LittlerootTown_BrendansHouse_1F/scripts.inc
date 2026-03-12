@@ -506,3 +506,22 @@ PlayersHouse_1F_Text_FundingAlreadyDone:
 	.string "MOM: You've already taken care of\n"
 	.string "this week's RANCH payment.\p"
 	.string "Check back next week, honey!$"
+
+PlayersHouse_1F_Text_FundingRewardMon:
+	.string "MOM: Here you go!\n"
+	.string "I found a {STR_VAR_1} for you!\p"
+	.string "{PLAYER} received a {STR_VAR_1}\n"
+	.string "from MOM!$"
+
+PlayersHouse_1F_Text_FundingRewardMonPC:
+	.string "MOM: Here you go!\n"
+	.string "I found a {STR_VAR_1} for you!\p"
+	.string "{PLAYER} received a {STR_VAR_1}\n"
+	.string "from MOM!\p"
+	.string "The {STR_VAR_1} was sent to\n"
+	.string "the PC.$"
+
+PlayersHouse_1F_Text_FundingPartyAndPCFull:
+	.string "MOM: Oh, your team and your PC\n"
+	.string "BOXES are both full!\p"
+	.string "Make some room and come back.$"

@@ -2856,6 +2856,21 @@ static void _GiveEggFromDaycare(struct DayCare *daycare)
 #endif
     if (P_INCENSE_BREEDING < GEN_9)
         AlterEggSpeciesWithIncenseItem(&species, daycare);
+
+    // Regional Incense: override offspring to the regional form matching the incense's region.
+    {
+        u32 incenseRegion = REGION_NONE;
+        switch (daycare->incenseItem)
+        {
+        case ITEM_TROPICAL_INCENSE: incenseRegion = REGION_ALOLA;  break;
+        case ITEM_REGAL_INCENSE:    incenseRegion = REGION_GALAR;  break;
+        case ITEM_ANCIENT_INCENSE:  incenseRegion = REGION_HISUI;  break;
+        case ITEM_EXOTIC_INCENSE:   incenseRegion = REGION_PALDEA; break;
+        }
+        if (incenseRegion != REGION_NONE)
+            species = GetRegionalFormByRegion(species, incenseRegion);
+    }
+
     SetInitialEggData(&egg, species, daycare);
     InheritIVs(&egg, daycare);
     InheritPokeball(&egg, &daycare->mons[parentSlots[1]].mon, &daycare->mons[parentSlots[0]].mon);

@@ -1023,8 +1023,12 @@
 
 // Custom Incenses
 #define ITEM_MUTATIVE_INCENSE 855
+#define ITEM_TROPICAL_INCENSE 856
+#define ITEM_REGAL_INCENSE    857
+#define ITEM_ANCIENT_INCENSE  858
+#define ITEM_EXOTIC_INCENSE   859
 
-#define ITEMS_COUNT 856
+#define ITEMS_COUNT 860
 #define ITEM_FIELD_ARROW ITEMS_COUNT
 
 // A special item id associated with "Cancel"/"Exit" etc. in a list of items or decorations
