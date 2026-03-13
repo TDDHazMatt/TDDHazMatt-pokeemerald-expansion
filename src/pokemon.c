@@ -964,7 +964,7 @@ STATIC_ASSERT(ARRAY_COUNT(sCompressedStatuses) <= (1 << 4), PokemonSubstruct3_co
 STATIC_ASSERT(MAX_LEVEL < (1 << 7), PokemonSubstruct3_metLevel_TooSmall);
 STATIC_ASSERT(NUM_VERSIONS < (1 << 4), PokemonSubstruct3_metGame_TooSmall);
 STATIC_ASSERT(MAX_DYNAMAX_LEVEL < (1 << 4), PokemonSubstruct3_dynamaxLevel_TooSmall);
-STATIC_ASSERT(MAX_PER_STAT_IVS < (1 << 5), PokemonSubstruct3_ivs_TooSmall);
+STATIC_ASSERT(MAX_PER_STAT_IVS_BASE < (1 << 5), PokemonSubstruct3_ivs_TooSmall);
 STATIC_ASSERT(NUM_NATURES <= (1 << 5), BoxPokemon_hiddenNatureModifier_TooSmall);
 
 static u32 CompressStatus(u32 status)
@@ -1165,7 +1165,7 @@ void CreateBoxMon(struct BoxPokemon *boxMon, u16 species, u8 level, u8 fixedIV, 
 
         if (gSpeciesInfo[species].perfectIVCount != 0)
         {
-            iv = MAX_PER_STAT_IVS;
+            iv = MAX_PER_STAT_IVS_BASE;
             // Initialize a list of IV indices.
             for (i = 0; i < NUM_STATS; i++)
             {
@@ -1442,7 +1442,7 @@ void CreateApprenticeMon(struct Pokemon *mon, const struct Apprentice *src, u8 m
     CreateMon(mon,
               src->party[monId].species,
               GetFrontierEnemyMonLevel(src->lvlMode - 1),
-              MAX_PER_STAT_IVS,
+              MAX_PER_STAT_IVS_BASE,
               TRUE,
               personality,
               OT_ID_PRESET,
@@ -1638,7 +1638,7 @@ void CalculateMonStats(struct Pokemon *mon)
     bool32 hyperTrained[NUM_STATS]; //In a battle test, hyper training flag indicates a fixed stat
     s32 iv[NUM_STATS];
     s32 ev[NUM_STATS];
-#if P_BREEDING_SCALER_MODE == BREEDING_SCALER_MODE_ADDITIVE || P_BREEDING_SCALER_MODE == BREEDING_SCALER_MODE_EXTENDED_IV
+#if P_BREEDING_SCALER_MODE == BREEDING_SCALER_MODE_ADDITIVE
     s32 breedingScaler = GetMonData(mon, MON_DATA_BREEDING_SCALER);
 #endif
     for (u32 i = 0; i < NUM_STATS; i++)
@@ -1646,9 +1646,7 @@ void CalculateMonStats(struct Pokemon *mon)
         hyperTrained[i] = GetMonData(mon, MON_DATA_HYPER_TRAINED_HP + i);
         iv[i] = GetMonData(mon, MON_DATA_HP_IV + i);
 
-    #if P_BREEDING_SCALER_MODE == BREEDING_SCALER_MODE_EXTENDED_IV
-        iv[i] = (breedingScaler << 5) | iv[i];
-    #elif P_BREEDING_SCALER_MODE == BREEDING_SCALER_MODE_ADDITIVE
+    #if P_BREEDING_SCALER_MODE == BREEDING_SCALER_MODE_ADDITIVE
         iv[i] += breedingScaler;
     #endif
         ev[i] = GetMonData(mon, MON_DATA_HP_EV + i);
@@ -2280,6 +2278,70 @@ static ALWAYS_INLINE struct PokemonSubstruct3 *GetSubstruct3(struct BoxPokemon *
     return &(GetSubstruct(boxMon, boxMon->personality, SUBSTRUCT_TYPE_3)->type3);
 }
 
+#if P_BREEDING_SCALER_MODE == BREEDING_SCALER_MODE_EXTENDED_IV
+
+// Pack 24 IV extension bits from scattered unused fields into a u32.
+// Layout: bits [3:0]=HP, [7:4]=ATK, [11:8]=DEF, [15:12]=SPD, [19:16]=SPATK, [23:20]=SPDEF
+// boxMon MUST already be decrypted before calling.
+static u32 GetIVExtensionPacked(struct BoxPokemon *boxMon)
+{
+    struct PokemonSubstruct0 *sub0 = GetSubstruct0(boxMon);
+    struct PokemonSubstruct1 *sub1 = GetSubstruct1(boxMon);
+    u32 bits = 0;
+
+    // Outer struct fields (not encrypted)
+    bits |= (boxMon->breedingScaler & 0xF);              // [3:0]
+    bits |= ((boxMon->breedingScaler >> 4) & 1) << 4;    // [4]
+    bits |= (u32)(boxMon->unused_1E & 1) << 5;           // [5]
+    // Substruct0
+    bits |= (u32)(sub0->unused_02 & 0x3) << 6;           // [7:6]
+    bits |= (u32)((sub0->unused_02 >> 2) & 0xF) << 8;    // [11:8]
+    bits |= (u32)(sub0->unused_04 & 0x7) << 12;          // [14:12]
+    bits |= (u32)(sub0->unused_0A & 1) << 15;            // [15]
+    bits |= (u32)((sub0->unused_0A >> 1) & 1) << 16;     // [16]
+    // Substruct1
+    bits |= (u32)(sub1->unused_06 & 0x7) << 17;          // [19:17]
+    bits |= (u32)(sub1->unused_04 & 0xF) << 20;          // [23:20]
+
+    return bits;
+}
+
+// Write all 24 IV extension bits back to the scattered fields.
+// boxMon MUST already be decrypted before calling.
+static void SetIVExtensionPacked(struct BoxPokemon *boxMon, u32 packed)
+{
+    struct PokemonSubstruct0 *sub0 = GetSubstruct0(boxMon);
+    struct PokemonSubstruct1 *sub1 = GetSubstruct1(boxMon);
+
+    // Outer struct
+    boxMon->breedingScaler = (packed & 0xF) | (((packed >> 4) & 1) << 4);
+    boxMon->unused_1E = (packed >> 5) & 1;
+    // Substruct0
+    sub0->unused_02 = ((packed >> 6) & 0x3) | (((packed >> 8) & 0xF) << 2);
+    sub0->unused_04 = (packed >> 12) & 0x7;
+    sub0->unused_0A = ((packed >> 15) & 1) | (((packed >> 16) & 1) << 1);
+    // Substruct1
+    sub1->unused_06 = (packed >> 17) & 0x7;
+    sub1->unused_04 = (sub1->unused_04 & ~0xF) | ((packed >> 20) & 0xF);
+}
+
+// Get 4 extension bits for a stat (0=HP..5=SPDEF).
+static u32 GetIVExtension(struct BoxPokemon *boxMon, u32 statIndex)
+{
+    return (GetIVExtensionPacked(boxMon) >> (statIndex * 4)) & 0xF;
+}
+
+// Set 4 extension bits for a stat, preserving other stats.
+static void SetIVExtension(struct BoxPokemon *boxMon, u32 statIndex, u32 value)
+{
+    u32 packed = GetIVExtensionPacked(boxMon);
+    u32 shift = statIndex * 4;
+    packed = (packed & ~(0xFu << shift)) | ((value & 0xF) << shift);
+    SetIVExtensionPacked(boxMon, packed);
+}
+
+#endif // P_BREEDING_SCALER_MODE == BREEDING_SCALER_MODE_EXTENDED_IV
+
 static bool32 IsBadEgg(struct BoxPokemon *boxMon)
 {
     if (boxMon->isBadEgg)
@@ -2485,21 +2547,39 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
             break;
         case MON_DATA_HP_IV:
             retVal = GetSubstruct3(boxMon)->hpIV;
+#if P_BREEDING_SCALER_MODE == BREEDING_SCALER_MODE_EXTENDED_IV
+            retVal |= (GetIVExtension(boxMon, STAT_HP) << 5);
+#endif
             break;
         case MON_DATA_ATK_IV:
             retVal = GetSubstruct3(boxMon)->attackIV;
+#if P_BREEDING_SCALER_MODE == BREEDING_SCALER_MODE_EXTENDED_IV
+            retVal |= (GetIVExtension(boxMon, STAT_ATK) << 5);
+#endif
             break;
         case MON_DATA_DEF_IV:
             retVal = GetSubstruct3(boxMon)->defenseIV;
+#if P_BREEDING_SCALER_MODE == BREEDING_SCALER_MODE_EXTENDED_IV
+            retVal |= (GetIVExtension(boxMon, STAT_DEF) << 5);
+#endif
             break;
         case MON_DATA_SPEED_IV:
             retVal = GetSubstruct3(boxMon)->speedIV;
+#if P_BREEDING_SCALER_MODE == BREEDING_SCALER_MODE_EXTENDED_IV
+            retVal |= (GetIVExtension(boxMon, STAT_SPEED) << 5);
+#endif
             break;
         case MON_DATA_SPATK_IV:
             retVal = GetSubstruct3(boxMon)->spAttackIV;
+#if P_BREEDING_SCALER_MODE == BREEDING_SCALER_MODE_EXTENDED_IV
+            retVal |= (GetIVExtension(boxMon, STAT_SPATK) << 5);
+#endif
             break;
         case MON_DATA_SPDEF_IV:
             retVal = GetSubstruct3(boxMon)->spDefenseIV;
+#if P_BREEDING_SCALER_MODE == BREEDING_SCALER_MODE_EXTENDED_IV
+            retVal |= (GetIVExtension(boxMon, STAT_SPDEF) << 5);
+#endif
             break;
         case MON_DATA_IS_EGG:
             retVal = IsEggOrBadEgg(boxMon);
@@ -2721,7 +2801,11 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
             retVal = LANGUAGE_ENGLISH;
             break;
         case MON_DATA_BREEDING_SCALER:
+#if P_BREEDING_SCALER_MODE == BREEDING_SCALER_MODE_EXTENDED_IV
+            retVal = 0; // Bits used for IV extensions in this mode
+#else
             retVal = boxMon->breedingScaler;
+#endif
             break;
         case MON_DATA_SANITY_IS_BAD_EGG:
             retVal = boxMon->isBadEgg;
@@ -2784,6 +2868,7 @@ u32 GetBoxMonData2(struct BoxPokemon *boxMon, s32 field)
 
 #define SET8(lhs) (lhs) = *data
 #define SET16(lhs) (lhs) = data[0] + (data[1] << 8)
+#define SET16_VALUE (data[0] + (data[1] << 8))
 #define SET32(lhs) (lhs) = data[0] + (data[1] << 8) + (data[2] << 16) + (data[3] << 24)
 //
 // Prefer SET_BY_WIDTH for fields whose types might be extended (e.g.
@@ -2997,21 +3082,39 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
             break;
         case MON_DATA_HP_IV:
             SET8(GetSubstruct3(boxMon)->hpIV);
+#if P_BREEDING_SCALER_MODE == BREEDING_SCALER_MODE_EXTENDED_IV
+            SetIVExtension(boxMon, STAT_HP, SET16_VALUE >> 5);
+#endif
             break;
         case MON_DATA_ATK_IV:
             SET8(GetSubstruct3(boxMon)->attackIV);
+#if P_BREEDING_SCALER_MODE == BREEDING_SCALER_MODE_EXTENDED_IV
+            SetIVExtension(boxMon, STAT_ATK, SET16_VALUE >> 5);
+#endif
             break;
         case MON_DATA_DEF_IV:
             SET8(GetSubstruct3(boxMon)->defenseIV);
+#if P_BREEDING_SCALER_MODE == BREEDING_SCALER_MODE_EXTENDED_IV
+            SetIVExtension(boxMon, STAT_DEF, SET16_VALUE >> 5);
+#endif
             break;
         case MON_DATA_SPEED_IV:
             SET8(GetSubstruct3(boxMon)->speedIV);
+#if P_BREEDING_SCALER_MODE == BREEDING_SCALER_MODE_EXTENDED_IV
+            SetIVExtension(boxMon, STAT_SPEED, SET16_VALUE >> 5);
+#endif
             break;
         case MON_DATA_SPATK_IV:
             SET8(GetSubstruct3(boxMon)->spAttackIV);
+#if P_BREEDING_SCALER_MODE == BREEDING_SCALER_MODE_EXTENDED_IV
+            SetIVExtension(boxMon, STAT_SPATK, SET16_VALUE >> 5);
+#endif
             break;
         case MON_DATA_SPDEF_IV:
             SET8(GetSubstruct3(boxMon)->spDefenseIV);
+#if P_BREEDING_SCALER_MODE == BREEDING_SCALER_MODE_EXTENDED_IV
+            SetIVExtension(boxMon, STAT_SPDEF, SET16_VALUE >> 5);
+#endif
             break;
         case MON_DATA_IS_EGG:
             SET8(GetSubstruct3(boxMon)->isEgg);
@@ -3153,7 +3256,9 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
         case MON_DATA_LANGUAGE:
             break; // Language no longer stored; always LANGUAGE_ENGLISH
         case MON_DATA_BREEDING_SCALER:
+#if P_BREEDING_SCALER_MODE != BREEDING_SCALER_MODE_EXTENDED_IV
             SET8(boxMon->breedingScaler);
+#endif
             break;
         case MON_DATA_SANITY_IS_BAD_EGG:
             SET8(boxMon->isBadEgg);

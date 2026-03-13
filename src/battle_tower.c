@@ -1836,7 +1836,7 @@ static void FillFactoryFrontierTrainerParty(u16 trainerId, u8 firstMonId)
     }
     else
     {
-        fixedIV = MAX_PER_STAT_IVS;
+        fixedIV = MAX_PER_STAT_IVS_BASE;
     }
 
     level = SetFacilityPtrsGetLevel();
@@ -3352,7 +3352,7 @@ static u8 GetFrontierTrainerFixedIvs(u16 trainerId)
     else if (trainerId <= FRONTIER_TRAINER_TESS)    // 200 - 219
         fixedIv = 21;
     else                                            // 220+ (- 299)
-        fixedIv = MAX_PER_STAT_IVS;
+        fixedIv = MAX_PER_STAT_IVS_BASE;
 
     return fixedIv;
 }

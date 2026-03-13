@@ -789,6 +789,41 @@ static void InheritIVs(struct Pokemon *egg, struct DayCare *daycare)
     }
 }
 
+#if P_BREEDING_STAT_INHERITANCE
+static void ApplyBreedingStatInheritance(struct Pokemon *egg, struct DayCare *daycare)
+{
+    static const u8 sStatFields[] = {
+        MON_DATA_MAX_HP, MON_DATA_ATK, MON_DATA_DEF,
+        MON_DATA_SPEED, MON_DATA_SPATK, MON_DATA_SPDEF,
+    };
+    static const u8 sIvFields[] = {
+        MON_DATA_HP_IV, MON_DATA_ATK_IV, MON_DATA_DEF_IV,
+        MON_DATA_SPEED_IV, MON_DATA_SPATK_IV, MON_DATA_SPDEF_IV,
+    };
+    u32 i, j;
+    struct Pokemon parent;
+
+    for (j = 0; j < DAYCARE_MON_COUNT; j++)
+    {
+        BoxMonToMon(&daycare->mons[j].mon, &parent);
+        CalculateMonStats(&parent);
+
+        for (i = 0; i < NUM_STATS; i++)
+        {
+            u32 parentStat = GetMonData(&parent, sStatFields[i]);
+            u32 contribution = parentStat * P_BREEDING_STAT_INHERITANCE_PCT / 100;
+            if (contribution < 1)
+                contribution = 1;
+
+            u32 curIV = GetMonData(egg, sIvFields[i]);
+            curIV = min(curIV + contribution, MAX_PER_STAT_IVS);
+            SetMonData(egg, sIvFields[i], &curIV);
+        }
+    }
+    CalculateMonStats(egg);
+}
+#endif // P_BREEDING_STAT_INHERITANCE
+
 static void InheritPokeball(struct Pokemon *egg, struct BoxPokemon *father, struct BoxPokemon *mother)
 {
     enum PokeBall inheritBall = BALL_POKE;
@@ -2873,6 +2908,9 @@ static void _GiveEggFromDaycare(struct DayCare *daycare)
 
     SetInitialEggData(&egg, species, daycare);
     InheritIVs(&egg, daycare);
+#if P_BREEDING_STAT_INHERITANCE
+    ApplyBreedingStatInheritance(&egg, daycare);
+#endif
     InheritPokeball(&egg, &daycare->mons[parentSlots[1]].mon, &daycare->mons[parentSlots[0]].mon);
     BuildEggMoveset(&egg, &daycare->mons[parentSlots[1]].mon, &daycare->mons[parentSlots[0]].mon);
     if (P_ABILITY_INHERITANCE >= GEN_6)

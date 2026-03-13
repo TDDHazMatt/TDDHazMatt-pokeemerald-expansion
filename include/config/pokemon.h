@@ -41,7 +41,12 @@
 //   BREEDING_SCALER_MODE_EXTENDED_IV - breedingScaler becomes the upper 5 bits of a 10-bit effective IV (effective IV = (breedingScaler << 5) | stored IV, range 0–1023)
 #define BREEDING_SCALER_MODE_ADDITIVE     0
 #define BREEDING_SCALER_MODE_EXTENDED_IV  1
-#define P_BREEDING_SCALER_MODE            BREEDING_SCALER_MODE_ADDITIVE
+#define P_BREEDING_SCALER_MODE            BREEDING_SCALER_MODE_EXTENDED_IV
+
+// Breeding stat inheritance: when enabled, 2% (floor, min 1) of each parent's
+// calculated stats are added to the offspring's IVs.  Only available in extended IV mode.
+#define P_BREEDING_STAT_INHERITANCE       (P_BREEDING_SCALER_MODE == BREEDING_SCALER_MODE_EXTENDED_IV)
+#define P_BREEDING_STAT_INHERITANCE_PCT   5
 
 // Species-specific settings
 #define P_SHEDINJA_BALL             GEN_LATEST  // Since Gen 4, Shedinja requires a Poké Ball for its evolution. In Gen 3, Shedinja inherits Nincada's Ball.

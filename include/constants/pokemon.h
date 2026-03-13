@@ -214,9 +214,14 @@ enum __attribute__((packed)) Stat
 #define MAX_SHEEN       255
 #define MAX_CONDITION   255
 
-#define MAX_PER_STAT_IVS 31
+#define MAX_PER_STAT_IVS_BASE 31
 #define MAX_IV_MASK 31
-#define USE_RANDOM_IVS (MAX_PER_STAT_IVS + 1)
+#if P_BREEDING_SCALER_MODE == BREEDING_SCALER_MODE_EXTENDED_IV
+#define MAX_PER_STAT_IVS 511   // 9-bit IV (5 base + 4 extension)
+#else
+#define MAX_PER_STAT_IVS MAX_PER_STAT_IVS_BASE
+#endif
+#define USE_RANDOM_IVS (MAX_PER_STAT_IVS_BASE + 1)
 #define MAX_PER_STAT_EVS ((P_EV_CAP >= GEN_6) ? 252 : 255)
 #define MAX_TOTAL_EVS 510
 #define EV_ITEM_RAISE_LIMIT ((I_VITAMIN_EV_CAP >= GEN_8) ? MAX_PER_STAT_EVS : 100)

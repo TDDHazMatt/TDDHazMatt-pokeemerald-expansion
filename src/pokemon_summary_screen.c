@@ -1836,12 +1836,14 @@ static u8 IncrementSkillsStatsMode(u8 mode)
             return SUMMARY_SKILLS_MODE_EVS;
         }
     case SUMMARY_SKILLS_MODE_EVS:
+#if P_BREEDING_SCALER_MODE != BREEDING_SCALER_MODE_EXTENDED_IV
         if (P_SUMMARY_SCREEN_BREEDING_SCALER)
         {
             sMonSummaryScreen->skillsPageMode = SUMMARY_SKILLS_MODE_BREEDING_SCALER;
             return SUMMARY_SKILLS_MODE_BREEDING_SCALER;
         }
         else
+#endif
         {
             sMonSummaryScreen->skillsPageMode = SUMMARY_SKILLS_MODE_STATS;
             return SUMMARY_SKILLS_MODE_STATS;
@@ -4902,7 +4904,9 @@ static inline void ShowUtilityPrompt(s16 mode)
     const u8* gText_SkillPageIvs = COMPOUND_STRING("IVs");
     const u8* gText_SkillPageEvs = COMPOUND_STRING("EVs");
     const u8* gText_SkillPageStats = COMPOUND_STRING("STATS");
+#if P_BREEDING_SCALER_MODE != BREEDING_SCALER_MODE_EXTENDED_IV
     const u8* gText_SkillPageBS = COMPOUND_STRING("INH. IVs");
+#endif
 
     if (sMonSummaryScreen->currPageIndex == PSS_PAGE_INFO)
     {
@@ -4931,15 +4935,19 @@ static inline void ShowUtilityPrompt(s16 mode)
             }
             else if (mode == SUMMARY_SKILLS_MODE_EVS)
             {
+#if P_BREEDING_SCALER_MODE != BREEDING_SCALER_MODE_EXTENDED_IV
                 if (P_SUMMARY_SCREEN_BREEDING_SCALER)
                     promptText = gText_SkillPageBS;
                 else
+#endif
                     promptText = gText_SkillPageStats;
             }
+#if P_BREEDING_SCALER_MODE != BREEDING_SCALER_MODE_EXTENDED_IV
             else if (mode == SUMMARY_SKILLS_MODE_BREEDING_SCALER)
             {
                 promptText = gText_SkillPageStats;
             }
+#endif
         }
     }
     else if (sMonSummaryScreen->currPageIndex == PSS_PAGE_BATTLE_MOVES

@@ -245,7 +245,7 @@ void CanHyperTrain(struct ScriptContext *ctx)
 
     if (stat < NUM_STATS && partyIndex < PARTY_SIZE
     #if P_BREEDING_SCALER_MODE == BREEDING_SCALER_MODE_EXTENDED_IV
-     && GetMonData(&gPlayerParty[partyIndex], MON_DATA_HP_IV + stat) < 31)
+     && GetMonData(&gPlayerParty[partyIndex], MON_DATA_HP_IV + stat) < MAX_PER_STAT_IVS)
     #else
      && !GetMonData(&gPlayerParty[partyIndex], MON_DATA_HYPER_TRAINED_HP + stat)
      && GetMonData(&gPlayerParty[partyIndex], MON_DATA_HP_IV + stat) < MAX_PER_STAT_IVS)
@@ -269,9 +269,9 @@ void HyperTrain(struct ScriptContext *ctx)
     if (stat < NUM_STATS && partyIndex < PARTY_SIZE)
     {
     #if P_BREEDING_SCALER_MODE == BREEDING_SCALER_MODE_EXTENDED_IV
-        // In extended mode, add 31 to the stored IV (no clamp, allows multiple hyper trainings)
+        // In extended mode, add 31 to the stored IV (capped at MAX_PER_STAT_IVS, allows multiple hyper trainings)
         u32 curIV = GetMonData(&gPlayerParty[partyIndex], MON_DATA_HP_IV + stat, NULL);
-        curIV += 31;
+        curIV = min(curIV + 31, MAX_PER_STAT_IVS);
         SetMonData(&gPlayerParty[partyIndex], MON_DATA_HP_IV + stat, &curIV);
     #else
         // Normal: set the hyper training flag
@@ -400,7 +400,7 @@ static u32 ScriptGiveMonParameterized(u8 side, u8 slot, u16 species, u8 level, u
             SetMonData(&mon, MON_DATA_HP_EV + i, &evs[i]);
 
         // IV
-        if (ivs[i] <= MAX_PER_STAT_IVS)
+        if (ivs[i] <= MAX_PER_STAT_IVS_BASE)
             SetMonData(&mon, MON_DATA_HP_IV + i, &ivs[i]);
     }
     CalculateMonStats(&mon);
@@ -490,8 +490,8 @@ static u32 ScriptGiveMonParameterized(u8 side, u8 slot, u16 species, u8 level, u
 u32 ScriptGiveMon(u16 species, u8 level, u16 item)
 {
     u8 evs[NUM_STATS]        = {0, 0, 0, 0, 0, 0};
-    u8 ivs[NUM_STATS]        = {MAX_PER_STAT_IVS + 1, MAX_PER_STAT_IVS + 1, MAX_PER_STAT_IVS + 1,   // We pass "MAX_PER_STAT_IVS + 1" here to ensure that
-                                MAX_PER_STAT_IVS + 1, MAX_PER_STAT_IVS + 1, MAX_PER_STAT_IVS + 1};  // ScriptGiveMonParameterized won't touch the stats' IV.
+    u8 ivs[NUM_STATS]        = {MAX_PER_STAT_IVS_BASE + 1, MAX_PER_STAT_IVS_BASE + 1, MAX_PER_STAT_IVS_BASE + 1,   // We pass "MAX_PER_STAT_IVS_BASE + 1" here to ensure that
+                                MAX_PER_STAT_IVS_BASE + 1, MAX_PER_STAT_IVS_BASE + 1, MAX_PER_STAT_IVS_BASE + 1};  // ScriptGiveMonParameterized won't touch the stats' IV.
     u16 moves[MAX_MON_MOVES] = {MOVE_NONE, MOVE_NONE, MOVE_NONE, MOVE_NONE};
 
     return ScriptGiveMonParameterized(0, PARTY_SIZE, species, level, item, ITEM_POKE_BALL, NUM_NATURES, NUM_ABILITY_PERSONALITY, MON_GENDERLESS, evs, ivs, moves, SHINY_MODE_RANDOM, FALSE, NUMBER_OF_MON_TYPES, 0);
@@ -520,12 +520,12 @@ void ScrCmd_createmon(struct ScriptContext *ctx)
     u8 speedEv        = PARSE_FLAG(8, 0);
     u8 spAtkEv        = PARSE_FLAG(9, 0);
     u8 spDefEv        = PARSE_FLAG(10, 0);
-    u8 hpIv           = Random() % (MAX_PER_STAT_IVS + 1);
-    u8 atkIv          = Random() % (MAX_PER_STAT_IVS + 1);
-    u8 defIv          = Random() % (MAX_PER_STAT_IVS + 1);
-    u8 speedIv        = Random() % (MAX_PER_STAT_IVS + 1);
-    u8 spAtkIv        = Random() % (MAX_PER_STAT_IVS + 1);
-    u8 spDefIv        = Random() % (MAX_PER_STAT_IVS + 1);
+    u8 hpIv           = Random() % (MAX_PER_STAT_IVS_BASE + 1);
+    u8 atkIv          = Random() % (MAX_PER_STAT_IVS_BASE + 1);
+    u8 defIv          = Random() % (MAX_PER_STAT_IVS_BASE + 1);
+    u8 speedIv        = Random() % (MAX_PER_STAT_IVS_BASE + 1);
+    u8 spAtkIv        = Random() % (MAX_PER_STAT_IVS_BASE + 1);
+    u8 spDefIv        = Random() % (MAX_PER_STAT_IVS_BASE + 1);
 
     // Perfect IV calculation
     u32 i;
@@ -548,12 +548,12 @@ void ScrCmd_createmon(struct ScriptContext *ctx)
         {
             switch (selectedIvs[i])
             {
-            case STAT_HP:    hpIv    = MAX_PER_STAT_IVS; break;
-            case STAT_ATK:   atkIv   = MAX_PER_STAT_IVS; break;
-            case STAT_DEF:   defIv   = MAX_PER_STAT_IVS; break;
-            case STAT_SPEED: speedIv = MAX_PER_STAT_IVS; break;
-            case STAT_SPATK: spAtkIv = MAX_PER_STAT_IVS; break;
-            case STAT_SPDEF: spDefIv = MAX_PER_STAT_IVS; break;
+            case STAT_HP:    hpIv    = MAX_PER_STAT_IVS_BASE; break;
+            case STAT_ATK:   atkIv   = MAX_PER_STAT_IVS_BASE; break;
+            case STAT_DEF:   defIv   = MAX_PER_STAT_IVS_BASE; break;
+            case STAT_SPEED: speedIv = MAX_PER_STAT_IVS_BASE; break;
+            case STAT_SPATK: spAtkIv = MAX_PER_STAT_IVS_BASE; break;
+            case STAT_SPDEF: spDefIv = MAX_PER_STAT_IVS_BASE; break;
             default: break;
             }
         }
