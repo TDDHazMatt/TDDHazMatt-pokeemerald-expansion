@@ -503,6 +503,8 @@ static u8 GetNumLevelsGainedFromSteps(struct DaycareMon *daycareMon)
     levelAfter = GetLevelAfterDaycareSteps(&daycareMon->mon, daycareMon->steps);
     if (levelAfter > GetCurrentLevelCap())
         levelAfter = GetCurrentLevelCap();
+    if (levelAfter <= levelBefore)
+        return 0;
     return levelAfter - levelBefore;
 }
 
@@ -690,102 +692,60 @@ static void InheritIVs(struct Pokemon *egg, struct DayCare *daycare)
 {
     u16 motherItem = GetBoxMonData(&daycare->mons[0].mon, MON_DATA_HELD_ITEM);
     u16 fatherItem = GetBoxMonData(&daycare->mons[1].mon, MON_DATA_HELD_ITEM);
-    u8 i, start;
-    u8 selectedIvs[5];
-    u8 availableIVs[NUM_STATS];
-    u8 whichParents[5];
-    u8 iv;
-    u8 howManyIVs = 3;
+    bool8 hasDestinyKnot = (motherItem == ITEM_DESTINY_KNOT
+                         || fatherItem == ITEM_DESTINY_KNOT);
 
-    if (motherItem == ITEM_DESTINY_KNOT || fatherItem == ITEM_DESTINY_KNOT)
-        howManyIVs = 5;
+    static const u8 sIvFields[] = {
+        MON_DATA_HP_IV, MON_DATA_ATK_IV, MON_DATA_DEF_IV,
+        MON_DATA_SPEED_IV, MON_DATA_SPATK_IV, MON_DATA_SPDEF_IV,
+    };
 
-    // Initialize a list of IV indices.
-    for (i = 0; i < NUM_STATS; i++)
+    // Power Item: force holder's stat.
+    u8 powerItemParent = 0xFF;
+    u8 powerItemStat = 0xFF;
+    if (GetItemHoldEffect(motherItem) == HOLD_EFFECT_POWER_ITEM
+     && GetItemHoldEffect(fatherItem) == HOLD_EFFECT_POWER_ITEM)
     {
-        availableIVs[i] = i;
-    }
-
-    start = 0;
-    if (GetItemHoldEffect(motherItem) == HOLD_EFFECT_POWER_ITEM &&
-        GetItemHoldEffect(fatherItem) == HOLD_EFFECT_POWER_ITEM)
-    {
-        whichParents[0] = Random() % DAYCARE_MON_COUNT;
-        selectedIvs[0] = GetItemSecondaryId(
-            GetBoxMonData(&daycare->mons[whichParents[0]].mon, MON_DATA_HELD_ITEM));
-        RemoveIVIndexFromList(availableIVs, selectedIvs[0]);
-        start++;
+        powerItemParent = Random() % DAYCARE_MON_COUNT;
+        powerItemStat = GetItemSecondaryId(
+            GetBoxMonData(&daycare->mons[powerItemParent].mon, MON_DATA_HELD_ITEM));
     }
     else if (GetItemHoldEffect(motherItem) == HOLD_EFFECT_POWER_ITEM)
     {
-        whichParents[0] = 0;
-        selectedIvs[0] = GetItemSecondaryId(motherItem);
-        RemoveIVIndexFromList(availableIVs, selectedIvs[0]);
-        start++;
+        powerItemParent = 0;
+        powerItemStat = GetItemSecondaryId(motherItem);
     }
     else if (GetItemHoldEffect(fatherItem) == HOLD_EFFECT_POWER_ITEM)
     {
-        whichParents[0] = 1;
-        selectedIvs[0] = GetItemSecondaryId(fatherItem);
-        RemoveIVIndexFromList(availableIVs, selectedIvs[0]);
-        start++;
+        powerItemParent = 1;
+        powerItemStat = GetItemSecondaryId(fatherItem);
     }
 
-    // Select which IVs that will be inherited.
-    for (i = start; i < howManyIVs; i++)
+    // Inherit all 6 stats.
+    for (u8 i = 0; i < NUM_STATS; i++)
     {
-        // Randomly pick an IV from the available list and stop from being chosen again.
-        // BUG: Instead of removing the IV that was just picked, this
-        // removes position 0 (HP) then position 1 (DEF), then position 2. This is why HP and DEF
-        // have a lower chance to be inherited in Emerald and why the IV picked for inheritance can
-        // be repeated. Amusingly, FRLG and RS also got this wrong. They remove selectedIvs[i], which
-        // is not an index! This means that it can sometimes remove the wrong stat.
-        #ifndef BUGFIX
-        selectedIvs[i] = availableIVs[Random() % (NUM_STATS - i)];
-        RemoveIVIndexFromList(availableIVs, i);
-        #else
-        u8 index = Random() % (NUM_STATS - i);
-        selectedIvs[i] = availableIVs[index];
-        RemoveIVIndexFromList(availableIVs, index);
-        #endif
-    }
+        u32 iv;
 
-    // Determine which parent each of the selected IVs should inherit from.
-    for (i = start; i < howManyIVs; i++)
-    {
-        whichParents[i] = Random() % DAYCARE_MON_COUNT;
-    }
-
-    // Set each of inherited IVs on the egg mon.
-    for (i = 0; i < howManyIVs; i++)
-    {
-        switch (selectedIvs[i])
+        if (i == powerItemStat)
         {
-            case 0:
-                iv = GetBoxMonData(&daycare->mons[whichParents[i]].mon, MON_DATA_HP_IV);
-                SetMonData(egg, MON_DATA_HP_IV, &iv);
-                break;
-            case 1:
-                iv = GetBoxMonData(&daycare->mons[whichParents[i]].mon, MON_DATA_ATK_IV);
-                SetMonData(egg, MON_DATA_ATK_IV, &iv);
-                break;
-            case 2:
-                iv = GetBoxMonData(&daycare->mons[whichParents[i]].mon, MON_DATA_DEF_IV);
-                SetMonData(egg, MON_DATA_DEF_IV, &iv);
-                break;
-            case 3:
-                iv = GetBoxMonData(&daycare->mons[whichParents[i]].mon, MON_DATA_SPEED_IV);
-                SetMonData(egg, MON_DATA_SPEED_IV, &iv);
-                break;
-            case 4:
-                iv = GetBoxMonData(&daycare->mons[whichParents[i]].mon, MON_DATA_SPATK_IV);
-                SetMonData(egg, MON_DATA_SPATK_IV, &iv);
-                break;
-            case 5:
-                iv = GetBoxMonData(&daycare->mons[whichParents[i]].mon, MON_DATA_SPDEF_IV);
-                SetMonData(egg, MON_DATA_SPDEF_IV, &iv);
-                break;
+            // Power Item overrides this stat.
+            iv = GetBoxMonData(&daycare->mons[powerItemParent].mon, sIvFields[i]);
         }
+        else if (hasDestinyKnot)
+        {
+            // Take the higher of both parents.
+            u32 motherIv = GetBoxMonData(&daycare->mons[0].mon, sIvFields[i]);
+            u32 fatherIv = GetBoxMonData(&daycare->mons[1].mon, sIvFields[i]);
+            iv = max(motherIv, fatherIv);
+        }
+        else
+        {
+            // Random parent.
+            u8 parent = Random() % DAYCARE_MON_COUNT;
+            iv = GetBoxMonData(&daycare->mons[parent].mon, sIvFields[i]);
+        }
+
+        SetMonData(egg, sIvFields[i], &iv);
     }
 }
 

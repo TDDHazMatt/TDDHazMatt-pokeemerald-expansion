@@ -201,8 +201,26 @@ DayCareRanch_EventScript_WithdrawMon:
 
 DayCareRanch_EventScript_CostPrompt:
 	special GetDaycareCost
+	goto_if_eq VAR_0x8005, 0, DayCareRanch_EventScript_FreeWithdraw
 	msgbox DayCareRanch_Text_ItWillCostX, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, DayCareRanch_EventScript_CheckEnoughMoney
+	goto DayCareRanch_EventScript_PenMenu
+	end
+
+DayCareRanch_EventScript_FreeWithdraw:
+	msgbox DayCareRanch_Text_TakeBackFree, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, DayCareRanch_EventScript_DoFreeWithdraw
+	goto DayCareRanch_EventScript_PenMenu
+	end
+
+DayCareRanch_EventScript_DoFreeWithdraw:
+	specialvar VAR_RESULT, TakePokemonFromDaycare
+	msgbox DayCareRanch_Text_HeresYourMon, MSGBOX_DEFAULT
+	playmoncry VAR_RESULT, CRY_MODE_NORMAL
+	msgbox DayCareRanch_Text_TookBackMon, MSGBOX_DEFAULT
+	waitmoncry
+	specialvar VAR_RESULT, RanchGetPenState
+	goto_if_eq VAR_RESULT, DAYCARE_ONE_MON, DayCareRanch_EventScript_AskWithdrawOther
 	goto DayCareRanch_EventScript_PenMenu
 	end
 
@@ -609,6 +627,10 @@ DayCareRanch_Text_TakeOtherBack:
 DayCareRanch_Text_PartyFull:
 	.string "Your team is full.\n"
 	.string "Make some room first.$"
+
+DayCareRanch_Text_TakeBackFree:
+	.string "Your {STR_VAR_1} hasn't grown\n"
+	.string "any levels. Take it back?$"
 
 @ ==============================================
 @ Strings — Egg
